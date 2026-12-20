@@ -38,7 +38,11 @@ a{color:var(--cyan)}
 .logo{font-size:clamp(36px,11vw,54px);line-height:1;margin:18px 0 4px;text-align:center;
   background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,61,139,.35))}
 .beta{font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;-webkit-text-fill-color:#140c24;background:var(--yellow);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:top;position:relative;top:6px}
-.tag{text-align:center;color:var(--muted);margin:0 0 22px}
+.tag{text-align:center;color:var(--muted);margin:0 0 10px}
+.dedication{text-align:center;font-family:Righteous,Inter,sans-serif;font-size:17px;letter-spacing:.5px;color:#ffc2dc;margin:0 0 22px;text-shadow:0 0 14px rgba(255,61,139,.45)}
+.dedication span{color:var(--pink);display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.dedication span{animation:none}}
 .seg{display:flex;background:var(--panel);border-radius:99px;padding:5px;gap:4px;margin:0 auto 22px;max-width:360px}
 .seg button{flex:1;padding:12px 0;border-radius:99px;font-weight:800;color:var(--muted);transition:.2s}
 .seg button.on{background:linear-gradient(135deg,var(--pink),#b967ff);color:#fff;box-shadow:0 4px 18px rgba(255,61,139,.35)}
@@ -145,6 +149,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;opaci
 <section class="screen on" id="home">
   <h1 class="logo">SOUNDMATES<sup class="beta">BETA</sup></h1>
   <p class="tag">Swipe the 80s &amp; 90s. Find your Soundmate. 🎶</p>
+  <p class="dedication">For Kylan, with love <span>♥</span></p>
   <div id="incomingBanner" class="banner hidden"></div>
   <div class="seg" id="decadeSeg">
     <button data-d="80">80s</button><button data-d="90">90s</button><button data-d="all" class="on">Both</button>
