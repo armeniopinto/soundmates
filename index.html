@@ -59,7 +59,7 @@ a{color:var(--cyan)}
 .small{font-size:13px;color:var(--muted)}
 .center{text-align:center}
 /* cards */
-.stack{position:relative;height:min(68vh,560px);margin:6px auto 0;max-width:380px}
+.stack{position:relative;height:min(62vh,560px);margin:6px auto 0;max-width:380px}
 .card{position:absolute;inset:0;background:var(--panel2);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);
   display:flex;flex-direction:column;touch-action:none;user-select:none;transition:transform .3s ease,opacity .3s;transform:translateY(18px) scale(.92);opacity:.6}
 .card:nth-last-child(2){transform:translateY(9px) scale(.96);opacity:.85}
@@ -176,6 +176,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;opaci
     <button class="act mini" id="datingFp" aria-label="My fingerprint">🫆</button>
   </div>
   <p class="small center" style="margin-top:14px">Swipe, tap the buttons, or use ← →</p>
+  <button class="bigbtn ghost" id="datingTired">I'm tired · make my fingerprint 🫆</button>
 </section>
 
 <!-- DROP BEAT -->
@@ -1478,6 +1479,7 @@ $("#likeBtn").onclick = () => fling(topCard(), true);
 $("#nopeBtn").onclick = () => fling(topCard(), false);
 $("#undoBtn").onclick = undo;
 $("#datingFp").onclick = () => openFingerprint();
+$("#datingTired").onclick = () => openFingerprint();
 $("#autoplay").checked = localStorage.getItem("soundmates.autoplay") !== "0";
 $("#autoplay").onchange = e => { localStorage.setItem("soundmates.autoplay", e.target.checked ? "1" : "0"); if (!e.target.checked) stopAudio(); else { const t = topCard(); if (t) { unlocked = true; playSong(t.song); } } };
 
