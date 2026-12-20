@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soundmates · Swipe the 80s &amp; 90s</title>
+<meta name="description" content="Swipe through 80s and 90s songs, drop the beats you don't love, and make your Music Fingerprint.">
+<meta property="og:title" content="Soundmates">
+<meta property="og:description" content="Swipe 80s &amp; 90s songs, make your Music Fingerprint, and see if we're Soundmates.">
+<meta name="theme-color" content="#140c24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140c24;--panel:#221538;--panel2:#2c1c48;--pink:#ff3d8b;--cyan:#22e4ff;--yellow:#ffd23f;--green:#3dff9a;--text:#f6f0ff;--muted:#a99cc4;--radius:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);
+  background-image:radial-gradient(ellipse at 20% -10%,#4a1a6b 0,transparent 55%),radial-gradient(ellipse at 110% 110%,#0d3b5c 0,transparent 50%);
+  background-attachment:fixed;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:Righteous,Inter,sans-serif;font-weight:400;letter-spacing:.5px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+a{color:var(--cyan)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fade .3s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-height:44px}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:20px}
+.pill{background:var(--panel);padding:8px 14px;border-radius:99px;font-size:14px;color:var(--muted)}
+.logo{font-size:clamp(36px,11vw,54px);line-height:1;margin:18px 0 4px;text-align:center;
+  background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,61,139,.35))}
+.tag{text-align:center;color:var(--muted);margin:0 0 22px}
+.seg{display:flex;background:var(--panel);border-radius:99px;padding:5px;gap:4px;margin:0 auto 22px;max-width:360px}
+.seg button{flex:1;padding:12px 0;border-radius:99px;font-weight:800;color:var(--muted);transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--pink),#b967ff);color:#fff;box-shadow:0 4px 18px rgba(255,61,139,.35)}
+.mode{display:block;width:100%;text-align:left;background:var(--panel);border-radius:var(--radius);padding:20px;margin-bottom:14px;position:relative;overflow:hidden;transition:transform .15s}
+.mode:active{transform:scale(.98)}
+.mode h2{margin:0 0 4px;font-size:28px}
+.mode p{margin:0;color:var(--muted);line-height:1.4}
+.mode .emo{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:56px;opacity:.9}
+.mode.a{background:linear-gradient(135deg,#3a1450,#22153a)}
+.mode.b{background:linear-gradient(135deg,#0f3550,#22153a)}
+.mode.c{background:linear-gradient(135deg,#4d3a0b,#22153a)}
+.banner{background:linear-gradient(135deg,#ff3d8b33,#22e4ff22);border:1px solid #ff3d8b66;border-radius:18px;padding:14px 16px;margin-bottom:18px;line-height:1.4}
+.banner b{color:var(--yellow)}
+.small{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+/* cards */
+.stack{position:relative;height:min(68vh,560px);margin:6px auto 0;max-width:380px}
+.card{position:absolute;inset:0;background:var(--panel2);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;touch-action:none;user-select:none;transition:transform .3s ease,opacity .3s;transform:translateY(18px) scale(.92);opacity:.6}
+.card:nth-last-child(2){transform:translateY(9px) scale(.96);opacity:.85}
+.card.top{transform:none;opacity:1;cursor:grab}
+.art{flex:1;min-height:0;background:linear-gradient(135deg,#ff3d8b,#7b2cbf 50%,#22e4ff);background-size:cover;background-position:center;position:relative}
+.art .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;opacity:.5}
+.art.has .ph{display:none}
+.playbtn{position:absolute;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:rgba(20,12,36,.78);backdrop-filter:blur(6px);font-size:26px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.playbtn.playing{background:var(--pink)}
+.playbtn[disabled]{opacity:.35}
+.info{padding:16px 18px 18px}
+.meta{font-size:13px;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.info h2{margin:4px 0 2px;font-size:26px;line-height:1.1}
+.info p{margin:0;color:var(--muted);font-size:17px}
+.info .yt{font-size:13px;margin-top:6px;display:inline-block}
+.stamp{position:absolute;top:28px;padding:6px 14px;border:4px solid;border-radius:10px;font-family:Righteous;font-size:34px;opacity:0;pointer-events:none;z-index:2}
+.stamp.like{left:22px;color:var(--green);transform:rotate(-14deg)}
+.stamp.nope{right:22px;color:var(--pink);transform:rotate(14deg)}
+.actions{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+.act{width:72px;height:72px;border-radius:50%;background:var(--panel);font-size:32px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
+.act:active{transform:scale(.9)}
+.act.no{color:var(--pink);border:2px solid #ff3d8b55}
+.act.yes{color:var(--green);border:2px solid #3dff9a55}
+.act.mini{width:50px;height:50px;font-size:20px;color:var(--yellow)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:var(--panel);border-radius:var(--radius);color:var(--muted);line-height:1.5}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-120px);background:var(--panel2);border:1px solid #ffffff22;padding:12px 18px;border-radius:99px;font-weight:800;z-index:50;transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+/* drop beat */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.duel .card{position:relative;inset:auto;transform:none;opacity:1;height:auto;touch-action:auto;cursor:default}
+.duel .art{aspect-ratio:1;flex:none}
+.duel .playbtn{width:50px;height:50px;font-size:20px;right:10px;bottom:10px}
+.duel .info{padding:12px}
+.duel .info h2{font-size:18px}
+.duel .info p{font-size:14px}
+.dropbtn{margin:0 12px 12px;padding:14px;border-radius:14px;background:#ff3d8b22;color:var(--pink);font-weight:800;border:2px solid #ff3d8b66;font-size:16px}
+.dropbtn:active{background:var(--pink);color:#fff}
+.vs{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--yellow);color:#140c24;display:grid;place-items:center;font-family:Righteous;font-size:20px;z-index:3;box-shadow:0 0 0 6px var(--bg)}
+.crown{position:absolute;left:10px;top:10px;background:rgba(20,12,36,.8);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:800;color:var(--yellow);z-index:2}
+.card.dropped{animation:drop .45s ease-in forwards}
+@keyframes drop{to{transform:translateY(120vh) rotate(18deg);opacity:0}}
+.card.enter{animation:enter .35s ease-out}
+@keyframes enter{from{transform:translateY(-30px) scale(.9);opacity:0}}
+@media (max-width:420px){.duel .info h2{font-size:16px}.duel .info{padding:10px}}
+.bigbtn{display:block;width:100%;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--pink),#b967ff);color:#fff;font-weight:800;font-size:17px;margin-top:16px;box-shadow:0 8px 24px rgba(255,61,139,.3)}
+.bigbtn.ghost{background:var(--panel);box-shadow:none;color:var(--text)}
+.bigbtn.cy{background:linear-gradient(135deg,#00b4d8,#22e4ff);color:#08131f}
+.row{display:flex;gap:10px}.row>*{flex:1}
+/* fingerprint */
+.panel{background:var(--panel);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.panel h3{margin:0 0 12px;font-size:20px}
+input[type=text],textarea{width:100%;background:#140c24;border:1px solid #ffffff22;border-radius:12px;color:var(--text);padding:13px 14px;font:inherit;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+.fp{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fp svg{width:220px;height:220px;filter:drop-shadow(0 0 20px rgba(185,103,255,.35))}
+.persona{font-family:Righteous;font-size:28px;margin:8px 0 2px;color:var(--yellow)}
+.bars .b{margin:9px 0}
+.bars .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.bars .t{height:10px;border-radius:99px;background:#140c24;overflow:hidden}
+.bars .f{height:100%;border-radius:99px}
+.split{display:flex;height:34px;border-radius:12px;overflow:hidden;font-weight:800;font-size:14px}
+.split div{display:grid;place-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+ol.songs{margin:0;padding-left:22px;line-height:1.55}
+ol.songs li span{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.cols{grid-template-columns:1fr}}
+.side{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:6px}
+/* compare */
+.score{font-family:Righteous;font-size:96px;line-height:1;text-align:center;margin-top:10px;
+  background:linear-gradient(90deg,var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.verdict{text-align:center;font-family:Righteous;font-size:34px;margin:6px 0 2px}
+.verdict-sub{text-align:center;color:var(--muted);margin:0 0 18px}
+.meter{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#4d7cff,#b967ff,#ff3d8b,#ffd23f);margin:18px 6px 6px}
+.meter i{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px var(--bg);transition:left 1.4s cubic-bezier(.2,.8,.2,1);left:0}
+.meter-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 2px}
+.friends button{display:flex;justify-content:space-between;width:100%;padding:12px 14px;background:#140c24;border-radius:12px;margin-top:8px;text-align:left}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;opacity:.7}
+.hidden{display:none!important}
+.switch{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+
+<!-- HOME -->
+<section class="screen on" id="home">
+  <h1 class="logo">SOUNDMATES</h1>
+  <p class="tag">Swipe the 80s &amp; 90s. Find your Soundmate. 🎶</p>
+  <div id="incomingBanner" class="banner hidden"></div>
+  <div class="seg" id="decadeSeg">
+    <button data-d="80">80s</button><button data-d="90">90s</button><button data-d="all" class="on">Both</button>
+  </div>
+  <button class="mode a" id="goDating"><h2>Music Dating</h2><p>One song at a time.<br>Swipe right if it's a yes.</p><span class="emo">💘</span></button>
+  <button class="mode b" id="goDrop"><h2>Drop Beat</h2><p>Two songs. Drop one.<br>Keep going till you're tired.</p><span class="emo">💧</span></button>
+  <button class="mode c" id="goFp"><h2>Music Fingerprint</h2><p id="fpHint">Make yours, share it, and see who you match.</p><span class="emo">🫆</span></button>
+  <footer>Song previews and artwork from Apple Music. Nothing is stored on a server: your picks stay on this device until you share them.</footer>
+</section>
+
+<!-- DATING -->
+<section class="screen" id="dating">
+  <div class="topbar">
+    <button class="iconbtn" data-home aria-label="Home">←</button>
+    <span class="pill" id="datingCount">0 rated</span>
+    <label class="switch"><input type="checkbox" id="autoplay" checked> Auto-play</label>
+  </div>
+  <div class="stack" id="stack"></div>
+  <div class="actions">
+    <button class="act mini" id="undoBtn" aria-label="Undo">↺</button>
+    <button class="act no" id="nopeBtn" aria-label="Nope">✕</button>
+    <button class="act yes" id="likeBtn" aria-label="Like">♥</button>
+    <button class="act mini" id="datingFp" aria-label="My fingerprint">🫆</button>
+  </div>
+  <p class="small center" style="margin-top:14px">Swipe, tap the buttons, or use ← →</p>
+</section>
+
+<!-- DROP BEAT -->
+<section class="screen" id="drop">
+  <div class="topbar">
+    <button class="iconbtn" data-home aria-label="Home">←</button>
+    <span class="pill" id="dropCount">Round 1</span>
+    <span class="pill" style="visibility:hidden">.</span>
+  </div>
+  <h2 class="center" style="margin:4px 0 14px">Drop one 💧</h2>
+  <div class="duel" id="duel"></div>
+  <button class="bigbtn ghost" id="tiredBtn">I'm tired · make my fingerprint 🫆</button>
+</section>
+
+<!-- FINGERPRINT -->
+<section class="screen" id="fingerprint">
+  <div class="topbar">
+    <button class="iconbtn" data-home aria-label="Home">←</button>
+    <span class="pill">Music Fingerprint</span>
+    <span class="pill" style="visibility:hidden">.</span>
+  </div>
+  <div id="fpBody"></div>
+</section>
+
+<!-- COMPARE -->
+<section class="screen" id="compare">
+  <div class="topbar">
+    <button class="iconbtn" id="cmpBack" aria-label="Back">←</button>
+    <span class="pill" id="cmpTitle">Match</span>
+    <span class="pill" style="visibility:hidden">.</span>
+  </div>
+  <div id="cmpBody"></div>
+</section>
+</div>
+
+<script>
+"use strict";
+/* ---------- SONG LIBRARY (append only: ids are positions) ---------- */
+const RAW80 = `Michael Jackson|Billie Jean|1983|pop
+Michael Jackson|Beat It|1983|pop
+Michael Jackson|Thriller|1983|pop
+Madonna|Like a Prayer|1989|pop
+Madonna|Like a Virgin|1984|pop
+Madonna|Into the Groove|1985|dance
+Prince|When Doves Cry|1984|funk
+Prince|Purple Rain|1984|rock
+Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)|1987|pop
+Cyndi Lauper|Girls Just Want to Have Fun|1983|pop
+a-ha|Take On Me|1985|synth
+Duran Duran|Hungry Like the Wolf|1982|synth
+Tears for Fears|Everybody Wants to Rule the World|1985|synth
+Depeche Mode|Just Can't Get Enough|1981|synth
+Depeche Mode|Personal Jesus|1989|synth
+The Human League|Don't You Want Me|1981|synth
+Soft Cell|Tainted Love|1981|synth
+Eurythmics|Sweet Dreams (Are Made of This)|1983|synth
+New Order|Blue Monday|1983|synth
+Pet Shop Boys|West End Girls|1985|synth
+Simple Minds|Don't You (Forget About Me)|1985|rock
+Spandau Ballet|True|1983|ballad
+Wham!|Wake Me Up Before You Go-Go|1984|pop
+Wham!|Last Christmas|1984|pop
+George Michael|Faith|1987|pop
+Culture Club|Karma Chameleon|1983|pop
+Dexys Midnight Runners|Come On Eileen|1982|pop
+Kim Wilde|Kids in America|1981|synth
+Bananarama|Venus|1986|dance
+Rick Astley|Never Gonna Give You Up|1987|pop
+Kylie Minogue|I Should Be So Lucky|1987|pop
+Belinda Carlisle|Heaven Is a Place on Earth|1987|pop
+Bonnie Tyler|Total Eclipse of the Heart|1983|ballad
+Lionel Richie|All Night Long (All Night)|1983|funk
+Lionel Richie|Hello|1984|ballad
+Phil Collins|In the Air Tonight|1981|rock
+Peter Gabriel|Sledgehammer|1986|rock
+Queen|Another One Bites the Dust|1980|rock
+Queen|Under Pressure|1981|rock
+Queen|I Want to Break Free|1984|rock
+David Bowie|Let's Dance|1983|rock
+Bon Jovi|Livin' on a Prayer|1986|rock
+Bon Jovi|You Give Love a Bad Name|1986|rock
+Europe|The Final Countdown|1986|rock
+Journey|Don't Stop Believin'|1981|rock
+Survivor|Eye of the Tiger|1982|rock
+Toto|Africa|1982|rock
+Van Halen|Jump|1984|rock
+Guns N' Roses|Sweet Child o' Mine|1987|rock
+Guns N' Roses|Welcome to the Jungle|1987|metal
+Def Leppard|Pour Some Sugar on Me|1987|rock
+AC/DC|Back in Black|1980|rock
+Metallica|Master of Puppets|1986|metal
+Iron Maiden|Run to the Hills|1982|metal
+Bruce Springsteen|Born in the U.S.A.|1984|rock
+Bruce Springsteen|Dancing in the Dark|1984|rock
+Dire Straits|Money for Nothing|1985|rock
+Dire Straits|Walk of Life|1985|rock
+U2|With or Without You|1987|rock
+U2|Sunday Bloody Sunday|1983|rock
+The Police|Every Breath You Take|1983|rock
+Billy Idol|White Wedding|1982|rock
+Joan Jett & the Blackhearts|I Love Rock 'n' Roll|1981|rock
+Pat Benatar|Love Is a Battlefield|1983|rock
+Heart|Alone|1987|ballad
+Roxette|The Look|1989|pop
+Fleetwood Mac|Everywhere|1987|pop
+Kate Bush|Running Up That Hill|1985|alt
+The Cure|Just Like Heaven|1987|alt
+The Cure|Lovesong|1989|alt
+The Smiths|There Is a Light That Never Goes Out|1986|alt
+The Smiths|This Charming Man|1983|alt
+R.E.M.|The One I Love|1987|alt
+Pixies|Where Is My Mind?|1988|alt
+The Stone Roses|I Wanna Be Adored|1989|alt
+Talking Heads|Burning Down the House|1983|alt
+The Clash|Should I Stay or Should I Go|1982|alt
+INXS|Need You Tonight|1987|rock
+Crowded House|Don't Dream It's Over|1986|pop
+Men at Work|Down Under|1981|pop
+The Bangles|Walk Like an Egyptian|1986|pop
+Huey Lewis & the News|The Power of Love|1985|rock
+Kenny Loggins|Footloose|1984|rock
+Irene Cara|Flashdance... What a Feeling|1983|dance
+Berlin|Take My Breath Away|1986|ballad
+Foreigner|I Want to Know What Love Is|1984|ballad
+REO Speedwagon|Keep On Loving You|1980|ballad
+Chris de Burgh|The Lady in Red|1986|ballad
+Tina Turner|What's Love Got to Do with It|1984|pop
+Tina Turner|The Best|1989|pop
+Janet Jackson|Rhythm Nation|1989|rnb
+Paula Abdul|Straight Up|1988|pop
+Tiffany|I Think We're Alone Now|1987|pop
+Kool & the Gang|Celebration|1980|funk
+Rick James|Super Freak|1981|funk
+Chaka Khan|I Feel for You|1984|funk
+Stevie Wonder|I Just Called to Say I Love You|1984|funk
+Sade|Smooth Operator|1984|funk
+Run-DMC|Walk This Way|1986|hiphop
+Beastie Boys|(You Gotta) Fight for Your Right (To Party!)|1986|hiphop
+Grandmaster Flash and the Furious Five|The Message|1982|hiphop
+Public Enemy|Fight the Power|1989|hiphop
+Salt-N-Pepa|Push It|1987|hiphop
+Bobby McFerrin|Don't Worry Be Happy|1988|pop
+Cher|If I Could Turn Back Time|1989|pop
+Soul II Soul|Back to Life|1989|rnb
+Yazoo|Only You|1982|synth
+Alphaville|Forever Young|1984|synth
+Nena|99 Luftballons|1983|synth
+Frankie Goes to Hollywood|Relax|1983|synth
+Billy Ocean|Caribbean Queen|1984|funk
+Starship|Nothing's Gonna Stop Us Now|1987|pop
+Bryan Adams|Summer of '69|1984|rock
+Mr. Mister|Broken Wings|1985|rock
+UB40|Red Red Wine|1983|reggae
+Bob Marley & The Wailers|Could You Be Loved|1980|reggae
+Eddy Grant|Electric Avenue|1982|reggae
+Erasure|A Little Respect|1988|synth
+Ultravox|Vienna|1981|synth
+Orchestral Manoeuvres in the Dark|Enola Gay|1980|synth
+Madness|Our House|1982|pop
+The Pogues|Fairytale of New York|1987|alt
+Band Aid|Do They Know It's Christmas?|1984|pop
+Simply Red|Holding Back the Years|1985|funk
+Fine Young Cannibals|She Drives Me Crazy|1989|pop
+Tracy Chapman|Fast Car|1988|alt
+Cutting Crew|(I Just) Died in Your Arms|1986|rock
+Whitney Houston|Greatest Love of All|1985|ballad`;
+
+const RAW90 = `Nirvana|Smells Like Teen Spirit|1991|grunge
+Nirvana|Come as You Are|1991|grunge
+Pearl Jam|Alive|1991|grunge
+Soundgarden|Black Hole Sun|1994|grunge
+Alice in Chains|Man in the Box|1990|grunge
+Stone Temple Pilots|Plush|1993|grunge
+Radiohead|Creep|1992|alt
+Radiohead|Karma Police|1997|alt
+R.E.M.|Losing My Religion|1991|alt
+The Cranberries|Zombie|1994|alt
+The Cranberries|Linger|1993|alt
+Red Hot Chili Peppers|Under the Bridge|1991|alt
+Red Hot Chili Peppers|Scar Tissue|1999|alt
+Foo Fighters|Everlong|1997|alt
+Green Day|Basket Case|1994|alt
+Green Day|Good Riddance (Time of Your Life)|1997|alt
+The Offspring|Self Esteem|1994|alt
+Weezer|Buddy Holly|1994|alt
+The Smashing Pumpkins|1979|1996|alt
+Beck|Loser|1993|alt
+No Doubt|Don't Speak|1995|alt
+Alanis Morissette|Ironic|1995|alt
+Alanis Morissette|You Oughta Know|1995|alt
+Garbage|Stupid Girl|1995|alt
+Blur|Song 2|1997|britpop
+Blur|Parklife|1994|britpop
+Oasis|Wonderwall|1995|britpop
+Oasis|Don't Look Back in Anger|1996|britpop
+Pulp|Common People|1995|britpop
+The Verve|Bitter Sweet Symphony|1997|britpop
+Suede|Animal Nitrate|1993|britpop
+Supergrass|Alright|1995|britpop
+Manic Street Preachers|A Design for Life|1996|britpop
+Placebo|Pure Morning|1998|alt
+Metallica|Enter Sandman|1991|metal
+Metallica|Nothing Else Matters|1991|metal
+Rage Against the Machine|Killing in the Name|1992|metal
+Guns N' Roses|November Rain|1991|rock
+Aerosmith|I Don't Want to Miss a Thing|1998|rock
+Bon Jovi|Always|1994|ballad
+Bryan Adams|(Everything I Do) I Do It for You|1991|ballad
+Meat Loaf|I'd Do Anything for Love (But I Won't Do That)|1993|rock
+Queen|The Show Must Go On|1991|rock
+U2|One|1991|rock
+Goo Goo Dolls|Iris|1998|rock
+Third Eye Blind|Semi-Charmed Life|1997|rock
+Matchbox Twenty|3AM|1996|rock
+Lenny Kravitz|Are You Gonna Go My Way|1993|rock
+Santana|Smooth|1999|rock
+Sheryl Crow|All I Wanna Do|1994|rock
+Natalie Imbruglia|Torn|1997|pop
+Spice Girls|Wannabe|1996|pop
+Spice Girls|2 Become 1|1996|pop
+Backstreet Boys|I Want It That Way|1999|pop
+Backstreet Boys|Everybody (Backstreet's Back)|1997|pop
+*NSYNC|Tearin' Up My Heart|1997|pop
+Britney Spears|...Baby One More Time|1998|pop
+Christina Aguilera|Genie in a Bottle|1999|pop
+Take That|Back for Good|1995|pop
+Robbie Williams|Angels|1997|ballad
+Celine Dion|My Heart Will Go On|1997|ballad
+Whitney Houston|I Will Always Love You|1992|ballad
+Mariah Carey|Fantasy|1995|pop
+Mariah Carey|All I Want for Christmas Is You|1994|pop
+Madonna|Vogue|1990|dance
+Madonna|Frozen|1998|electronic
+Michael Jackson|Black or White|1991|pop
+Hanson|MMMBop|1997|pop
+Aqua|Barbie Girl|1997|dance
+Ricky Martin|Livin' la Vida Loca|1999|pop
+Shania Twain|Man! I Feel Like a Woman!|1997|pop
+Shania Twain|You're Still the One|1998|ballad
+Savage Garden|Truly Madly Deeply|1997|ballad
+Seal|Kiss from a Rose|1994|ballad
+Des'ree|You Gotta Be|1994|funk
+Wet Wet Wet|Love Is All Around|1994|ballad
+All Saints|Never Ever|1997|pop
+Cher|Believe|1998|dance
+Eiffel 65|Blue (Da Ba Dee)|1998|dance
+Haddaway|What Is Love|1993|dance
+Corona|The Rhythm of the Night|1993|dance
+Snap!|Rhythm Is a Dancer|1992|dance
+2 Unlimited|No Limit|1993|dance
+Vengaboys|We Like to Party! (The Vengabus)|1998|dance
+La Bouche|Be My Lover|1995|dance
+C+C Music Factory|Gonna Make You Sweat (Everybody Dance Now)|1990|dance
+Robin S|Show Me Love|1993|dance
+Daft Punk|Around the World|1997|electronic
+The Prodigy|Firestarter|1996|electronic
+Fatboy Slim|Praise You|1998|electronic
+The Chemical Brothers|Block Rockin' Beats|1997|electronic
+Moby|Porcelain|1999|electronic
+Massive Attack|Teardrop|1998|electronic
+Portishead|Glory Box|1994|electronic
+Underworld|Born Slippy .NUXX|1996|electronic
+Faithless|Insomnia|1995|electronic
+Robert Miles|Children|1995|electronic
+Deee-Lite|Groove Is in the Heart|1990|dance
+TLC|Waterfalls|1995|rnb
+TLC|No Scrubs|1999|rnb
+Destiny's Child|Bills, Bills, Bills|1999|rnb
+Boyz II Men|End of the Road|1992|rnb
+Lauryn Hill|Doo Wop (That Thing)|1998|rnb
+Fugees|Killing Me Softly|1996|rnb
+Aaliyah|Are You That Somebody?|1998|rnb
+Usher|You Make Me Wanna...|1997|rnb
+En Vogue|Don't Let Go (Love)|1996|rnb
+Montell Jordan|This Is How We Do It|1995|rnb
+Blackstreet|No Diggity|1996|rnb
+Coolio|Gangsta's Paradise|1995|hiphop
+2Pac|California Love|1995|hiphop
+The Notorious B.I.G.|Juicy|1994|hiphop
+Dr. Dre|Still D.R.E.|1999|hiphop
+Snoop Dogg|Gin and Juice|1994|hiphop
+Will Smith|Men in Black|1997|hiphop
+DJ Jazzy Jeff & The Fresh Prince|Summertime|1991|hiphop
+Eminem|My Name Is|1999|hiphop
+Wu-Tang Clan|C.R.E.A.M.|1993|hiphop
+House of Pain|Jump Around|1992|hiphop
+Vanilla Ice|Ice Ice Baby|1990|hiphop
+MC Hammer|U Can't Touch This|1990|hiphop
+Salt-N-Pepa|Shoop|1993|hiphop
+Missy Elliott|The Rain (Supa Dupa Fly)|1997|hiphop
+Sinéad O'Connor|Nothing Compares 2 U|1990|ballad
+Chris Isaak|Wicked Game|1990|ballad
+Jamiroquai|Virtual Insanity|1996|funk
+Mark Morrison|Return of the Mack|1996|rnb
+Shaggy|Boombastic|1995|reggae
+UB40|(I Can't Help) Falling in Love with You|1993|reggae
+Ace of Base|All That She Wants|1992|pop
+Ace of Base|The Sign|1993|pop
+Roxette|It Must Have Been Love|1990|ballad
+Texas|Say What You Want|1997|pop
+Chumbawamba|Tubthumping|1997|alt
+New Radicals|You Get What You Give|1998|alt
+Semisonic|Closing Time|1998|alt
+Sixpence None the Richer|Kiss Me|1997|pop
+Lou Bega|Mambo No. 5 (A Little Bit of...)|1999|pop
+Los del Río|Macarena|1995|dance
+Toni Braxton|Un-Break My Heart|1996|ballad`;
+
+const SONGS = [];
+[[RAW80, 80], [RAW90, 90]].forEach(([raw, dec]) => raw.split("\n").forEach(line => {
+  const [artist, title, year, genre] = line.split("|");
+  SONGS.push({ id: SONGS.length, artist, title, year: +year, genre, dec });
+}));
+
+const GENRES = {
+  pop: ["Pop", "#ff3d8b", "Pop Royalty"], rock: ["Rock", "#ff6b35", "Air-Guitar Hero"],
+  synth: ["Synth-pop & New Wave", "#b967ff", "Neon Synth Romantic"], alt: ["Alternative", "#22e4ff", "Indie Kid at Heart"],
+  metal: ["Metal", "#9aa7b8", "Headbanger"], hiphop: ["Hip-Hop", "#ffd23f", "Boom-Bap Head"],
+  rnb: ["R&B", "#ff8fd1", "Slow-Jam Connoisseur"], funk: ["Soul & Funk", "#ffa62b", "Groove Machine"],
+  ballad: ["Power Ballads", "#ff4d6d", "Power-Ballad Belter"], dance: ["Dance", "#3dff9a", "Dance-Floor Filler"],
+  electronic: ["Electronic", "#4d7cff", "Rave Survivor"], britpop: ["Britpop", "#ff5e5b", "Britpop Devotee"],
+  grunge: ["Grunge", "#c2a36b", "Flannel Philosopher"], reggae: ["Reggae", "#06d6a0", "Sunshine Skanker"]
+};
+
+const VERDICTS = [
+  [0, "Antipodes", "🌏", "Opposite ends of the planet. Separate car journeys recommended."],
+  [15, "Aux-Cable Enemies", "🔌", "Someone is getting thrown out of the car."],
+  [30, "Polite Nodders", "🙂", "You'll smile and nod at each other's playlists."],
+  [45, "Shared-Earbud Material", "🎧", "One earbud each, mostly happy."],
+  [60, "Road-Trip Approved", "🚗", "The playlist argument lasts under ten minutes."],
+  [75, "Mixtape Worthy", "📼", "Worth a hand-written tracklist."],
+  [90, "Soundmates", "💞", "Same song stuck in both your heads. Forever."]
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+function seededShuffle(a, seed) { a = a.slice(); let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); if (id !== "dating" && id !== "drop") stopAudio(); }
+
+/* ---------- state ---------- */
+const LS = "soundmates.me.v1", LSF = "soundmates.friends.v1", LSM = "soundmates.meta.v1";
+function blankProfile() { return { name: "", likes: [], dislikes: [], wins: {}, losses: {} }; }
+let P = Object.assign(blankProfile(), JSON.parse(localStorage.getItem(LS) || "{}"));
+let FRIENDS = JSON.parse(localStorage.getItem(LSF) || "[]");
+const saveP = () => localStorage.setItem(LS, JSON.stringify(P));
+const saveF = () => localStorage.setItem(LSF, JSON.stringify(FRIENDS));
+let decade = localStorage.getItem("soundmates.decade") || "all";
+const pool = () => SONGS.filter(s => decade === "all" || s.dec === +decade);
+const ratedCount = p => new Set([...p.likes, ...p.dislikes, ...Object.keys(p.wins).map(Number), ...Object.keys(p.losses).map(Number)]).size;
+
+/* ---------- Apple Music metadata (JSONP, no key needed) ---------- */
+const metaCache = JSON.parse(localStorage.getItem(LSM) || "{}");
+const metaPending = {};
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = "cb_" + Math.random().toString(36).slice(2), s = document.createElement("script");
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej("timeout"); }, 9000);
+    window[cb] = d => { done(); res(d); };
+    s.onerror = () => { done(); rej("error"); };
+    s.src = url + "&callback=" + cb; document.head.appendChild(s);
+  });
+}
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+function getMeta(song) {
+  if (song.id in metaCache) return Promise.resolve(metaCache[song.id]);
+  if (metaPending[song.id]) return metaPending[song.id];
+  const term = encodeURIComponent(song.artist.replace(/[*!]/g, "") + " " + song.title.replace(/\(.*?\)/g, ""));
+  return metaPending[song.id] = jsonp(`https://itunes.apple.com/search?term=${term}&entity=song&limit=10&country=GB`).then(d => {
+    const a = norm(song.artist).slice(0, 5), t = norm(song.title.replace(/\(.*?\)/g, "")).slice(0, 6);
+    const rs = (d.results || []).filter(r => r.previewUrl);
+    const r = rs.find(r => norm(r.artistName).includes(a) && norm(r.trackName).includes(t)) || rs.find(r => norm(r.artistName).includes(a)) || rs[0];
+    const m = r ? { art: (r.artworkUrl100 || "").replace("100x100bb", "600x600bb"), preview: r.previewUrl } : null;
+    metaCache[song.id] = m;
+    try { localStorage.setItem(LSM, JSON.stringify(metaCache)); } catch (e) { }
+    return m;
+  }).catch(() => null).finally(() => delete metaPending[song.id]);
+}
+
+/* ---------- audio ---------- */
+const audio = new Audio(); audio.volume = .85;
+let playingId = null, unlocked = false;
+document.addEventListener("pointerdown", () => { unlocked = true; }, { once: true, capture: true });
+document.addEventListener("keydown", () => { unlocked = true; }, { once: true, capture: true });
+function syncPlayButtons() { document.querySelectorAll(".playbtn").forEach(b => { const on = +b.dataset.id === playingId; b.classList.toggle("playing", on); b.textContent = on ? "❚❚" : "▶"; }); }
+async function playSong(song) {
+  const m = await getMeta(song); if (!m) return;
+  if (playingId === song.id && !audio.paused) return;
+  audio.src = m.preview; playingId = song.id;
+  audio.play().catch(() => { playingId = null; syncPlayButtons(); });
+  syncPlayButtons();
+}
+function stopAudio() { audio.pause(); playingId = null; syncPlayButtons(); }
+function togglePlay(song) { if (playingId === song.id && !audio.paused) stopAudio(); else { unlocked = true; playSong(song); } }
+audio.addEventListener("ended", () => { playingId = null; syncPlayButtons(); });
+
+/* ---------- card ---------- */
+function cardEl(song, extra = "") {
+  const el = document.createElement("div");
+  el.className = "card"; el.song = song;
+  const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent(song.artist + " " + song.title);
+  el.innerHTML = `<div class="stamp like">LIKE</div><div class="stamp nope">NOPE</div>
+    <div class="art"><div class="ph">📼</div><button class="playbtn" data-id="${song.id}" aria-label="Play preview">▶</button>${extra}</div>
+    <div class="info"><div class="meta">${song.year} · ${esc(GENRES[song.genre][0])}</div><h2>${esc(song.title)}</h2><p>${esc(song.artist)}</p>
+    <a class="yt" href="${yt}" target="_blank" rel="noopener">Full song on YouTube ↗</a></div>`;
+  const btn = el.querySelector(".playbtn");
+  btn.addEventListener("click", e => { e.stopPropagation(); togglePlay(song); });
+  getMeta(song).then(m => {
+    if (!m) { btn.disabled = true; return; }
+    if (m.art) { const art = el.querySelector(".art"); art.style.backgroundImage = `url("${m.art}")`; art.classList.add("has"); }
+  });
+  if (playingId === song.id) { btn.classList.add("playing"); btn.textContent = "❚❚"; }
+  return el;
+}
+
+/* ---------- MUSIC DATING ---------- */
+const D = { queue: [], history: [] };
+const LIKE_MSG = ["It's a match! 💘", "Swipe-right energy ✨", "Ooh, good taste 😏", "Added to the mixtape 📼", "Hearts in your eyes 😍", "Banger alert 🚨"];
+const NOPE_MSG = ["Ghosted 👻", "Left on read 📵", "Not your type 🙅", "Next! ⏭️", "It's not you, it's the synth 🎹"];
+function startDating() {
+  show("dating");
+  const rated = new Set([...P.likes, ...P.dislikes]);
+  // Same order for everyone, so two people rate the same songs and the match is meaningful
+  D.queue = seededShuffle(pool(), 1987).filter(s => !rated.has(s.id)); D.history = [];
+  renderStack();
+}
+function renderStack() {
+  const stack = $("#stack"); stack.innerHTML = "";
+  for (let i = Math.min(2, D.queue.length - 1); i >= 0; i--) stack.appendChild(cardEl(D.queue[i]));
+  activateTop();
+}
+function activateTop() {
+  const stack = $("#stack"), el = stack.lastElementChild;
+  $("#datingCount").textContent = `${P.likes.length + P.dislikes.length} rated · ${P.likes.length} ♥`;
+  if (!el || !el.song) {
+    stack.innerHTML = `<div class="empty"><div><div style="font-size:60px">🏁</div><p>You've rated every song in this decade.</p><button class="bigbtn" onclick="openFingerprint()">See my fingerprint 🫆</button></div></div>`;
+    stopAudio(); return;
+  }
+  el.classList.add("top"); attachSwipe(el);
+  D.queue.slice(3, 6).forEach(getMeta);
+  if ($("#autoplay").checked && unlocked) playSong(el.song); else if (playingId !== el.song.id) stopAudio();
+}
+function attachSwipe(el) {
+  let sx = 0, sy = 0, dx = 0, dy = 0, drag = false;
+  const like = el.querySelector(".like"), nope = el.querySelector(".nope");
+  el.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; drag = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; el.setPointerCapture(e.pointerId); el.style.transition = "none"; });
+  el.addEventListener("pointermove", e => {
+    if (!drag) return; dx = e.clientX - sx; dy = e.clientY - sy;
+    el.style.transform = `translate(${dx}px,${dy * .3}px) rotate(${dx / 16}deg)`;
+    like.style.opacity = Math.max(0, Math.min(1, dx / 90)); nope.style.opacity = Math.max(0, Math.min(1, -dx / 90));
+  });
+  const end = () => {
+    if (!drag) return; drag = false; el.style.transition = "";
+    if (Math.abs(dx) > 100) fling(el, dx > 0); else { el.style.transform = ""; like.style.opacity = nope.style.opacity = 0; }
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+function fling(el, right) {
+  if (!el || el.dataset.gone) return; el.dataset.gone = 1;
+  el.querySelector(right ? ".like" : ".nope").style.opacity = 1;
+  el.style.transition = "transform .38s ease-out, opacity .38s";
+  el.style.transform = `translate(${(right ? 1 : -1) * window.innerWidth * 1.1}px, 40px) rotate(${right ? 28 : -28}deg)`;
+  el.style.opacity = 0;
+  setTimeout(() => { el.remove(); decide(el.song, right); }, 260);
+}
+function decide(song, right) {
+  P.likes = P.likes.filter(i => i !== song.id); P.dislikes = P.dislikes.filter(i => i !== song.id);
+  (right ? P.likes : P.dislikes).push(song.id); saveP();
+  D.history.push(song); D.queue.shift();
+  if (Math.random() < .45) toast(pick(right ? LIKE_MSG : NOPE_MSG));
+  const n = D.queue[2], stack = $("#stack");
+  if (n) stack.insertBefore(cardEl(n), stack.firstChild);
+  activateTop(); updateHome();
+}
+function undo() {
+  const s = D.history.pop(); if (!s) { toast("Nothing to undo"); return; }
+  P.likes = P.likes.filter(i => i !== s.id); P.dislikes = P.dislikes.filter(i => i !== s.id); saveP();
+  D.queue.unshift(s); renderStack(); toast("Second chance ↺");
+}
+const topCard = () => { const el = $("#stack").lastElementChild; return el && el.song ? el : null; };
+$("#likeBtn").onclick = () => fling(topCard(), true);
+$("#nopeBtn").onclick = () => fling(topCard(), false);
+$("#undoBtn").onclick = undo;
+$("#datingFp").onclick = () => openFingerprint();
+$("#autoplay").checked = localStorage.getItem("soundmates.autoplay") !== "0";
+$("#autoplay").onchange = e => { localStorage.setItem("soundmates.autoplay", e.target.checked ? "1" : "0"); if (!e.target.checked) stopAudio(); else { const t = topCard(); if (t) { unlocked = true; playSong(t.song); } } };
+
+/* ---------- DROP BEAT ---------- */
+const B = { left: null, right: null, pool: [], rounds: 0, streak: 0, champ: null };
+const DROP_MSG = ["Dropped like it's hot 🔥", "Splash 💧", "Bye-bye 👋", "Into the bin 🗑️", "Mic drop 🎤"];
+function nextChallenger(exclude) {
+  for (let tries = 0; tries < 3; tries++) {
+    while (B.pool.length) { const s = B.pool.pop(); if (!exclude.includes(s.id)) return s; }
+    B.pool = shuffle(pool());
+  }
+  return pick(pool().filter(s => !exclude.includes(s.id)));
+}
+function startDrop() {
+  show("drop"); B.pool = shuffle(pool()); B.rounds = 0; B.streak = 0; B.champ = null;
+  B.left = nextChallenger([]); B.right = nextChallenger([B.left.id]);
+  renderDuel(true, true);
+}
+function renderDuel(newL, newR) {
+  const duel = $("#duel"); duel.innerHTML = "";
+  ["left", "right"].forEach((side, i) => {
+    const s = B[side];
+    const crown = B.champ === s.id && B.streak > 0 ? `<div class="crown">👑 ${B.streak} win${B.streak > 1 ? "s" : ""}</div>` : "";
+    const el = cardEl(s, crown);
+    if ((i === 0 && newL) || (i === 1 && newR)) el.classList.add("enter");
+    el.querySelector(".yt").remove();
+    const btn = document.createElement("button"); btn.className = "dropbtn"; btn.textContent = "Drop it 💧";
+    btn.onclick = () => dropSide(side, el); el.appendChild(btn); duel.appendChild(el);
+  });
+  const vs = document.createElement("div"); vs.className = "vs"; vs.textContent = "VS"; duel.appendChild(vs);
+  $("#dropCount").textContent = `Round ${B.rounds + 1}`;
+  getMeta(B.pool[B.pool.length - 1] || SONGS[0]);
+}
+function dropSide(side, el) {
+  if (el.classList.contains("dropped")) return;
+  const keep = side === "left" ? "right" : "left", loser = B[side], winner = B[keep];
+  P.wins[winner.id] = (P.wins[winner.id] || 0) + 1; P.losses[loser.id] = (P.losses[loser.id] || 0) + 1; saveP();
+  B.rounds++;
+  if (B.champ === winner.id) B.streak++; else { B.champ = winner.id; B.streak = 1; }
+  if (playingId === loser.id) stopAudio();
+  el.classList.add("dropped");
+  setTimeout(() => {
+    if (B.streak >= 5) {
+      toast(`🏆 ${winner.title} is unbeatable! Retiring a champion.`);
+      B.champ = null; B.streak = 0;
+      B.left = nextChallenger([winner.id]); B.right = nextChallenger([winner.id, B.left.id]);
+      renderDuel(true, true);
+    } else {
+      if (Math.random() < .35) toast(pick(DROP_MSG));
+      B[side] = nextChallenger([winner.id, loser.id]);
+      renderDuel(side === "left", side === "right");
+    }
+    updateHome();
+  }, 380);
+}
+$("#tiredBtn").onclick = () => openFingerprint();
+
+/* ---------- FINGERPRINT maths ---------- */
+function songScores(p) {
+  const L = new Set(p.likes), Dd = new Set(p.dislikes), out = {};
+  const ids = new Set([...p.likes, ...p.dislikes, ...Object.keys(p.wins).map(Number), ...Object.keys(p.losses).map(Number)]);
+  ids.forEach(id => {
+    let s = (L.has(id) ? 2 : 0) - (Dd.has(id) ? 2 : 0) + (p.wins[id] || 0) - (p.losses[id] || 0);
+    s = Math.max(-3, Math.min(3, s)); if (s && SONGS[id]) out[id] = s;
+  });
+  return out;
+}
+function tasteVector(p) {
+  const sc = songScores(p), sum = {}, cnt = {};
+  Object.entries(sc).forEach(([id, s]) => {
+    const song = SONGS[id];
+    [song.genre, "d" + song.dec].forEach(k => { sum[k] = (sum[k] || 0) + s; cnt[k] = (cnt[k] || 0) + 1; });
+  });
+  const v = {}; Object.keys(sum).forEach(k => v[k] = sum[k] / Math.sqrt(cnt[k]));
+  return v;
+}
+function cosine(a, b) {
+  let dot = 0, na = 0, nb = 0; const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  keys.forEach(k => { const x = a[k] || 0, y = b[k] || 0; dot += x * y; na += x * x; nb += y * y; });
+  return na && nb ? dot / Math.sqrt(na * nb) : 0;
+}
+function genreLove(p) {
+  const sc = songScores(p), pos = {};
+  Object.entries(sc).forEach(([id, s]) => { if (s > 0) pos[SONGS[id].genre] = (pos[SONGS[id].genre] || 0) + s; });
+  const total = Object.values(pos).reduce((a, b) => a + b, 0) || 1;
+  return Object.entries(pos).map(([g, v]) => [g, v / total]).sort((a, b) => b[1] - a[1]);
+}
+function decadeLean(p) {
+  const sc = songScores(p); let a = 0, b = 0;
+  Object.entries(sc).forEach(([id, s]) => { if (s > 0) SONGS[id].dec === 80 ? a += s : b += s; });
+  const t = a + b; return t ? a / t : .5;
+}
+function favourites(p, dec, n = 10) {
+  const sc = songScores(p);
+  return Object.entries(sc).filter(([id, s]) => s > 0 && SONGS[id].dec === dec).sort((a, b) => b[1] - a[1] || Math.random() - .5).slice(0, n).map(([id]) => SONGS[id]);
+}
+function persona(p) {
+  const g = genreLove(p); if (!g.length) return "Mystery Listener";
+  const lean = decadeLean(p);
+  const tail = lean > .65 ? " · 80s at Heart" : lean < .35 ? " · 90s Kid" : " · Decade-Hopper";
+  return GENRES[g[0][0]][2] + tail;
+}
+function match(a, b) {
+  const sa = songScores(a), sb = songScores(b);
+  const common = Object.keys(sa).filter(k => k in sb);
+  const gsim = cosine(tasteVector(a), tasteVector(b));
+  let sim = gsim;
+  if (common.length >= 3) {
+    const va = {}, vb = {}; common.forEach(k => { va[k] = sa[k]; vb[k] = sb[k]; });
+    const ssim = cosine(va, vb), w = Math.min(common.length / 20, .65);
+    sim = w * ssim + (1 - w) * gsim;
+  }
+  const pct = Math.round(Math.max(0, Math.min(100, (sim + 1) / 2 * 100)));
+  const both = common.filter(k => sa[k] > 0 && sb[k] > 0).map(k => SONGS[k]);
+  const hate = common.filter(k => sa[k] < 0 && sb[k] < 0).map(k => SONGS[k]);
+  const clash = common.filter(k => sa[k] * sb[k] < 0).map(k => ({ s: SONGS[k], mine: sa[k] > 0 }));
+  return { pct, both, hate, clash, common: common.length };
+}
+const verdictFor = pct => VERDICTS.slice().reverse().find(v => pct >= v[0]);
+
+/* ---------- encode / decode (stateless sharing) ---------- */
+function b64url(s) { let bin = ""; new TextEncoder().encode(s).forEach(b => bin += String.fromCharCode(b)); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function unb64url(c) { c = c.replace(/-/g, "+").replace(/_/g, "/"); while (c.length % 4) c += "="; return new TextDecoder().decode(Uint8Array.from(atob(c), ch => ch.charCodeAt(0))); }
+function encodeFP(p) {
+  const l = a => [...new Set(a)].map(n => n.toString(36)).join(".");
+  const m = o => Object.entries(o).filter(([, v]) => v > 0).map(([k, v]) => (+k).toString(36) + ":" + v.toString(36)).join(".");
+  return b64url(["1", (p.name || "").replace(/\|/g, "").slice(0, 40), l(p.likes), l(p.dislikes), m(p.wins), m(p.losses)].join("|"));
+}
+function decodeFP(code) {
+  const parts = unb64url(code.trim()).split("|");
+  if (parts[0] !== "1" || parts.length < 6) throw new Error("bad code");
+  const l = s => s ? s.split(".").map(x => parseInt(x, 36)).filter(n => SONGS[n]) : [];
+  const m = s => { const o = {}; if (s) s.split(".").forEach(kv => { const [k, v] = kv.split(":"); const id = parseInt(k, 36); if (SONGS[id]) o[id] = parseInt(v, 36) || 0; }); return o; };
+  return { name: parts[1] || "Mystery Listener", likes: l(parts[2]), dislikes: l(parts[3]), wins: m(parts[4]), losses: m(parts[5]) };
+}
+function extractCode(text) {
+  text = (text || "").trim(); if (!text) return null;
+  try { const j = JSON.parse(text); if (j && j.code) return j.code; } catch (e) { }
+  const i = text.indexOf("fp="); if (i >= 0) return text.slice(i + 3).split(/[&\s]/)[0];
+  return text.split(/\s/)[0];
+}
+const shareLink = () => location.origin + location.pathname + "#fp=" + encodeFP(P);
+
+/* ---------- FINGERPRINT screen ---------- */
+function fpSVG(p, size = 220) {
+  const g = genreLove(p).slice(0, 7), c = size / 2;
+  let seed = 0; (p.name + p.likes.join()).split("").forEach(ch => seed = (seed * 31 + ch.charCodeAt(0)) % 9973);
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let rings = "";
+  g.forEach(([genre, frac], i) => {
+    const r = 30 + i * 11, C = 2 * Math.PI * r, len = Math.max(.12, Math.min(1, frac * 2.2)) * C;
+    const a = len * (.35 + rnd() * .3), gap = 5 + rnd() * 8;
+    rings += `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${GENRES[genre][1]}" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="${a.toFixed(1)} ${gap.toFixed(1)} ${(len - a - gap).toFixed(1)} ${C.toFixed(1)}" transform="rotate(${(rnd() * 360) | 0} ${c} ${c})"/>`;
+  });
+  if (!g.length) rings = `<circle cx="${c}" cy="${c}" r="60" fill="none" stroke="#ffffff22" stroke-width="7" stroke-dasharray="6 10"/>`;
+  const init = esc(((p.name || "?").trim()[0] || "?").toUpperCase());
+  return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><circle cx="${c}" cy="${c}" r="20" fill="#2c1c48"/>
+    <text x="${c}" y="${c + 7}" text-anchor="middle" font-family="Righteous,sans-serif" font-size="20" fill="#fff">${init}</text>${rings}</svg>`;
+}
+function barsHTML(p) {
+  const g = genreLove(p).slice(0, 6);
+  if (!g.length) return `<p class="small">Like a few songs to see your genres.</p>`;
+  return `<div class="bars">${g.map(([k, v]) => `<div class="b"><div class="l"><span>${esc(GENRES[k][0])}</span><span>${Math.round(v * 100)}%</span></div>
+    <div class="t"><div class="f" style="width:${Math.max(4, v * 100)}%;background:${GENRES[k][1]}"></div></div></div>`).join("")}</div>`;
+}
+function splitHTML(p) {
+  const a = Math.round(decadeLean(p) * 100);
+  return `<div class="split"><div style="width:${a}%;background:#b967ff">${a > 12 ? "80s " + a + "%" : ""}</div><div style="width:${100 - a}%;background:#22e4ff;color:#08131f">${100 - a > 12 ? "90s " + (100 - a) + "%" : ""}</div></div>`;
+}
+const songLi = s => `<li>${esc(s.title)} <span>· ${esc(s.artist)}</span></li>`;
+function favHTML(p, label80 = "80s", label90 = "90s") {
+  const f80 = favourites(p, 80), f90 = favourites(p, 90);
+  const col = (lab, list) => `<div><div class="side">${lab}</div>${list.length ? `<ol class="songs">${list.map(songLi).join("")}</ol>` : `<p class="small">Nothing yet.</p>`}</div>`;
+  return `<div class="cols">${col(label80, f80)}${col(label90, f90)}</div>`;
+}
+function openFingerprint() {
+  show("fingerprint"); const n = ratedCount(P), body = $("#fpBody");
+  if (n < 5) {
+    body.innerHTML = `<div class="panel center"><div style="font-size:60px">🫆</div><h3>Not enough data yet</h3>
+      <p class="small">Rate at least 5 songs first (you've done ${n}).</p>
+      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 💧</button></div>${compareBoxHTML()}`;
+    wireCompareBox(); return;
+  }
+  body.innerHTML = `
+    <div class="panel"><h3>Your name</h3><input type="text" id="nameIn" maxlength="40" placeholder="So your matches know it's you" value="${esc(P.name)}"></div>
+    <div class="panel fp">${fpSVG(P)}<div class="persona">${esc(persona(P))}</div>
+      <p class="small">${P.likes.length} songs loved · ${P.dislikes.length} swiped left · ${Object.values(P.wins).reduce((a, b) => a + b, 0)} Drop Beat wins</p></div>
+    <div class="panel"><h3>Your sound</h3>${barsHTML(P)}<h3 style="margin-top:18px">Decade lean</h3>${splitHTML(P)}</div>
+    <div class="panel"><h3>Your top songs 🎶</h3>${favHTML(P)}</div>
+    <div class="panel"><h3>Share it</h3>
+      <p class="small" style="margin-top:-6px">Send this to someone. When they open it, they can play and see how well you match.</p>
+      <div class="row"><button class="bigbtn" id="shareBtn">Share 💌</button><button class="bigbtn cy" id="copyBtn">Copy link 🔗</button></div>
+      <button class="bigbtn ghost" id="dlBtn">Download my fingerprint file ⬇️</button></div>
+    ${friendsHTML()}${compareBoxHTML()}
+    <button class="bigbtn ghost" id="resetBtn" style="margin-top:6px;font-size:14px">Start over (clear my picks)</button>`;
+  $("#nameIn").oninput = e => { P.name = e.target.value.trim(); saveP(); };
+  $("#shareBtn").onclick = shareFP; $("#copyBtn").onclick = copyLink; $("#dlBtn").onclick = downloadFP;
+  $("#resetBtn").onclick = () => { if (confirm("Clear all your picks on this device?")) { P = blankProfile(); saveP(); updateHome(); show("home"); } };
+  wireCompareBox(); wireFriends();
+}
+function needName() { if (!P.name) { const n = prompt("What's your name? (so your matches know it's you)"); if (n) { P.name = n.trim().slice(0, 40); saveP(); const i = $("#nameIn"); if (i) i.value = P.name; } } }
+function fpFile() {
+  needName();
+  const data = { app: "Soundmates", version: 1, name: P.name, persona: persona(P), link: shareLink(), code: encodeFP(P),
+    favourites80s: favourites(P, 80, 20).map(s => `${s.artist} - ${s.title} (${s.year})`),
+    favourites90s: favourites(P, 90, 20).map(s => `${s.artist} - ${s.title} (${s.year})`),
+    genres: genreLove(P).map(([g, v]) => `${GENRES[g][0]} ${Math.round(v * 100)}%`), created: new Date().toISOString() };
+  const fname = (P.name || "my").replace(/[^\w-]+/g, "-") + "-music-fingerprint.json";
+  return new File([JSON.stringify(data, null, 2)], fname, { type: "application/json" });
+}
+async function shareFP() {
+  needName(); const url = shareLink(), text = `${P.name || "Someone"} sent you their Music Fingerprint 🫆 Are we Soundmates?`;
+  try {
+    const f = fpFile();
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ title: "My Music Fingerprint", text: text + "\n" + url, files: [f] }); return; }
+    if (navigator.share) { await navigator.share({ title: "My Music Fingerprint", text, url }); return; }
+  } catch (e) { if (e.name === "AbortError") return; }
+  copyLink();
+}
+async function copyLink() {
+  needName(); const url = shareLink();
+  try { await navigator.clipboard.writeText(url); toast("Link copied 🔗"); }
+  catch (e) { prompt("Copy this link:", url); }
+}
+function downloadFP() {
+  const f = fpFile(), a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Saved ⬇️");
+}
+function compareBoxHTML() {
+  return `<div class="panel"><h3>Compare with someone 💞</h3>
+    <textarea id="cmpIn" placeholder="Paste their link or code"></textarea>
+    <div class="row"><button class="bigbtn" id="cmpGo">Compare</button><button class="bigbtn ghost" id="cmpFileBtn">Open a file 📂</button></div>
+    <input type="file" id="cmpFile" accept=".json,application/json,text/plain" class="hidden"></div>`;
+}
+function wireCompareBox() {
+  $("#cmpGo").onclick = () => tryCompare($("#cmpIn").value);
+  $("#cmpFileBtn").onclick = () => $("#cmpFile").click();
+  $("#cmpFile").onchange = async e => { const f = e.target.files[0]; if (f) tryCompare(await f.text()); e.target.value = ""; };
+}
+function tryCompare(text) {
+  let other; try { other = decodeFP(extractCode(text)); } catch (e) { toast("That doesn't look like a fingerprint 🤔"); return; }
+  rememberFriend(other); openCompare(other, "fingerprint");
+}
+function rememberFriend(f) {
+  const code = encodeFP(f); FRIENDS = FRIENDS.filter(x => x.name !== f.name); FRIENDS.unshift({ name: f.name, code }); FRIENDS = FRIENDS.slice(0, 12); saveF();
+}
+function friendsHTML() {
+  if (!FRIENDS.length) return "";
+  return `<div class="panel friends"><h3>Your matches</h3>${FRIENDS.map((f, i) => {
+    let pct = "?"; try { pct = match(P, decodeFP(f.code)).pct + "%"; } catch (e) { }
+    return `<button data-fi="${i}"><span>${esc(f.name)}</span><b>${pct}</b></button>`; }).join("")}</div>`;
+}
+function wireFriends() { document.querySelectorAll("[data-fi]").forEach(b => b.onclick = () => openCompare(decodeFP(FRIENDS[+b.dataset.fi].code), "fingerprint")); }
+
+/* ---------- COMPARE screen ---------- */
+let cmpBack = "home";
+function openCompare(other, back = "home") {
+  cmpBack = back; show("compare");
+  const me = P.name || "You", them = other.name || "Them";
+  $("#cmpTitle").textContent = `${me} × ${them}`;
+  const body = $("#cmpBody");
+  if (ratedCount(P) < 5) {
+    body.innerHTML = `<div class="panel fp">${fpSVG(other)}<div class="persona">${esc(persona(other))}</div><p class="small">This is ${esc(them)}'s Music Fingerprint.</p></div>
+      <div class="banner">Rate at least <b>5 songs</b> to see how well you match ${esc(them)}.</div>
+      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 💧</button>`;
+    return;
+  }
+  const m = match(P, other), v = verdictFor(m.pct);
+  const list = (arr, empty) => arr.length ? `<ol class="songs">${arr.slice(0, 10).map(songLi).join("")}</ol>` : `<p class="small">${empty}</p>`;
+  body.innerHTML = `
+    <div class="panel">
+      <div style="display:flex;justify-content:center;gap:4px;align-items:center"><div style="width:110px">${fpSVG(P)}</div><div style="font-size:28px">×</div><div style="width:110px">${fpSVG(other)}</div></div>
+      <div class="score" id="pctNum">0%</div>
+      <div class="verdict">${v[2]} ${esc(v[1])}</div><p class="verdict-sub">${esc(v[3])}</p>
+      <div class="meter"><i id="meterDot"></i></div><div class="meter-l"><span>🌏 Antipodes</span><span>Soundmates 💞</span></div>
+      <p class="small center" style="margin-top:12px">${m.common} songs rated by both of you</p>
+    </div>
+    <div class="panel"><h3>You both love 💕</h3>${list(m.both, "No shared loves yet. Play more rounds!")}</div>
+    ${m.hate.length ? `<div class="panel"><h3>United in hatred 🤝</h3>${list(m.hate, "")}</div>` : ""}
+    ${m.clash.length ? `<div class="panel"><h3>Where you clash ⚔️</h3><ol class="songs">${m.clash.slice(0, 8).map(c => `<li>${esc(c.s.title)} <span>· ${c.mine ? esc(me) + " ♥ / " + esc(them) + " ✕" : esc(them) + " ♥ / " + esc(me) + " ✕"}</span></li>`).join("")}</ol></div>` : ""}
+    <div class="panel"><h3>${esc(them)}: ${esc(persona(other))}</h3>${barsHTML(other)}<h3 style="margin-top:18px">Decade lean</h3>${splitHTML(other)}</div>
+    <div class="panel"><h3>${esc(them)}'s favourites 🎶</h3>${favHTML(other, "80s", "90s")}</div>
+    <button class="bigbtn" onclick="openFingerprint()">Share mine back 💌</button>`;
+  requestAnimationFrame(() => {
+    const t0 = performance.now(), el = $("#pctNum");
+    const step = t => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(m.pct * e) + "%"; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); $("#meterDot").style.left = m.pct + "%";
+  });
+}
+$("#cmpBack").onclick = () => cmpBack === "fingerprint" ? openFingerprint() : show("home");
+
+/* ---------- HOME ---------- */
+let incoming = null;
+function updateHome() {
+  const n = ratedCount(P);
+  $("#fpHint").textContent = n >= 5 ? `${n} songs rated. Tap to see yours, share it, compare.` : "Make yours, share it, and see who you match.";
+  const ban = $("#incomingBanner");
+  if (incoming) {
+    ban.classList.remove("hidden");
+    ban.innerHTML = n >= 5
+      ? `<b>${esc(incoming.name)}</b> sent you their Music Fingerprint 🫆<br><button class="bigbtn" id="seeMatch">See our match 💞</button>`
+      : `<b>${esc(incoming.name)}</b> sent you their Music Fingerprint 🫆<br>Play a few rounds (at least 5 songs) to see how you match. Pick 80s, 90s or Both, then a game.`;
+    const b = $("#seeMatch"); if (b) b.onclick = () => openCompare(incoming, "home");
+  } else ban.classList.add("hidden");
+}
+document.querySelectorAll("#decadeSeg button").forEach(b => {
+  b.classList.toggle("on", b.dataset.d === decade);
+  b.onclick = () => { decade = b.dataset.d; localStorage.setItem("soundmates.decade", decade); document.querySelectorAll("#decadeSeg button").forEach(x => x.classList.toggle("on", x === b)); };
+});
+$("#goDating").onclick = startDating; $("#goDrop").onclick = startDrop; $("#goFp").onclick = () => openFingerprint();
+document.querySelectorAll("[data-home]").forEach(b => b.onclick = () => { show("home"); updateHome(); });
+document.addEventListener("keydown", e => {
+  if ($("#dating").classList.contains("on")) {
+    if (e.key === "ArrowRight") fling(topCard(), true);
+    else if (e.key === "ArrowLeft") fling(topCard(), false);
+    else if (e.key === " ") { e.preventDefault(); const t = topCard(); if (t) togglePlay(t.song); }
+  } else if ($("#drop").classList.contains("on")) {
+    const cards = document.querySelectorAll("#duel .card");
+    if (e.key === "ArrowLeft" && cards[0]) dropSide("left", cards[0]);
+    if (e.key === "ArrowRight" && cards[1]) dropSide("right", cards[1]);
+  }
+});
+
+/* incoming link: #fp=CODE */
+(function () {
+  const h = location.hash;
+  if (h.startsWith("#fp=")) {
+    try { incoming = decodeFP(h.slice(4)); rememberFriend(incoming); } catch (e) { toast("That link looks broken 🤔"); }
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  updateHome();
+  if (incoming && ratedCount(P) >= 5) openCompare(incoming, "home");
+})();
+</script>
+</body>
+</html>
