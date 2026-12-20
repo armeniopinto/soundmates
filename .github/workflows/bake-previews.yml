@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [index.html]
+    paths: [index.html, alpha/index.html]
 
 permissions:
   contents: write
@@ -22,19 +22,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Works in 15-minute chunks and commits after each one, so progress survives a cancelled run
+      # Works in 15-minute chunks and commits after each one, so progress survives a cancelled run.
+      # Bakes Soundmates (index.html -> meta.json) and SoundmatesAlpha (alpha/index.html -> alpha/meta.json).
       - name: Fetch previews from Apple Music
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           end=$((SECONDS + 19000))
-          while [ $SECONDS -lt $end ]; do
-            BUDGET_MIN=15 node scripts/build-meta.js index.html meta.json | tee run.log
-            git add meta.json
-            if ! git diff --cached --quiet; then
-              git commit -q -m "Bake song previews"
-              git pull -q --rebase origin main
-              git push -q origin HEAD:main
-            fi
-            grep -q "time budget used up" run.log || break
+          for dir in . alpha; do
+            [ -f "$dir/index.html" ] || continue
+            [ -f "$dir/meta.json" ] || echo "{}" > "$dir/meta.json"
+            while [ $SECONDS -lt $end ]; do
+              BUDGET_MIN=15 node scripts/build-meta.js "$dir/index.html" "$dir/meta.json" | tee /tmp/run.log
+              git add "$dir/meta.json"
+              if ! git diff --cached --quiet; then
+                git commit -q -m "Bake song previews ($dir)"
+                git pull -q --rebase origin main
+                git push -q origin HEAD:main
+              fi
+              grep -q "time budget used up" /tmp/run.log || break
+            done
           done

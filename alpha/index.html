@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Soundmates Alpha Gen · Swipe the 10s &amp; 20s</title>
+<meta name="description" content="Swipe 2010s and 2020s bangers, drop the mid ones, and get your music aura.">
+<meta property="og:title" content="Soundmates Alpha Gen">
+<meta property="og:description" content="Swipe 10s &amp; 20s songs, get your music aura, and see if we're Soundmates.">
+<meta property="og:image" content="https://soundmates.armeniopinto.com/alpha/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://soundmates.armeniopinto.com/alpha/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07070d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Unbounded:wght@600;800;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#140c24;--panel:#221538;--panel2:#2c1c48;--pink:#ff3d8b;--cyan:#22e4ff;--yellow:#ffd23f;--green:#3dff9a;--text:#f6f0ff;--muted:#a99cc4;--radius:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:var(--bg);
+  background-image:radial-gradient(ellipse at 20% -10%,#4a1a6b 0,transparent 55%),radial-gradient(ellipse at 110% 110%,#0d3b5c 0,transparent 50%);
+  background-attachment:fixed;overflow-x:hidden}
+h1,h2,h3,.disp{font-family:Righteous,Inter,sans-serif;font-weight:400;letter-spacing:.5px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+a{color:var(--cyan)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fade .3s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;min-height:44px}
+.iconbtn{width:44px;height:44px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:20px}
+.pill{background:var(--panel);padding:8px 14px;border-radius:99px;font-size:14px;color:var(--muted)}
+.logo{font-size:clamp(36px,11vw,54px);line-height:1;margin:18px 0 4px;text-align:center;
+  background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,61,139,.35))}
+.beta{font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;-webkit-text-fill-color:#140c24;background:var(--yellow);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:top;position:relative;top:6px}
+.tag{text-align:center;color:var(--muted);margin:0 0 10px}
+.dedication{text-align:center;font-family:Righteous,Inter,sans-serif;font-size:17px;letter-spacing:.5px;color:#ffc2dc;margin:0 0 22px;text-shadow:0 0 14px rgba(255,61,139,.45)}
+.dedication span{color:var(--pink);display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.dedication span{animation:none}}
+.seg{display:flex;background:var(--panel);border-radius:99px;padding:5px;gap:4px;margin:0 auto 22px;max-width:360px}
+.seg button{flex:1;padding:12px 0;border-radius:99px;font-weight:800;color:var(--muted);transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--pink),#b967ff);color:#fff;box-shadow:0 4px 18px rgba(255,61,139,.35)}
+.mode{display:block;width:100%;text-align:left;background:var(--panel);border-radius:var(--radius);padding:20px 96px 20px 20px;margin-bottom:14px;position:relative;overflow:hidden;transition:transform .15s}
+.mode:active{transform:scale(.98)}
+.mode h2{margin:0 0 4px;font-size:28px}
+.mode p{margin:0;color:var(--muted);line-height:1.4}
+.mode .emo{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:56px;opacity:.9}
+.mode.a{background:linear-gradient(135deg,#3a1450,#22153a)}
+.mode.b{background:linear-gradient(135deg,#0f3550,#22153a)}
+.mode.c{background:linear-gradient(135deg,#4d3a0b,#22153a)}
+.banner{background:linear-gradient(135deg,#ff3d8b33,#22e4ff22);border:1px solid #ff3d8b66;border-radius:18px;padding:14px 16px;margin-bottom:18px;line-height:1.4}
+.banner b{color:var(--yellow)}
+.small{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+/* cards */
+.stack{position:relative;height:min(62vh,560px);margin:6px auto 0;max-width:380px}
+.card{position:absolute;inset:0;background:var(--panel2);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  display:flex;flex-direction:column;touch-action:none;user-select:none;transition:transform .3s ease,opacity .3s;transform:translateY(18px) scale(.92);opacity:.6}
+.card:nth-last-child(2){transform:translateY(9px) scale(.96);opacity:.85}
+.card.top{transform:none;opacity:1;cursor:grab}
+.art{flex:1;min-height:0;background:linear-gradient(135deg,#ff3d8b,#7b2cbf 50%,#22e4ff);background-size:cover;background-position:center;position:relative}
+.art .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;opacity:.5}
+.art.has .ph{display:none}
+.playbtn{position:absolute;right:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:rgba(20,12,36,.78);backdrop-filter:blur(6px);font-size:26px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.playbtn.playing{background:var(--pink)}
+.playbtn[disabled]{opacity:.35}
+.info{padding:16px 18px 18px}
+.meta{font-size:13px;color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.info h2{margin:4px 0 2px;font-size:26px;line-height:1.1}
+.info p{margin:0;color:var(--muted);font-size:17px}
+.info .yt{font-size:13px;margin-top:6px;display:inline-block}
+.stamp{position:absolute;top:28px;padding:6px 14px;border:4px solid;border-radius:10px;font-family:Righteous;font-size:34px;opacity:0;pointer-events:none;z-index:2}
+.stamp.like{left:22px;color:var(--green);transform:rotate(-14deg)}
+.stamp.nope{right:22px;color:var(--pink);transform:rotate(14deg)}
+.actions{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:18px}
+.act{width:72px;height:72px;border-radius:50%;background:var(--panel);font-size:32px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .12s}
+.act:active{transform:scale(.9)}
+.act.no{color:var(--pink);border:2px solid #ff3d8b55}
+.act.yes{color:var(--green);border:2px solid #3dff9a55}
+.act.mini{width:50px;height:50px;font-size:20px;color:var(--yellow)}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:var(--panel);border-radius:var(--radius);color:var(--muted);line-height:1.5}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-120px);background:var(--panel2);border:1px solid #ffffff22;padding:12px 18px;border-radius:99px;font-weight:800;z-index:50;transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 10px 30px rgba(0,0,0,.4);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+/* drop beat */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.duel .card{position:relative;inset:auto;transform:none;opacity:1;height:auto;touch-action:auto;cursor:default}
+.duel .art{aspect-ratio:1;flex:none}
+.duel .card{outline:2px solid transparent;outline-offset:-2px;transition:outline-color .25s,box-shadow .25s}
+.duel .card.nowplaying{outline-color:var(--pink);box-shadow:0 0 18px rgba(255,61,139,.45),0 18px 40px rgba(0,0,0,.45)}
+.duel .playbtn{width:50px;height:50px;font-size:20px;right:10px;bottom:10px}
+.duel .info{padding:12px}
+.duel .info h2{font-size:18px}
+.duel .info p{font-size:14px}
+.dropbtn{margin:auto 12px 12px;padding:14px;border-radius:14px;background:#ff3d8b22;color:var(--pink);font-weight:800;border:2px solid #ff3d8b66;font-size:16px}
+.dropbtn:active{background:var(--pink);color:#fff}
+.vs{position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--yellow);color:#140c24;display:grid;place-items:center;font-family:Righteous;font-size:20px;z-index:3;box-shadow:0 0 0 6px var(--bg)}
+.crown{position:absolute;left:10px;top:10px;background:rgba(20,12,36,.8);padding:4px 10px;border-radius:99px;font-size:13px;font-weight:800;color:var(--yellow);z-index:2}
+.card.dropped{animation:drop .45s ease-in forwards}
+@keyframes drop{to{transform:translateY(120vh) rotate(18deg);opacity:0}}
+.card.enter{animation:enter .35s ease-out}
+@keyframes enter{from{transform:translateY(-30px) scale(.9);opacity:0}}
+@media (max-width:420px){.duel .info h2{font-size:16px}.duel .info{padding:10px}}
+.bigbtn{display:block;width:100%;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--pink),#b967ff);color:#fff;font-weight:800;font-size:17px;margin-top:16px;box-shadow:0 8px 24px rgba(255,61,139,.3)}
+.bigbtn.ghost{background:var(--panel);box-shadow:none;color:var(--text)}
+.bigbtn.cy{background:linear-gradient(135deg,#00b4d8,#22e4ff);color:#08131f}
+.row{display:flex;gap:10px}.row>*{flex:1}
+/* fingerprint */
+.panel{background:var(--panel);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.panel h3{margin:0 0 12px;font-size:20px}
+input[type=text],textarea{width:100%;background:#140c24;border:1px solid #ffffff22;border-radius:12px;color:var(--text);padding:13px 14px;font:inherit;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+.fp{display:flex;flex-direction:column;align-items:center;text-align:center}
+.fp svg{width:220px;height:220px;filter:drop-shadow(0 0 20px rgba(185,103,255,.35))}
+.persona{font-family:Righteous;font-size:28px;margin:8px 0 2px;color:var(--yellow)}
+.bars .b{margin:9px 0}
+.bars .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.bars .t{height:10px;border-radius:99px;background:#140c24;overflow:hidden}
+.bars .f{height:100%;border-radius:99px}
+.split{display:flex;height:34px;border-radius:12px;overflow:hidden;font-weight:800;font-size:14px}
+.split div{display:grid;place-items:center;min-width:0;white-space:nowrap;overflow:hidden}
+ol.songs{margin:0;padding-left:22px;line-height:1.55}
+ol.songs li span{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.cols{grid-template-columns:1fr}}
+.side{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:6px}
+/* compare */
+.score{font-family:Righteous;font-size:96px;line-height:1;text-align:center;margin-top:10px;
+  background:linear-gradient(90deg,var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+.verdict{text-align:center;font-family:Righteous;font-size:34px;margin:6px 0 2px}
+.verdict-sub{text-align:center;color:var(--muted);margin:0 0 18px}
+.meter{position:relative;height:14px;border-radius:99px;background:linear-gradient(90deg,#4d7cff,#b967ff,#ff3d8b,#ffd23f);margin:18px 6px 6px}
+.meter i{position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px var(--bg);transition:left 1.4s cubic-bezier(.2,.8,.2,1);left:0}
+.meter-l{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding:0 2px}
+.friends button{display:flex;justify-content:space-between;width:100%;padding:12px 14px;background:#140c24;border-radius:12px;margin-top:8px;text-align:left}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;opacity:.7}
+.hidden{display:none!important}
+.switch{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+/* ---- SoundmatesAlpha theme ---- */
+:root{--bg:#07070d;--panel:#14141f;--panel2:#1b1b2a;--pink:#ff2e93;--cyan:#00e5ff;--yellow:#c6ff00;--green:#39ff88;--text:#ffffff;--muted:#a3a3bd}
+body{background:var(--bg);background-image:none}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 20% 20%,#ff2e9355 0,transparent 35%),radial-gradient(circle at 80% 30%,#00e5ff44 0,transparent 35%),radial-gradient(circle at 50% 90%,#c6ff0033 0,transparent 40%);
+  filter:blur(30px);animation:blobs 18s ease-in-out infinite alternate}
+@keyframes blobs{to{transform:translate(4%,-3%) rotate(8deg) scale(1.08)}}
+h1,h2,h3,.disp,.persona,.verdict,.score,.stamp,.vs{font-family:Unbounded,Inter,sans-serif;font-weight:800;letter-spacing:-.5px}
+.logo{font-weight:900;font-size:clamp(30px,9.5vw,48px);background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 22px rgba(198,255,0,.35))}
+.gen{display:table;margin:2px auto 12px;font-family:Unbounded,Inter,sans-serif;font-weight:900;font-size:14px;letter-spacing:3px;color:#07070d;background:var(--yellow);border-radius:8px;padding:4px 10px 4px 13px;box-shadow:0 0 18px rgba(198,255,0,.45)}
+.thanks{text-align:center;font-weight:800;font-size:14px;line-height:1.35;color:#07070d;background:linear-gradient(90deg,var(--yellow),var(--cyan));border-radius:14px;padding:10px 14px;margin:4px 0 6px;box-shadow:0 0 22px rgba(198,255,0,.3)}
+.aura{text-align:center;font-family:Unbounded,Inter,sans-serif;font-weight:800;font-size:15px;color:var(--yellow);margin:0 0 20px;min-height:20px;text-shadow:0 0 14px rgba(198,255,0,.5)}
+.aurapill{color:var(--yellow);font-weight:800;transition:transform .2s}
+.aurapill.pop{animation:auraPop .45s ease}
+@keyframes auraPop{40%{transform:scale(1.35);color:#fff}}
+.seg button.on{background:linear-gradient(135deg,var(--pink),#7b2cff)}
+.mode{border:1px solid #ffffff14}
+.mode.a{background:linear-gradient(135deg,#4a0f35,#14141f)}
+.mode.b{background:linear-gradient(135deg,#06324a,#14141f)}
+.mode.c{background:linear-gradient(135deg,#2f4200,#14141f)}
+.mode h2{font-size:24px}
+.card{border:1px solid #ffffff1a}
+.stamp{font-size:28px}
+.stamp.like{color:var(--yellow)}
+.act.yes{color:var(--yellow);border-color:#c6ff0066}
+.bigbtn{background:linear-gradient(135deg,var(--pink),#7b2cff);font-family:Unbounded,Inter,sans-serif;font-weight:800;font-size:15px}
+.bigbtn.ghost{background:var(--panel);font-family:Inter,sans-serif;font-size:16px}
+.bigbtn.cy{background:linear-gradient(135deg,var(--yellow),var(--cyan));color:#07070d}
+input[type=text],textarea{background:#07070d}
+.friends button{background:#07070d}
+.bars .t{background:#07070d}
+.vs{background:var(--yellow);color:#07070d}
+.score{background:linear-gradient(90deg,var(--pink),var(--yellow));-webkit-background-clip:text;background-clip:text}
+.meter{background:linear-gradient(90deg,#4d7cff,#7b2cff,#ff2e93,#c6ff00)}
+.fx{position:fixed;z-index:60;pointer-events:none;font-size:30px;animation:fx 1s ease-out forwards}
+@keyframes fx{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){body::before,.fx,.aurapill.pop{animation:none}.fx{display:none}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+
+<!-- HOME -->
+<section class="screen on" id="home">
+  <div class="thanks">🙌 Huge thanks to our testers: the kids in Exminster and Winkleigh!</div>
+  <h1 class="logo">SOUNDMATES</h1><div class="gen">ALPHA GEN</div>
+  <p class="tag">Swipe the 10s &amp; 20s. Find your Soundmate. ⚡</p>
+  <p class="aura" id="auraHome"></p>
+  <div id="incomingBanner" class="banner hidden"></div>
+  <div class="seg" id="decadeSeg">
+    <button data-d="10">10s</button><button data-d="20">20s</button><button data-d="all" class="on">Both</button>
+  </div>
+  <button class="mode a" id="goDating"><h2>Music Dating</h2><p>One song at a time.<br>Swipe right if it slaps.</p><span class="emo">💘</span></button>
+  <button class="mode b" id="goDrop"><h2>Drop Beat</h2><p>Two songs. Drop the mid one.<br>Keep going till you're done.</p><span class="emo">🎤</span></button>
+  <button class="mode c" id="goFp"><h2>Music Fingerprint</h2><p id="fpHint">Get your music aura. Share it. See who you match.</p><span class="emo">🫆</span></button>
+  <button class="bigbtn ghost" id="clearBtn" style="font-size:14px;padding:12px">Clear my history and start from scratch 🗑️</button>
+  <footer>Beta · <span id="songTotal"></span> songs · Previews and artwork from Apple Music.<br>Nothing is stored on a server: your picks stay on this device until you share them.</footer>
+</section>
+
+<!-- DATING -->
+<section class="screen" id="dating">
+  <div class="topbar">
+    <button class="iconbtn" data-home aria-label="Home">←</button>
+    <span class="pill" id="datingCount">0 rated</span><span class="pill aurapill" id="auraPill">✨ 0</span>
+    <label class="switch"><input type="checkbox" id="autoplay" checked> Auto-play</label>
+  </div>
+  <div class="stack" id="stack"></div>
+  <div class="actions">
+    <button class="act mini" id="undoBtn" aria-label="Undo">↺</button>
+    <button class="act no" id="nopeBtn" aria-label="Nope">✕</button>
+    <button class="act yes" id="likeBtn" aria-label="Like">♥</button>
+    <button class="act mini" id="datingFp" aria-label="My fingerprint">🫆</button>
+  </div>
+  <p class="small center" style="margin-top:14px">Swipe, tap the buttons, or use ← →</p>
+  <button class="bigbtn ghost" id="datingTired">I'm done · show my aura 🫆</button>
+</section>
+
+<!-- DROP BEAT -->
+<section class="screen" id="drop">
+  <div class="topbar">
+    <button class="iconbtn" data-home aria-label="Home">←</button>
+    <span class="pill" id="dropCount">Round 1</span>
+    <span class="pill aurapill" id="auraPill2">✨ 0</span>
+  </div>
+  <h2 class="center" style="margin:4px 0 14px">Drop the mid one 🎤</h2>
+  <div class="duel" id="duel"></div>
+  <button class="bigbtn ghost" id="tiredBtn">I'm done · show my aura 🫆</button>
+</section>
+
+<!-- FINGERPRINT -->
+<section class="screen" id="fingerprint">
+  <div class="topbar">
+    <button class="iconbtn" data-home aria-label="Home">←</button>
+    <span class="pill">Music Fingerprint</span>
+    <span class="pill" style="visibility:hidden">.</span>
+  </div>
+  <div id="fpBody"></div>
+</section>
+
+<!-- COMPARE -->
+<section class="screen" id="compare">
+  <div class="topbar">
+    <button class="iconbtn" id="cmpBack" aria-label="Back">←</button>
+    <span class="pill" id="cmpTitle">Match</span>
+    <span class="pill" style="visibility:hidden">.</span>
+  </div>
+  <div id="cmpBody"></div>
+</section>
+</div>
+
+<script>
+"use strict";
+/* ---------- SONG LIBRARY (append only: ids are positions) ---------- */
+const RAW10 = `Mark Ronson ft. Bruno Mars|Uptown Funk|2014|pop
+Pharrell Williams|Happy|2013|pop
+Adele|Rolling in the Deep|2010|pop
+Adele|Someone like You|2011|pop
+Adele|Set Fire to the Rain|2011|pop
+Adele|Hello|2015|pop
+Adele|Skyfall|2012|pop
+Ed Sheeran|Shape of You|2017|pop
+Ed Sheeran|Thinking Out Loud|2014|pop
+Ed Sheeran|Perfect|2017|pop
+Ed Sheeran|Castle on the Hill|2017|pop
+Ed Sheeran|The A Team|2011|pop
+Ed Sheeran|Photograph|2014|pop
+Ed Sheeran|Galway Girl|2017|pop
+Taylor Swift|Shake It Off|2014|pop
+Taylor Swift|Blank Space|2014|pop
+Taylor Swift|Style|2014|pop
+Taylor Swift|Bad Blood|2015|pop
+Taylor Swift|We Are Never Ever Getting Back Together|2012|pop
+Taylor Swift|I Knew You Were Trouble|2012|pop
+Taylor Swift|Look What You Made Me Do|2017|pop
+Taylor Swift|Delicate|2018|pop
+Taylor Swift|ME!|2019|pop
+Taylor Swift|Lover|2019|pop
+Taylor Swift|Cruel Summer|2019|pop
+Katy Perry|Firework|2010|pop
+Katy Perry|Teenage Dream|2010|pop
+Katy Perry|California Gurls|2010|pop
+Katy Perry|Roar|2013|pop
+Katy Perry|Dark Horse|2013|pop
+Katy Perry|Last Friday Night (T.G.I.F.)|2011|pop
+Katy Perry|E.T.|2011|pop
+Katy Perry|Wide Awake|2012|pop
+Lady Gaga|Born This Way|2011|pop
+Lady Gaga|Alejandro|2010|pop
+Lady Gaga|The Edge of Glory|2011|pop
+Lady Gaga & Bradley Cooper|Shallow|2018|pop
+Bruno Mars|Just the Way You Are|2010|pop
+Bruno Mars|Grenade|2010|pop
+Bruno Mars|Locked Out of Heaven|2012|pop
+Bruno Mars|When I Was Your Man|2013|pop
+Bruno Mars|Treasure|2013|pop
+Bruno Mars|24K Magic|2016|pop
+Bruno Mars|That's What I Like|2017|rnb
+Bruno Mars|The Lazy Song|2011|pop
+Rihanna|Only Girl (In the World)|2010|dance
+Rihanna ft. Calvin Harris|We Found Love|2011|dance
+Rihanna|Diamonds|2012|pop
+Rihanna|Rude Boy|2010|pop
+Rihanna|What's My Name?|2010|pop
+Rihanna|Where Have You Been|2012|dance
+Rihanna ft. Drake|Work|2016|rnb
+Rihanna|Needed Me|2016|rnb
+Rihanna|Stay|2013|pop
+Beyoncé|Run the World (Girls)|2011|pop
+Beyoncé|Love on Top|2011|rnb
+Beyoncé|Formation|2016|rnb
+Sia|Chandelier|2014|pop
+Sia|Cheap Thrills|2016|pop
+Sia|Titanium|2011|edm
+Justin Bieber|Baby|2010|pop
+Justin Bieber|Sorry|2015|pop
+Justin Bieber|Love Yourself|2015|pop
+Justin Bieber|What Do You Mean?|2015|pop
+Justin Bieber|Boyfriend|2012|pop
+Luis Fonsi & Daddy Yankee ft. Justin Bieber|Despacito (Remix)|2017|latin
+Ariana Grande|Problem|2014|pop
+Ariana Grande|Break Free|2014|pop
+Ariana Grande|Bang Bang|2014|pop
+Ariana Grande|Into You|2016|pop
+Ariana Grande|Side to Side|2016|pop
+Ariana Grande|No Tears Left to Cry|2018|pop
+Ariana Grande|God Is a Woman|2018|pop
+Ariana Grande|Thank U, Next|2018|pop
+Ariana Grande|7 Rings|2019|pop
+Ariana Grande|Dangerous Woman|2016|pop
+Dua Lipa|New Rules|2017|pop
+Dua Lipa|IDGAF|2018|pop
+Dua Lipa|Be the One|2015|pop
+Dua Lipa|Don't Start Now|2019|pop
+Calvin Harris & Dua Lipa|One Kiss|2018|dance
+Calvin Harris|Feel So Close|2011|edm
+Calvin Harris|Summer|2014|edm
+Calvin Harris ft. Ellie Goulding|Outside|2014|edm
+Calvin Harris ft. Rihanna|This Is What You Came For|2016|edm
+Calvin Harris ft. Frank Ocean & Migos|Slide|2017|pop
+Calvin Harris & Disciples|How Deep Is Your Love|2015|dance
+Ellie Goulding|Lights|2011|pop
+Ellie Goulding|Burn|2013|pop
+Ellie Goulding|Love Me like You Do|2015|pop
+Ellie Goulding|Anything Could Happen|2012|pop
+Avicii|Levels|2011|edm
+Avicii|Wake Me Up|2013|edm
+Avicii|Hey Brother|2013|edm
+Avicii|The Nights|2014|edm
+Avicii|Waiting for Love|2015|edm
+Avicii ft. Aloe Blacc|SOS|2019|edm
+David Guetta ft. Nicki Minaj|Turn Me On|2011|edm
+David Guetta ft. Usher|Without You|2011|edm
+Swedish House Mafia|Don't You Worry Child|2012|edm
+Swedish House Mafia|Save the World|2011|edm
+Zedd ft. Foxes|Clarity|2012|edm
+Zedd, Maren Morris & Grey|The Middle|2018|pop
+The Chainsmokers ft. Halsey|Closer|2016|edm
+The Chainsmokers ft. Daya|Don't Let Me Down|2016|edm
+The Chainsmokers & Coldplay|Something Just like This|2017|edm
+The Chainsmokers|Roses|2015|edm
+Marshmello & Bastille|Happier|2018|edm
+Marshmello ft. Khalid|Silence|2017|edm
+Major Lazer & DJ Snake ft. MØ|Lean On|2015|edm
+Major Lazer ft. Justin Bieber & MØ|Cold Water|2016|edm
+DJ Snake ft. Justin Bieber|Let Me Love You|2016|edm
+DJ Snake & Lil Jon|Turn Down for What|2013|edm
+Kygo & Selena Gomez|It Ain't Me|2017|edm
+Kygo ft. Conrad Sewell|Firestone|2014|edm
+Martin Garrix|Animals|2013|edm
+Martin Garrix & Dua Lipa|Scared to Be Lonely|2017|edm
+Alan Walker|Faded|2015|edm
+Clean Bandit ft. Jess Glynne|Rather Be|2014|dance
+Clean Bandit ft. Sean Paul & Anne-Marie|Rockabye|2016|dance
+Clean Bandit ft. Zara Larsson|Symphony|2017|dance
+Disclosure ft. Sam Smith|Latch|2012|dance
+Disclosure ft. AlunaGeorge|White Noise|2013|dance
+Duke Dumont ft. A*M*E|Need U (100%)|2013|dance
+Route 94 ft. Jess Glynne|My Love|2014|dance
+Rudimental ft. John Newman|Feel the Love|2012|dance
+Rudimental ft. Ella Eyre|Waiting All Night|2013|dance
+Sigala|Easy Love|2015|dance
+Jax Jones ft. Raye|You Don't Know Me|2016|dance
+Jonas Blue ft. Dakota|Fast Car|2015|dance
+Robin Schulz|Prayer in C|2014|dance
+Lost Frequencies|Are You with Me|2014|dance
+Mr Probz|Waves (Robin Schulz Remix)|2014|dance
+Kungs vs Cookin' on 3 Burners|This Girl|2016|dance
+Daft Punk ft. Pharrell Williams|Get Lucky|2013|dance
+Daft Punk ft. Julian Casablancas|Instant Crush|2013|dance
+Gotye ft. Kimbra|Somebody That I Used to Know|2011|indie
+Foster the People|Pumped Up Kicks|2011|indie
+fun. ft. Janelle Monáe|We Are Young|2012|indie
+fun.|Some Nights|2012|indie
+Lorde|Royals|2013|alt
+Lorde|Team|2013|alt
+Lorde|Green Light|2017|alt
+Lorde|Tennis Court|2013|alt
+Lana Del Rey|Video Games|2011|alt
+Lana Del Rey|Summertime Sadness|2012|alt
+Lana Del Rey|Born to Die|2011|alt
+Lana Del Rey|Young and Beautiful|2013|alt
+Lana Del Rey|West Coast|2014|alt
+Florence + the Machine|Dog Days Are Over|2010|indie
+Florence + the Machine|Shake It Out|2011|indie
+Imagine Dragons|Radioactive|2012|rock
+Imagine Dragons|Demons|2013|rock
+Imagine Dragons|Thunder|2017|rock
+Imagine Dragons|Believer|2017|rock
+Imagine Dragons|It's Time|2012|rock
+Twenty One Pilots|Stressed Out|2015|alt
+Twenty One Pilots|Heathens|2016|alt
+Twenty One Pilots|Ride|2015|alt
+Arctic Monkeys|Do I Wanna Know?|2013|indie
+Arctic Monkeys|R U Mine?|2012|indie
+Arctic Monkeys|Why'd You Only Call Me When You're High?|2013|indie
+The 1975|Chocolate|2013|indie
+The 1975|Somebody Else|2016|indie
+The 1975|The Sound|2016|indie
+The 1975|Robbers|2013|indie
+The 1975|Love It If We Made It|2018|indie
+Tame Impala|The Less I Know the Better|2015|indie
+Tame Impala|Feels like We Only Go Backwards|2012|indie
+Tame Impala|Let It Happen|2015|indie
+Glass Animals|Gooey|2014|indie
+Vance Joy|Riptide|2013|indie
+Of Monsters and Men|Little Talks|2011|indie
+Mumford & Sons|I Will Wait|2012|indie
+The Lumineers|Ho Hey|2012|indie
+The Lumineers|Ophelia|2016|indie
+Hozier|Take Me to Church|2013|indie
+George Ezra|Budapest|2014|indie
+George Ezra|Shotgun|2018|pop
+George Ezra|Paradise|2018|pop
+Bastille|Pompeii|2013|indie
+Bastille|Things We Lost in the Fire|2013|indie
+Two Door Cinema Club|What You Know|2011|indie
+Two Door Cinema Club|Undercover Martyn|2010|indie
+Alt-J|Breezeblocks|2012|indie
+Alt-J|Left Hand Free|2014|indie
+Passion Pit|Take a Walk|2012|indie
+Cage the Elephant|Cigarette Daydreams|2013|indie
+Walk the Moon|Shut Up and Dance|2014|rock
+Portugal. The Man|Feel It Still|2017|indie
+Wolf Alice|Don't Delete the Kisses|2017|indie
+Catfish and the Bottlemen|Kathleen|2014|indie
+Catfish and the Bottlemen|7|2016|indie
+Blossoms|Charlemagne|2016|indie
+Sam Fender|Hypersonic Missiles|2019|indie
+Rex Orange County|Loving Is Easy|2017|indie
+Rex Orange County|Best Friend|2017|indie
+Cigarettes After Sex|Apocalypse|2017|indie
+Mac DeMarco|Chamber of Reflection|2014|indie
+Arcade Fire|Sprawl II (Mountains Beyond Mountains)|2010|indie
+The Neighbourhood|Sweater Weather|2012|alt
+Lewis Capaldi|Someone You Loved|2018|pop
+Lewis Capaldi|Before You Go|2019|pop
+Lewis Capaldi|Hold Me While You Wait|2019|pop
+Sam Smith|Stay with Me|2014|pop
+Sam Smith|I'm Not the Only One|2014|pop
+Sam Smith|Too Good at Goodbyes|2017|pop
+Sam Smith|Writing's on the Wall|2015|pop
+James Arthur|Say You Won't Let Go|2016|pop
+James Arthur|Impossible|2012|pop
+James Bay|Hold Back the River|2014|pop
+Tom Odell|Another Love|2012|pop
+Calum Scott|Dancing on My Own|2016|pop
+Passenger|Let Her Go|2012|indie
+John Legend|All of Me|2013|rnb
+Jess Glynne|Hold My Hand|2015|pop
+Jess Glynne|Don't Be So Hard on Yourself|2015|pop
+Jess Glynne|I'll Be There|2018|pop
+Anne-Marie|2002|2018|pop
+Anne-Marie|Ciao Adios|2017|pop
+Marshmello & Anne-Marie|Friends|2018|edm
+Rita Ora|Anywhere|2017|pop
+Rita Ora|Hot Right Now|2012|dance
+Rita Ora|I Will Never Let You Down|2014|pop
+Little Mix|Wings|2012|pop
+Little Mix|Black Magic|2015|pop
+Little Mix ft. Jason Derulo|Secret Love Song|2016|pop
+Little Mix|Shout Out to My Ex|2016|pop
+Little Mix|Touch|2016|pop
+Little Mix|Woman like Me|2018|pop
+One Direction|What Makes You Beautiful|2011|pop
+One Direction|Best Song Ever|2013|pop
+One Direction|Story of My Life|2013|pop
+One Direction|Drag Me Down|2015|pop
+One Direction|Steal My Girl|2014|pop
+One Direction|Live While We're Young|2012|pop
+Harry Styles|Sign of the Times|2017|pop
+Harry Styles|Watermelon Sugar|2019|pop
+Harry Styles|Adore You|2019|pop
+Harry Styles|Lights Up|2019|pop
+Niall Horan|Slow Hands|2017|pop
+Louis Tomlinson ft. Steve Aoki|Just Hold On|2016|pop
+Shawn Mendes|Stitches|2015|pop
+Shawn Mendes|Treat You Better|2016|pop
+Shawn Mendes|There's Nothing Holdin' Me Back|2017|pop
+Shawn Mendes & Camila Cabello|Señorita|2019|pop
+Shawn Mendes|In My Blood|2018|pop
+Camila Cabello ft. Young Thug|Havana|2017|pop
+Fifth Harmony ft. Ty Dolla $ign|Work from Home|2016|pop
+Fifth Harmony ft. Kid Ink|Worth It|2015|pop
+Selena Gomez|Lose You to Love Me|2019|pop
+Selena Gomez|Same Old Love|2015|pop
+Selena Gomez|Good for You|2015|pop
+Selena Gomez & the Scene|Love You like a Love Song|2011|pop
+Demi Lovato|Sorry Not Sorry|2017|pop
+Demi Lovato|Heart Attack|2013|pop
+Demi Lovato|Cool for the Summer|2015|pop
+Miley Cyrus|Wrecking Ball|2013|pop
+Miley Cyrus|We Can't Stop|2013|pop
+Miley Cyrus|Malibu|2017|pop
+Charli XCX|Boom Clap|2014|pop
+Icona Pop ft. Charli XCX|I Love It|2012|dance
+Charli XCX|1999|2018|pop
+Iggy Azalea ft. Charli XCX|Fancy|2014|hiphop
+Meghan Trainor|All About That Bass|2014|pop
+Meghan Trainor|Lips Are Movin|2014|pop
+Jason Derulo|Want to Want Me|2015|pop
+Jason Derulo|Talk Dirty|2013|pop
+Jason Derulo|Trumpets|2013|pop
+Jason Derulo|Wiggle|2014|pop
+Pitbull ft. Ke$ha|Timber|2013|dance
+Pitbull ft. Ne-Yo, Afrojack & Nayer|Give Me Everything|2011|dance
+Kesha|We R Who We R|2010|pop
+Kesha|Die Young|2012|pop
+LMFAO|Party Rock Anthem|2011|dance
+Flo Rida|Good Feeling|2011|dance
+Flo Rida|Wild Ones|2011|dance
+Flo Rida|Whistle|2012|pop
+Carly Rae Jepsen|Call Me Maybe|2011|pop
+Carly Rae Jepsen|I Really Like You|2015|pop
+Owl City & Carly Rae Jepsen|Good Time|2012|pop
+OneRepublic|Counting Stars|2013|pop
+Maroon 5 ft. Christina Aguilera|Moves like Jagger|2011|pop
+Maroon 5|Payphone|2012|pop
+Maroon 5|One More Night|2012|pop
+Maroon 5|Sugar|2015|pop
+Maroon 5 ft. Cardi B|Girls like You|2018|pop
+Maroon 5|Memories|2019|pop
+Coldplay|Paradise|2011|rock
+Coldplay|A Sky Full of Stars|2014|rock
+Coldplay|Hymn for the Weekend|2016|rock
+Coldplay|Adventure of a Lifetime|2015|rock
+Coldplay ft. Rihanna|Princess of China|2011|rock
+Sia|Unstoppable|2016|pop
+Rag'n'Bone Man|Human|2016|pop
+Years & Years|King|2015|pop
+X Ambassadors|Renegades|2015|rock
+American Authors|Best Day of My Life|2013|indie
+The Script|Hall of Fame|2012|pop
+Muse|Madness|2012|rock
+Royal Blood|Figure It Out|2014|rock
+Royal Blood|Out of the Black|2014|rock
+The Black Keys|Lonely Boy|2011|rock
+The Black Keys|Gold on the Ceiling|2011|rock
+Foo Fighters|Walk|2011|rock
+Queens of the Stone Age|My God Is the Sun|2013|rock
+Greta Van Fleet|Highway Tune|2017|rock
+Panic! at the Disco|High Hopes|2018|rock
+Panic! at the Disco|Victorious|2015|rock
+Panic! at the Disco|This Is Gospel|2013|rock
+Fall Out Boy|Centuries|2014|rock
+Fall Out Boy|My Songs Know What You Did in the Dark (Light Em Up)|2013|rock
+Fall Out Boy|Uma Thurman|2015|rock
+Paramore|Ain't It Fun|2013|alt
+Paramore|Still into You|2013|alt
+Paramore|Hard Times|2017|alt
+Bring Me the Horizon|Throne|2015|rock
+Bring Me the Horizon|Drown|2014|rock
+Bring Me the Horizon|Can You Feel My Heart|2013|rock
+Linkin Park|Burn It Down|2012|rock
+Linkin Park|Heavy|2017|rock
+Green Day|Bang Bang|2016|rock
+Måneskin|Beggin'|2017|rock
+Billie Eilish|Bad Guy|2019|alt
+Billie Eilish|Ocean Eyes|2016|alt
+Billie Eilish|When the Party's Over|2018|alt
+Billie Eilish|Bury a Friend|2019|alt
+Billie Eilish|Lovely|2018|alt
+Billie Eilish|Everything I Wanted|2019|alt
+Halsey|Without Me|2018|pop
+Halsey|New Americana|2015|alt
+Halsey|Bad at Love|2017|pop
+Melanie Martinez|Dollhouse|2014|alt
+Clairo|Pretty Girl|2017|alt
+Conan Gray|Crush Culture|2018|alt
+Girl in Red|We Fell in Love in October|2018|alt
+Beabadoobee|Coffee|2017|alt
+Joji|Slow Dancing in the Dark|2018|alt
+Lauv|I Like Me Better|2017|pop
+Lauv|Paris in the Rain|2017|pop
+Khalid|Location|2016|rnb
+Khalid|Young Dumb & Broke|2017|rnb
+Khalid & Normani|Love Lies|2018|rnb
+Logic ft. Alessia Cara & Khalid|1-800-273-8255|2017|hiphop
+Alessia Cara|Scars to Your Beautiful|2015|pop
+Alessia Cara|Here|2015|rnb
+Troye Sivan|Youth|2015|pop
+Troye Sivan|My My My!|2018|pop
+Hailee Steinfeld|Starving|2016|pop
+Bebe Rexha|I'm a Mess|2018|pop
+Bebe Rexha & Florida Georgia Line|Meant to Be|2017|country
+Ava Max|Sweet but Psycho|2018|pop
+Lizzo|Truth Hurts|2017|pop
+Lizzo|Good as Hell|2016|pop
+Lizzo|Juice|2019|pop
+Post Malone|Rockstar|2017|hiphop
+Post Malone|Congratulations|2016|hiphop
+Post Malone|Better Now|2018|hiphop
+Post Malone|Psycho|2018|hiphop
+Post Malone|Circles|2019|pop
+Post Malone & Swae Lee|Sunflower|2018|hiphop
+Post Malone|White Iverson|2015|hiphop
+Post Malone|Wow.|2018|hiphop
+Drake|Hotline Bling|2015|hiphop
+Drake|God's Plan|2018|hiphop
+Drake|In My Feelings|2018|hiphop
+Drake ft. Wizkid & Kyla|One Dance|2016|hiphop
+Drake|Started from the Bottom|2013|hiphop
+Drake ft. Majid Jordan|Hold On, We're Going Home|2013|rnb
+Drake|Passionfruit|2017|rnb
+Drake ft. Rihanna|Take Care|2011|rnb
+Drake|Nice for What|2018|hiphop
+Kendrick Lamar|HUMBLE.|2017|hiphop
+Kendrick Lamar|Alright|2015|hiphop
+Kendrick Lamar|Swimming Pools (Drank)|2012|hiphop
+Kendrick Lamar|DNA.|2017|hiphop
+Kendrick Lamar & SZA|All the Stars|2018|hiphop
+Kanye West|Power|2010|hiphop
+Kanye West ft. Pusha T|Runaway|2010|hiphop
+Kanye West ft. Lil Pump|I Love It|2018|hiphop
+Eminem ft. Rihanna|Love the Way You Lie|2010|hiphop
+Eminem|Not Afraid|2010|hiphop
+Eminem ft. Rihanna|The Monster|2013|hiphop
+Eminem|Rap God|2013|hiphop
+Travis Scott|Sicko Mode|2018|hiphop
+Travis Scott|Goosebumps|2016|hiphop
+Travis Scott|Antidote|2015|hiphop
+Travis Scott|Highest in the Room|2019|hiphop
+J. Cole|No Role Modelz|2014|hiphop
+J. Cole|Middle Child|2019|hiphop
+Childish Gambino|This Is America|2018|hiphop
+Childish Gambino|Redbone|2016|rnb
+Mac Miller|Self Care|2018|hiphop
+Macklemore & Ryan Lewis|Thrift Shop|2012|hiphop
+Macklemore & Ryan Lewis|Can't Hold Us|2011|hiphop
+Macklemore & Ryan Lewis ft. Mary Lambert|Same Love|2012|hiphop
+Wiz Khalifa ft. Charlie Puth|See You Again|2015|hiphop
+Wiz Khalifa|Black and Yellow|2010|hiphop
+Charlie Puth|Attention|2017|pop
+Charlie Puth ft. Selena Gomez|We Don't Talk Anymore|2016|pop
+Nicki Minaj|Super Bass|2011|hiphop
+Nicki Minaj|Starships|2012|pop
+Nicki Minaj|Anaconda|2014|hiphop
+Cardi B|Bodak Yellow|2017|hiphop
+Cardi B, Bad Bunny & J Balvin|I Like It|2018|latin
+Cardi B|Money|2018|hiphop
+Megan Thee Stallion|Hot Girl Summer|2019|hiphop
+Migos ft. Lil Uzi Vert|Bad and Boujee|2016|hiphop
+Migos|Walk It Talk It|2018|hiphop
+Lil Uzi Vert|XO Tour Llif3|2017|hiphop
+Lil Nas X ft. Billy Ray Cyrus|Old Town Road (Remix)|2019|country
+Lil Nas X|Panini|2019|hiphop
+DaBaby|Suge|2019|hiphop
+Juice WRLD|Lucid Dreams|2018|hiphop
+Juice WRLD|All Girls Are the Same|2018|hiphop
+XXXTentacion|Sad!|2018|hiphop
+XXXTentacion|Changes|2018|hiphop
+XXXTentacion|Moonlight|2018|hiphop
+Lil Peep|Star Shopping|2015|hiphop
+Lil Peep & XXXTentacion|Falling Down|2018|hiphop
+Roddy Ricch|The Box|2019|hiphop
+Lil Baby & Gunna|Drip Too Hard|2018|hiphop
+Gunna ft. Lil Baby|Sold Out Dates|2018|hiphop
+21 Savage ft. J. Cole|A Lot|2018|hiphop
+Future|Mask Off|2017|hiphop
+A$AP Rocky|L$D|2015|hiphop
+Tyler, the Creator|See You Again|2017|hiphop
+Tyler, the Creator|Earfquake|2019|hiphop
+Tyler, the Creator|Who Dat Boy|2017|hiphop
+Rae Sremmurd ft. Gucci Mane|Black Beatles|2016|hiphop
+Rae Sremmurd|No Type|2014|hiphop
+Fetty Wap|Trap Queen|2014|hiphop
+Silentó|Watch Me (Whip/Nae Nae)|2015|hiphop
+Desiigner|Panda|2015|hiphop
+Kodak Black|Tunnel Vision|2017|hiphop
+Lil Pump|Gucci Gang|2017|hiphop
+Chance the Rapper ft. 2 Chainz & Lil Wayne|No Problem|2016|hiphop
+Stormzy|Shut Up|2015|hiphop
+Stormzy|Big for Your Boots|2017|hiphop
+Stormzy|Vossi Bop|2019|hiphop
+Stormzy|Crown|2019|hiphop
+Skepta|Shutdown|2015|hiphop
+Skepta|That's Not Me|2014|hiphop
+Dave ft. Fredo|Funky Friday|2018|hiphop
+Dave|Black|2019|hiphop
+AJ Tracey|Ladbroke Grove|2019|hiphop
+Headie One|Both|2019|hiphop
+Loyle Carner|Ain't Nothing Changed|2016|hiphop
+Little Simz|Selfish|2019|hiphop
+J Hus|Did You See|2017|afro
+J Hus|Bouff Daddy|2017|afro
+Not3s|My Lover|2017|afro
+Yxng Bane|Rihanna|2017|afro
+Tion Wayne|Keisha & Becky|2019|hiphop
+Mabel|Don't Call Me Up|2019|pop
+Mabel|Finders Keepers|2017|rnb
+Jorja Smith|Blue Lights|2016|rnb
+Jorja Smith|Be Honest|2019|rnb
+Ella Mai|Boo'd Up|2018|rnb
+H.E.R.|Focus|2016|rnb
+Daniel Caesar ft. H.E.R.|Best Part|2017|rnb
+SZA|The Weekend|2017|rnb
+SZA|Love Galore|2017|rnb
+SZA|Broken Clocks|2017|rnb
+Frank Ocean|Thinkin Bout You|2012|rnb
+Frank Ocean|Pink + White|2016|rnb
+Frank Ocean|Nights|2016|rnb
+Frank Ocean|Ivy|2016|rnb
+Frank Ocean|Lost|2012|rnb
+Frank Ocean|Pyramids|2012|rnb
+Frank Ocean|Chanel|2017|rnb
+The Weeknd|The Hills|2015|rnb
+The Weeknd|Can't Feel My Face|2015|rnb
+The Weeknd ft. Daft Punk|Starboy|2016|rnb
+The Weeknd ft. Daft Punk|I Feel It Coming|2016|rnb
+The Weeknd|Earned It|2014|rnb
+The Weeknd|Wicked Games|2011|rnb
+The Weeknd|Call Out My Name|2018|rnb
+The Weeknd|Blinding Lights|2019|pop
+The Weeknd|Heartless|2019|rnb
+Miguel|Adorn|2012|rnb
+Miguel|Sure Thing|2010|rnb
+Usher ft. Pitbull|DJ Got Us Fallin' in Love|2010|dance
+Usher|OMG|2010|dance
+Chris Brown|Look at Me Now|2011|hiphop
+Chris Brown ft. Tyga|Loyal|2014|rnb
+Jeremih ft. YG|Don't Tell 'Em|2014|rnb
+Tinashe ft. ScHoolboy Q|2 On|2014|rnb
+Bryson Tiller|Don't|2015|rnb
+Kehlani|Gangsta|2016|rnb
+6lack|PRBLMS|2016|rnb
+Summer Walker|Girls Need Love|2018|rnb
+Brent Faiyaz|Crew|2017|rnb
+Steve Lacy|Dark Red|2017|rnb
+Anderson .Paak|Come Down|2016|rnb
+Silk City & Dua Lipa|Electricity|2018|dance
+Dua Lipa & BLACKPINK|Kiss and Make Up|2018|kpop
+PSY|Gangnam Style|2012|kpop
+PSY|Gentleman|2013|kpop
+BTS|DNA|2017|kpop
+BTS|Fake Love|2018|kpop
+BTS|Idol|2018|kpop
+BTS ft. Halsey|Boy with Luv|2019|kpop
+BTS|Blood Sweat & Tears|2016|kpop
+BTS|Spring Day|2017|kpop
+BTS|Fire|2016|kpop
+BTS|Mic Drop|2017|kpop
+BLACKPINK|Ddu-Du Ddu-Du|2018|kpop
+BLACKPINK|Kill This Love|2019|kpop
+BLACKPINK|Boombayah|2016|kpop
+BLACKPINK|As If It's Your Last|2017|kpop
+BLACKPINK|Whistle|2016|kpop
+TWICE|Cheer Up|2016|kpop
+TWICE|TT|2016|kpop
+TWICE|Fancy|2019|kpop
+TWICE|What Is Love?|2018|kpop
+Red Velvet|Red Flavor|2017|kpop
+Red Velvet|Psycho|2019|kpop
+EXO|Growl|2013|kpop
+EXO|Love Shot|2018|kpop
+BIGBANG|Bang Bang Bang|2015|kpop
+BIGBANG|Fantastic Baby|2012|kpop
+Girls' Generation|I Got a Boy|2013|kpop
+2NE1|I Am the Best|2011|kpop
+SHINee|View|2015|kpop
+IU|Good Day|2010|kpop
+IU|Palette|2017|kpop
+Stray Kids|Miroh|2019|kpop
+ITZY|Dalla Dalla|2019|kpop
+(G)I-dle|Latata|2018|kpop
+Mamamoo|Starry Night|2018|kpop
+Seventeen|Very Nice|2016|kpop
+GOT7|Hard Carry|2016|kpop
+Monsta X|Shoot Out|2018|kpop
+Chungha|Gotta Go|2019|kpop
+Daddy Yankee|Dura|2018|latin
+Daddy Yankee ft. Snow|Con Calma|2019|latin
+J Balvin & Willy William|Mi Gente|2017|latin
+J Balvin|Ginza|2015|latin
+J Balvin|Ay Vamos|2014|latin
+Bad Bunny ft. Drake|Mia|2018|latin
+Bad Bunny|Soy Peor|2016|latin
+Bad Bunny & J Balvin|Callaita|2019|latin
+Ozuna|Taki Taki|2018|latin
+Nicky Jam & J Balvin|X|2018|latin
+Nicky Jam|El Perdón|2015|latin
+Shakira ft. Freshlyground|Waka Waka (This Time for Africa)|2010|latin
+Shakira ft. Maluma|Chantaje|2016|latin
+Shakira ft. Carlos Vives|La Bicicleta|2016|latin
+Enrique Iglesias ft. Descemer Bueno & Gente de Zona|Bailando|2014|latin
+Enrique Iglesias ft. Pitbull|I Like It|2010|latin
+Maluma|Felices los 4|2017|latin
+Rosalía|Malamente|2018|latin
+Rosalía & J Balvin|Con Altura|2019|latin
+Anuel AA, Daddy Yankee, Ozuna, Karol G & J Balvin|China|2019|latin
+Karol G & Anuel AA|Secreto|2019|latin
+Becky G|Mayores|2017|latin
+CNCO|Reggaetón Lento|2016|latin
+Natti Natasha & Ozuna|Criminal|2017|latin
+Sech|Otro Trago|2019|latin
+Lunay, Daddy Yankee & Bad Bunny|Soltera (Remix)|2019|latin
+Michel Teló|Ai Se Eu Te Pego|2011|latin
+Anitta|Vai Malandra|2017|latin
+Don Omar ft. Lucenzo|Danza Kuduro|2010|latin
+Pitbull|Rain Over Me|2011|latin
+Wizkid|Come Closer|2017|afro
+Wizkid|Ojuelegba|2014|afro
+Davido|Fall|2017|afro
+Davido|If|2017|afro
+Burna Boy|Ye|2018|afro
+Burna Boy|On the Low|2018|afro
+Burna Boy|Anybody|2019|afro
+Mr Eazi|Leg Over|2016|afro
+Tekno|Pana|2016|afro
+Runtown|Mad Over You|2016|afro
+Yemi Alade|Johnny|2014|afro
+Tiwa Savage|Koroba|2017|afro
+Kizz Daniel|Woju|2014|afro
+Fuse ODG|Antenna|2013|afro
+Sarkodie ft. Runtown|Pain Killer|2017|afro
+Master KG ft. Nomcebo|Jerusalema|2019|afro
+Rema|Dumebi|2019|afro
+Fireboy DML|Jealous|2019|afro
+Kane Brown|Heaven|2017|country
+Luke Combs|Beautiful Crazy|2018|country
+Luke Combs|Hurricane|2016|country
+Sam Hunt|Body like a Back Road|2017|country
+Florida Georgia Line|Cruise|2012|country
+Dan + Shay|Tequila|2018|country
+Dan + Shay & Justin Bieber|10,000 Hours|2019|country
+Kacey Musgraves|Slow Burn|2018|country
+Kacey Musgraves|Rainbow|2018|country
+Chris Stapleton|Tennessee Whiskey|2015|country
+Maren Morris|My Church|2016|country
+Thomas Rhett|Die a Happy Man|2015|country
+Keith Urban|Blue Ain't Your Color|2016|country
+Blake Shelton|God Gave Me You|2011|country
+Kenny Chesney|American Kids|2014|country
+Old Dominion|Break Up with Him|2015|country
+Morgan Wallen|Whiskey Glasses|2018|country
+Hunter Hayes|Wanted|2011|country
+Shania Twain|Swingin' with My Eyes Closed|2017|country
+Jason Aldean|Dirt Road Anthem|2010|country
+Luke Bryan|Country Girl (Shake It for Me)|2011|country
+Lady Antebellum|American Honey|2010|country
+The Weeknd|Die for You|2016|rnb
+Doja Cat|Say So|2019|pop
+Doja Cat|Streets|2019|rnb
+Lady Gaga|Bloody Mary|2011|pop
+Joel Corry|Sorry|2019|dance
+Meduza ft. Goodboys|Piece of Your Heart|2019|dance
+Meduza ft. Becky Hill & Goodboys|Lose Control|2019|dance
+Stormzy|Own It|2019|hiphop
+Pop Smoke|Dior|2019|hiphop
+Don Toliver|No Idea|2019|hiphop
+Daniel Caesar|Always|2019|rnb
+Chris Brown|Under the Influence|2019|rnb
+Frank Ocean|Self Control|2016|rnb
+Jennie|Solo|2018|kpop
+Karol G|Tusa|2019|latin
+J Balvin & Bad Bunny|La Canción|2019|latin
+Ckay|Love Nwantiti (Ah Ah Ah)|2019|afro
+Wallows|Are You Bored Yet?|2019|indie
+Conan Gray|Maniac|2019|alt
+Mitski|Washing Machine Heart|2018|indie
+The Neighbourhood|Daddy Issues|2015|alt
+Cigarettes After Sex|Sweet|2017|indie
+Ghost|Mary on a Cross|2019|rock
+Yungblud|Parents|2019|rock
+Ruth B.|Dandelions|2017|pop
+Zara Larsson|Lush Life|2015|pop`;
+const RAW20 = `Ed Sheeran|Bad Habits|2021|pop
+Future ft. Drake|Life Is Good|2020|hiphop
+Stray Kids|God's Menu|2020|kpop
+ITZY|Wannabe|2020|kpop
+Maluma|Hawái|2020|latin
+Wizkid ft. Tems & Justin Bieber|Essence|2020|afro
+The Weeknd|Save Your Tears|2020|pop
+Dua Lipa|Levitating|2020|pop
+Dua Lipa|Physical|2020|pop
+Dua Lipa|Break My Heart|2020|pop
+Dua Lipa|Houdini|2023|pop
+Dua Lipa|Dance the Night|2023|pop
+Dua Lipa|Training Season|2024|pop
+Elton John & Dua Lipa|Cold Heart (PNAU Remix)|2021|dance
+Harry Styles|As It Was|2022|pop
+Harry Styles|Late Night Talking|2022|pop
+Harry Styles|Golden|2020|pop
+Olivia Rodrigo|Drivers License|2021|pop
+Olivia Rodrigo|Good 4 U|2021|rock
+Olivia Rodrigo|Deja Vu|2021|pop
+Olivia Rodrigo|Traitor|2021|pop
+Olivia Rodrigo|Brutal|2021|rock
+Olivia Rodrigo|Vampire|2023|pop
+Olivia Rodrigo|Get Him Back!|2023|rock
+Olivia Rodrigo|Bad Idea Right?|2023|rock
+Olivia Rodrigo|Obsessed|2024|rock
+Taylor Swift|Anti-Hero|2022|pop
+Taylor Swift|Cardigan|2020|pop
+Taylor Swift|Willow|2020|pop
+Taylor Swift|All Too Well (Taylor's Version)|2021|pop
+Taylor Swift|Lavender Haze|2022|pop
+Taylor Swift|Karma|2022|pop
+Taylor Swift|Is It Over Now? (Taylor's Version)|2023|pop
+Taylor Swift ft. Post Malone|Fortnight|2024|pop
+Taylor Swift|Love Story (Taylor's Version)|2021|country
+Taylor Swift|The Fate of Ophelia|2025|pop
+Sabrina Carpenter|Espresso|2024|pop
+Sabrina Carpenter|Please Please Please|2024|pop
+Sabrina Carpenter|Taste|2024|pop
+Sabrina Carpenter|Feather|2023|pop
+Sabrina Carpenter|Nonsense|2022|pop
+Sabrina Carpenter|Manchild|2025|pop
+Chappell Roan|Good Luck, Babe!|2024|pop
+Chappell Roan|Pink Pony Club|2020|pop
+Chappell Roan|Hot to Go!|2023|pop
+Chappell Roan|Femininomenon|2022|pop
+Chappell Roan|Red Wine Supernova|2023|pop
+Billie Eilish|Birds of a Feather|2024|alt
+Billie Eilish|Lunch|2024|alt
+Billie Eilish|Wildflower|2024|alt
+Billie Eilish|What Was I Made For?|2023|alt
+Billie Eilish|Happier Than Ever|2021|alt
+Billie Eilish|Therefore I Am|2020|alt
+Billie Eilish|No Time to Die|2020|alt
+Billie Eilish|Chihiro|2024|alt
+Gracie Abrams|That's So True|2024|pop
+Gracie Abrams|I Love You, I'm Sorry|2024|pop
+Tate McRae|Greedy|2023|pop
+Tate McRae|You Broke Me First|2020|pop
+Tate McRae|Exes|2023|pop
+Tate McRae|Sports Car|2025|pop
+Doja Cat ft. SZA|Kiss Me More|2021|pop
+Doja Cat|Woman|2021|pop
+Doja Cat|Need to Know|2021|pop
+Doja Cat|Paint the Town Red|2023|hiphop
+Ariana Grande|Positions|2020|pop
+Ariana Grande|34+35|2020|pop
+Ariana Grande|Yes, And?|2024|pop
+Ariana Grande|We Can't Be Friends (Wait for Your Love)|2024|pop
+Lady Gaga & Bruno Mars|Die with a Smile|2024|pop
+Lady Gaga|Abracadabra|2025|pop
+Rosé & Bruno Mars|APT.|2024|kpop
+Bruno Mars & Anderson .Paak|Leave the Door Open|2021|rnb
+Miley Cyrus|Flowers|2023|pop
+Miley Cyrus ft. Dua Lipa|Prisoner|2020|pop
+Miley Cyrus|Midnight Sky|2020|pop
+Justin Bieber ft. Daniel Caesar & Giveon|Peaches|2021|rnb
+The Kid Laroi & Justin Bieber|Stay|2021|pop
+Justin Bieber|Ghost|2021|pop
+Ed Sheeran|Shivers|2021|pop
+Ed Sheeran|Eyes Closed|2023|pop
+Ed Sheeran|Azizam|2025|pop
+Glass Animals|Heat Waves|2020|indie
+Lewis Capaldi|Forget Me|2022|pop
+Lewis Capaldi|Wish You the Best|2023|pop
+Sam Smith & Kim Petras|Unholy|2022|pop
+Calvin Harris & Ellie Goulding|Miracle|2023|edm
+Calvin Harris ft. Sam Smith|Desire|2023|edm
+Joel Corry ft. MNEK|Head & Heart|2020|dance
+Joel Corry, Raye & David Guetta|Bed|2021|dance
+Raye ft. 070 Shake|Escapism.|2022|rnb
+Raye|Black Mascara.|2023|rnb
+Raye|Where Is My Husband!|2025|pop
+David Guetta & Bebe Rexha|I'm Good (Blue)|2022|edm
+David Guetta & Sia|Let's Love|2020|edm
+Tiësto|The Business|2020|edm
+Becky Hill & David Guetta|Remember|2021|dance
+Becky Hill|Disconnect|2023|dance
+Riton & Nightcrawlers ft. Mufasa & Hypeman|Friday|2021|dance
+Fred again..|Delilah (Pull Me Out of This)|2022|edm
+Fred again..|Marea (We've Lost Dancing)|2021|edm
+Fred again.. & Swedish House Mafia|Turn On the Lights Again..|2022|edm
+Fred again..|Adore U|2023|edm
+Fred again.., Skrillex & Four Tet|Baby Again..|2023|edm
+Peggy Gou|(It Goes Like) Nanana|2023|dance
+Sonny Fodera, Jazzy & D.O.D|Somedays|2024|dance
+Jazzy & Belters Only|Make Me Feel Good|2021|dance
+Cassö, Raye & D-Block Europe|Prada|2023|dance
+Nathan Dawe ft. KSI|Lighter|2020|dance
+Sigala & Rita Ora|You for Me|2021|dance
+Purple Disco Machine & Sophie and the Giants|In the Dark|2022|dance
+Acraze ft. Cherish|Do It to It|2021|dance
+Kungs|Never Going Home|2022|dance
+Jack Harlow|First Class|2022|hiphop
+Jack Harlow|Lovin on Me|2023|hiphop
+Jack Harlow ft. DaBaby, Tory Lanez & Lil Wayne|Whats Poppin (Remix)|2020|hiphop
+Lil Nas X|Montero (Call Me by Your Name)|2021|pop
+Lil Nas X & Jack Harlow|Industry Baby|2021|hiphop
+Lil Nas X|That's What I Want|2021|pop
+Kendrick Lamar|Not Like Us|2024|hiphop
+Kendrick Lamar & SZA|Luther|2024|hiphop
+Kendrick Lamar|Squabble Up|2024|hiphop
+Kendrick Lamar|N95|2022|hiphop
+Kendrick Lamar|tv off|2024|hiphop
+Drake|Rich Flex|2022|hiphop
+Drake ft. 21 Savage|Jimmy Cooks|2022|hiphop
+Drake|Way 2 Sexy|2021|hiphop
+Drake|Laugh Now Cry Later|2020|hiphop
+Drake|Toosie Slide|2020|hiphop
+Drake|Nokia|2025|hiphop
+Travis Scott|Fein|2023|hiphop
+Metro Boomin, The Weeknd & 21 Savage|Creepin'|2022|hiphop
+Metro Boomin & Future|Like That|2024|hiphop
+Central Cee|Doja|2022|hiphop
+Central Cee|Sprinter|2023|hiphop
+Central Cee|Band4Band|2024|hiphop
+Central Cee|Obsessed with You|2022|hiphop
+Central Cee|Loading|2021|hiphop
+Central Cee|Commitment Issues|2021|hiphop
+Dave|Starlight|2022|hiphop
+Stormzy|Mel Made Me Do It|2022|hiphop
+Stormzy|Firebabe|2022|hiphop
+Aitch|Taste (Make It Shake)|2020|hiphop
+Aitch & AJ Tracey|Rain|2020|hiphop
+Aitch|Baby|2022|hiphop
+Digga D|Woi|2020|hiphop
+Russ Millions & Tion Wayne|Body|2021|hiphop
+ArrDee|Flowers (Say My Name)|2022|hiphop
+Bugzy Malone|Notorious|2021|hiphop
+Hamza|Fashion|2022|hiphop
+Little Simz|Woman|2021|hiphop
+Little Simz|Gorilla|2024|hiphop
+Pinkpantheress|Pain|2021|alt
+Pinkpantheress & Ice Spice|Boy's a Liar Pt. 2|2023|pop
+Pinkpantheress|Just for Me|2021|alt
+Pinkpantheress|Illegal|2025|alt
+Ice Spice|Munch (Feelin' U)|2022|hiphop
+Ice Spice & Nicki Minaj|Princess Diana|2023|hiphop
+Nicki Minaj|Super Freaky Girl|2022|hiphop
+Megan Thee Stallion ft. Beyoncé|Savage (Remix)|2020|hiphop
+Megan Thee Stallion|Body|2020|hiphop
+Megan Thee Stallion|Hiss|2024|hiphop
+Cardi B|Up|2021|hiphop
+Saweetie|Best Friend|2021|hiphop
+Latto|Big Energy|2021|hiphop
+GloRilla & Cardi B|Tomorrow 2|2022|hiphop
+Doechii|Anxiety|2025|hiphop
+Doechii|Denial Is a River|2024|hiphop
+Tyler, the Creator|St. Chroma|2024|hiphop
+Tyler, the Creator|Sticky|2024|hiphop
+Tyler, the Creator|Wusyaname|2021|hiphop
+Playboi Carti|Sky|2020|hiphop
+Lil Uzi Vert|Just Wanna Rock|2022|hiphop
+Lil Baby|The Bigger Picture|2020|hiphop
+DaBaby ft. Roddy Ricch|Rockstar|2020|hiphop
+Pop Smoke|Mood Swings|2020|hiphop
+Pop Smoke ft. Quavo|Shake the Room|2020|hiphop
+Polo G|Rapstar|2021|hiphop
+Juice WRLD & Marshmello|Come & Go|2020|hiphop
+Juice WRLD|Wishing Well|2020|hiphop
+24kGoldn ft. Iann Dior|Mood|2020|pop
+Lil Mosey|Blueberry Faygo|2020|hiphop
+Don Toliver|Bandit|2024|hiphop
+Post Malone|I Like You (A Happier Song)|2022|pop
+Post Malone ft. Morgan Wallen|I Had Some Help|2024|country
+Post Malone|Chemical|2023|pop
+SZA|Kill Bill|2022|rnb
+SZA|Snooze|2022|rnb
+SZA|Good Days|2020|rnb
+SZA|Saturn|2024|rnb
+SZA|Nobody Gets Me|2022|rnb
+SZA|I Hate U|2021|rnb
+Steve Lacy|Bad Habit|2022|rnb
+Giveon|Heartbreak Anniversary|2020|rnb
+Tems|Free Mind|2020|afro
+Tems|Me & U|2023|afro
+Victoria Monét|On My Mama|2023|rnb
+Summer Walker|No Love|2021|rnb
+Chris Brown|Residuals|2024|rnb
+Muni Long|Hrs and Hrs|2021|rnb
+Coco Jones|ICU|2022|rnb
+Kehlani|Folded|2025|rnb
+Brent Faiyaz|Dead Man Walking|2022|rnb
+Mariah the Scientist|Burning Blue|2025|rnb
+Beyoncé|Break My Soul|2022|dance
+Beyoncé|Cuff It|2022|rnb
+Beyoncé|Texas Hold 'Em|2024|country
+Beyoncé|Virgo's Groove|2022|rnb
+Jung Kook ft. Latto|Seven|2023|kpop
+Jung Kook|Standing Next to You|2023|kpop
+BTS|Dynamite|2020|kpop
+BTS|Butter|2021|kpop
+BTS|Permission to Dance|2021|kpop
+BTS|Yet to Come|2022|kpop
+Jimin|Like Crazy|2023|kpop
+Jimin|Who|2024|kpop
+BLACKPINK|How You Like That|2020|kpop
+BLACKPINK|Pink Venom|2022|kpop
+BLACKPINK|Shut Down|2022|kpop
+BLACKPINK & Selena Gomez|Ice Cream|2020|kpop
+BLACKPINK|Jump|2025|kpop
+Lisa|Money|2021|kpop
+Lisa|Rockstar|2024|kpop
+Jennie|Like Jennie|2025|kpop
+Rosé|On the Ground|2021|kpop
+NewJeans|Hype Boy|2022|kpop
+NewJeans|Attention|2022|kpop
+NewJeans|Ditto|2022|kpop
+NewJeans|OMG|2023|kpop
+NewJeans|Super Shy|2023|kpop
+NewJeans|ETA|2023|kpop
+NewJeans|How Sweet|2024|kpop
+IVE|Love Dive|2022|kpop
+IVE|After Like|2022|kpop
+IVE|I Am|2023|kpop
+LE SSERAFIM|Antifragile|2022|kpop
+LE SSERAFIM|Unforgiven|2023|kpop
+LE SSERAFIM|Easy|2024|kpop
+aespa|Next Level|2021|kpop
+aespa|Spicy|2023|kpop
+aespa|Supernova|2024|kpop
+aespa|Whiplash|2024|kpop
+(G)I-dle|Tomboy|2022|kpop
+(G)I-dle|Queencard|2023|kpop
+TWICE|The Feels|2021|kpop
+TWICE|Talk That Talk|2022|kpop
+Stray Kids|Thunderous|2021|kpop
+Stray Kids|S-Class|2023|kpop
+Stray Kids|Chk Chk Boom|2024|kpop
+Seventeen|Super|2023|kpop
+Seventeen|Hot|2022|kpop
+TXT|Sugar Rush Ride|2023|kpop
+ENHYPEN|Bite Me|2023|kpop
+ATEEZ|Bouncy (K-Hot Chilli Peppers)|2023|kpop
+NCT Dream|Candy|2022|kpop
+Fifty Fifty|Cupid (Twin Version)|2023|kpop
+ILLIT|Magnetic|2024|kpop
+BABYMONSTER|Sheesh|2024|kpop
+KATSEYE|Gnarly|2025|kpop
+KATSEYE|Gabriela|2025|kpop
+HUNTR/X|Golden|2025|kpop
+Saja Boys|Soda Pop|2025|kpop
+HUNTR/X|How It's Done|2025|kpop
+Saja Boys|Your Idol|2025|kpop
+HUNTR/X|What It Sounds Like|2025|kpop
+Bad Bunny|Tití Me Preguntó|2022|latin
+Bad Bunny|Me Porto Bonito|2022|latin
+Bad Bunny|Dákiti|2020|latin
+Bad Bunny|Yonaguni|2021|latin
+Bad Bunny|Moscow Mule|2022|latin
+Bad Bunny|Monaco|2023|latin
+Bad Bunny|DtMF|2025|latin
+Bad Bunny|Baile Inolvidable|2025|latin
+Bad Bunny|Safaera|2020|latin
+Karol G|Provenza|2022|latin
+Karol G & Shakira|TQG|2023|latin
+Karol G|Si Antes Te Hubiera Conocido|2024|latin
+Shakira & Bizarrap|Bzrp Music Sessions, Vol. 53|2023|latin
+Quevedo & Bizarrap|Bzrp Music Sessions, Vol. 52|2022|latin
+Rosalía|Despechá|2022|latin
+Rosalía|Saoko|2022|latin
+Peso Pluma & Eslabon Armado|Ella Baila Sola|2023|latin
+Grupo Frontera & Bad Bunny|Un x100to|2023|latin
+Feid|Classy 101|2023|latin
+Rauw Alejandro|Todo de Ti|2021|latin
+Myke Towers|Lala|2023|latin
+Anitta|Envolver|2021|latin
+Becky G & Karol G|Mamiii|2022|latin
+Burna Boy|Last Last|2022|afro
+Burna Boy|City Boys|2023|afro
+Burna Boy ft. Ed Sheeran|For My Hand|2022|afro
+Rema|Calm Down|2022|afro
+Tyla|Water|2023|afro
+Tyla|Truth or Dare|2024|afro
+Asake|Lonely at the Top|2023|afro
+Ayra Starr|Rush|2022|afro
+Ayra Starr|Sability|2023|afro
+Davido ft. Musa Keys|Unavailable|2023|afro
+Fireboy DML & Ed Sheeran|Peru|2021|afro
+Omah Lay|Soso|2023|afro
+Kizz Daniel ft. Tekno|Buga|2022|afro
+Libianca|People|2022|afro
+Uncle Waffles|Tanzania|2022|afro
+Tyler ICU & Tumela_za|Mnike|2023|afro
+Shallipopi|Cast|2024|afro
+Morgan Wallen|Last Night|2023|country
+Morgan Wallen|Wasted on You|2021|country
+Morgan Wallen|You Proof|2022|country
+Morgan Wallen|Love Somebody|2024|country
+Morgan Wallen|Lies Lies Lies|2024|country
+Zach Bryan|Something in the Orange|2022|country
+Zach Bryan ft. Kacey Musgraves|I Remember Everything|2023|country
+Zach Bryan|Pink Skies|2024|country
+Luke Combs|Fast Car|2023|country
+Shaboozey|A Bar Song (Tipsy)|2024|country
+Jelly Roll|Need a Favor|2023|country
+Lainey Wilson|Watermelon Moonshine|2023|country
+Oliver Anthony|Rich Men North of Richmond|2023|country
+Noah Kahan|Stick Season|2022|indie
+Noah Kahan|Dial Drunk|2023|indie
+Benson Boone|Beautiful Things|2024|pop
+Benson Boone|Slow It Down|2024|pop
+Benson Boone|In the Stars|2022|pop
+Teddy Swims|Lose Control|2023|pop
+Hozier|Too Sweet|2024|indie
+Djo|End of Beginning|2022|indie
+Alex Warren|Ordinary|2025|pop
+Myles Smith|Stargazing|2024|pop
+Myles Smith|Nice to Meet You|2024|pop
+Sombr|Back to Friends|2025|alt
+Sombr|Undressed|2025|alt
+Mitski|My Love Mine All Mine|2023|indie
+Laufey|From the Start|2023|indie
+Clairo|Juna|2024|alt
+Beabadoobee|Glue Song|2022|alt
+Beabadoobee|The Perfect Pair|2022|alt
+Arctic Monkeys|I Ain't Quite Where I Think I Am|2022|indie
+The 1975|About You|2022|indie
+The 1975|I'm in Love with You|2022|indie
+Wet Leg|Chaise Longue|2021|indie
+Wet Leg|Wet Dream|2022|indie
+Sam Fender|Seventeen Going Under|2021|indie
+Sam Fender|People Watching|2025|indie
+Fontaines D.C.|Starburster|2024|indie
+Tame Impala|Lost in Yesterday|2020|indie
+Joji|Glimpse of Us|2022|alt
+Conan Gray|Heather|2020|alt
+Lizzy McAlpine|Ceilings|2022|indie
+Phoebe Bridgers|Kyoto|2020|indie
+Boygenius|Not Strong Enough|2023|indie
+Lana Del Rey|Say Yes to Heaven|2023|alt
+Lana Del Rey|A&W|2023|alt
+Lorde|What Was That|2025|alt
+Måneskin|I Wanna Be Your Slave|2021|rock
+Måneskin|Zitti e Buoni|2021|rock
+Machine Gun Kelly ft. Blackbear|My Ex's Best Friend|2020|rock
+Machine Gun Kelly|Bloody Valentine|2020|rock
+Willow ft. Travis Barker|Transparent Soul|2021|rock
+Avril Lavigne|Bite Me|2022|rock
+Paramore|This Is Why|2023|rock
+Paramore|Running Out of Time|2023|rock
+Fall Out Boy|We Didn't Start the Fire|2023|rock
+Bring Me the Horizon|Kingslayer|2020|rock
+Bring Me the Horizon|DArkSide|2023|rock
+Sleep Token|The Summoning|2023|rock
+Sleep Token|Emergence|2025|rock
+Linkin Park|The Emptiness Machine|2024|rock
+Linkin Park|Heavy Is the Crown|2024|rock
+Yungblud|Hated|2025|rock
+Royal Blood|Trouble's Coming|2021|rock
+Foo Fighters|Shame Shame|2020|rock
+Green Day|The American Dream Is Killing Me|2023|rock
+The Last Dinner Party|Nothing Matters|2023|indie
+Kenya Grace|Strangers|2023|edm
+Charli XCX|360|2024|pop
+Charli XCX|Von Dutch|2024|pop
+Charli XCX & Billie Eilish|Guess|2024|pop
+Charli XCX|Apple|2024|pop
+Charli XCX|Speed Drive|2023|pop
+Lady Gaga|Hold My Hand|2022|pop
+Kylie Minogue|Padam Padam|2023|pop
+Ellie Goulding|Easy Lover|2022|pop
+Rita Ora|Praising You|2023|dance
+Mae Stephens|If We Ever Broke Up|2023|pop
+Cian Ducrot|All for You|2022|pop
+Mimi Webb|House on Fire|2022|pop
+Nathan Evans|Wellerman (220 KID & Billen Ted Remix)|2021|pop
+Lizzo|About Damn Time|2022|pop
+Lizzo|Rumors|2021|pop
+Meghan Trainor|Made You Look|2022|pop
+Ava Max|Kings & Queens|2020|pop
+Bebe Rexha|Sacrifice|2021|pop
+Anne-Marie & Little Mix|Kiss My (Uh Oh)|2021|pop
+Little Mix|Sweet Melody|2020|pop
+Little Mix|Confetti|2021|pop
+Mabel|Let Them Know|2021|pop
+Becky Hill|Gotta Get Up|2021|dance
+Jax Jones ft. Ellie Goulding|Ain't Nobody (Loves Me Better)|2021|dance
+Tion Wayne & La Roux|IFTK|2021|hiphop
+Joel Corry & Jax Jones ft. Charli XCX & Saweetie|Out Out|2021|dance
+Ed Sheeran|Celestial|2022|pop
+Camila Cabello ft. Ed Sheeran|Bam Bam|2022|pop
+Coldplay & BTS|My Universe|2021|rock
+Coldplay|Higher Power|2021|rock
+Imagine Dragons|Enemy|2021|rock
+Imagine Dragons|Bones|2022|rock
+Imagine Dragons|Follow You|2021|rock
+Twenty One Pilots|Overcompensate|2024|alt
+Panic! at the Disco|Viva Las Vengeance|2022|rock
+Steve Lacy|Infrunami|2022|rnb
+d4vd|Romantic Homicide|2022|alt
+d4vd|Here with Me|2022|alt
+Gigi Perez|Sailor Song|2024|alt
+Tommy Richman|Million Dollar Baby|2024|hiphop
+Artemas|I Like the Way You Kiss Me|2024|pop
+Mk.gee|Are You Looking Up|2024|indie
+Ravyn Lenae|Love Me Not|2024|rnb
+Leon Thomas|Mutt|2024|rnb
+Lola Young|Messy|2024|pop
+Lola Young|Conceited|2024|pop
+Jade|Angel of My Dreams|2024|pop
+Jade|It Girl|2024|pop
+Raye|Genesis.|2023|rnb
+Charlie Puth|Light Switch|2022|pop
+Selena Gomez, Benny Blanco & Gracie Abrams|Call Me When You Break Up|2025|pop
+Ed Sheeran & Taylor Swift|The Joker and the Queen|2022|pop
+Sabrina Carpenter|Bed Chem|2024|pop
+Addison Rae|Diet Pepsi|2024|pop
+Addison Rae|Aquamarine|2025|pop
+Lady Gaga|The Dead Dance|2025|pop
+Doechii|Boiled Peanuts|2025|hiphop
+Alex Warren|Carry You Home|2024|pop
+Benson Boone|Mystical Magical|2025|pop
+Ella Langley|You Look like You Love Me|2024|country
+Morgan Wallen & Tate McRae|What I Want|2025|country
+Bad Bunny|Nuevayol|2025|latin
+Jennie & Doechii|ExtraL|2025|kpop
+Rosé|Toxic Till the End|2024|kpop
+Rosé|Number One Girl|2024|kpop
+Lisa|New Woman|2024|kpop
+Twice|Strategy|2024|kpop
+Stray Kids|Lalalala|2023|kpop
+ENHYPEN|XO (Only If You Say Yes)|2024|kpop
+Zara Larsson|Midnight Sun|2025|pop
+Sienna Spiro|Die on This Hill|2025|pop
+Olivia Dean|Man I Need|2025|pop
+Olivia Dean|Dive|2023|pop
+Ed Sheeran|Sapphire|2025|pop`;
+
+const SONGS = [];
+[[RAW10, 10], [RAW20, 20]].forEach(([raw, dec]) => raw.split("\n").filter(l => l.split("|").length === 4).forEach(line => {
+  const [artist, title, year, genre] = line.split("|");
+  SONGS.push({ id: SONGS.length, artist, title, year: +year, genre, dec });
+}));
+
+const GENRES = {
+  pop: ["Pop", "#ff2e93", "Pop Main Character"], hiphop: ["Hip-Hop & Rap", "#ffd23f", "Bars Only"],
+  rnb: ["R&B", "#ff8fd1", "Late-Night R&B Mood"], dance: ["Dance", "#39ff88", "Dancefloor Menace"],
+  edm: ["EDM", "#4d7cff", "Drop Chaser"], indie: ["Indie", "#00e5ff", "Indie Film Soundtrack"],
+  alt: ["Alt & Bedroom Pop", "#b967ff", "Bedroom-Pop Brain"], rock: ["Rock & Emo", "#ff6b35", "Mosh-Pit Energy"],
+  kpop: ["K-Pop", "#ff5ec4", "K-Pop Stan"], latin: ["Latin", "#ffa62b", "Reggaeton Royalty"],
+  afro: ["Afrobeats", "#06d6a0", "Afrobeats Aura"], country: ["Country", "#c2a36b", "Yeehaw Agenda"]
+};
+
+const VERDICTS = [
+  [0, "Opposite Universes", "🌌", "Your playlists have never met. They never will."],
+  [15, "Negative Aura", "💀", "Someone's getting kicked off the aux."],
+  [30, "Kinda Mid", "😐", "It's giving… polite nodding."],
+  [45, "Lowkey Vibing", "🎧", "One earbud each. It works."],
+  [60, "Same Group Chat", "💬", "You'd send each other songs. And actually listen."],
+  [75, "Main Character Duo", "✨", "Your playlist could soundtrack a film."],
+  [90, "Soundmates", "💞", "Same song stuck in both your heads. No cap."]
+];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+function seededShuffle(a, seed) { a = a.slice(); let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800); }
+function show(id) { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); window.scrollTo(0, 0); if (id !== "dating" && id !== "drop") stopAudio(); }
+
+/* ---------- state ---------- */
+const LS = "soundmatesalpha.me.v1", LSF = "soundmatesalpha.friends.v1", LSM = "soundmatesalpha.meta.v1";
+function blankProfile() { return { name: "", likes: [], dislikes: [], wins: {}, losses: {} }; }
+let P = Object.assign(blankProfile(), JSON.parse(localStorage.getItem(LS) || "{}"));
+let FRIENDS = JSON.parse(localStorage.getItem(LSF) || "[]");
+const saveP = () => localStorage.setItem(LS, JSON.stringify(P));
+const saveF = () => localStorage.setItem(LSF, JSON.stringify(FRIENDS));
+let decade = localStorage.getItem("soundmatesalpha.decade") || "all";
+const pool = () => SONGS.filter(s => decade === "all" || s.dec === +decade);
+const ratedCount = p => new Set([...p.likes, ...p.dislikes, ...Object.keys(p.wins).map(Number), ...Object.keys(p.losses).map(Number)]).size;
+
+/* ---------- Apple Music metadata (JSONP, no key needed) ---------- */
+const metaCache = JSON.parse(localStorage.getItem(LSM) || "{}");
+const metaPending = {};
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = "cb_" + Math.random().toString(36).slice(2), s = document.createElement("script");
+    const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+    const t = setTimeout(() => { done(); rej("timeout"); }, 9000);
+    window[cb] = d => { done(); res(d); };
+    s.onerror = () => { done(); rej("error"); };
+    s.src = url + "&callback=" + cb; document.head.appendChild(s);
+  });
+}
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+// Previews are pre-fetched into meta.json at build time; live lookups are only a fallback
+const metaReady = fetch("meta.json").then(r => r.ok ? r.json() : {}).then(m => {
+  Object.entries(m).forEach(([k, v]) => { metaCache[k] = { art: v.art, preview: v.preview }; });
+}).catch(() => { });
+let lookupChain = Promise.resolve();
+const throttledJsonp = url => (lookupChain = lookupChain.then(() => new Promise(r => setTimeout(r, 1500))).then(() => jsonp(url)));
+function getMeta(song) {
+  if (song.id in metaCache) return Promise.resolve(metaCache[song.id]);
+  if (metaPending[song.id]) return metaPending[song.id];
+  const term = encodeURIComponent(song.artist.replace(/[*!]/g, "") + " " + song.title.replace(/\(.*?\)/g, ""));
+  return metaPending[song.id] = metaReady.then(() => song.id in metaCache ? metaCache[song.id] :
+    throttledJsonp(`https://itunes.apple.com/search?term=${term}&entity=song&limit=10&country=GB`).then(d => {
+    const a = norm(song.artist).slice(0, 5), t = norm(song.title.replace(/\(.*?\)/g, "")).slice(0, 6);
+    const rs = (d.results || []).filter(r => r.previewUrl);
+    const r = rs.find(r => norm(r.artistName).includes(a) && norm(r.trackName).includes(t)) || rs.find(r => norm(r.artistName).includes(a)) || rs[0];
+    const m = r ? { art: (r.artworkUrl100 || "").replace("100x100bb", "600x600bb"), preview: r.previewUrl } : null;
+    metaCache[song.id] = m;
+    try { localStorage.setItem(LSM, JSON.stringify(metaCache)); } catch (e) { }
+    return m;
+  }).catch(() => null)).finally(() => delete metaPending[song.id]);
+}
+
+/* ---------- audio ---------- */
+const audio = new Audio(); audio.volume = .85;
+let playingId = null, unlocked = false;
+// iPhone Safari only lets audio start inside a tap, so "unlock" the player with a silent clip on the first tap
+const SILENT = "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
+function unlockAudio() {
+  if (unlocked) return; unlocked = true;
+  if (audio.src && !audio.paused) return;
+  audio.src = SILENT; audio.play().then(() => { if (playingId === null) audio.pause(); }).catch(() => { });
+}
+document.addEventListener("pointerdown", unlockAudio, { once: true, capture: true });
+document.addEventListener("keydown", unlockAudio, { once: true, capture: true });
+function syncPlayButtons() {
+  document.querySelectorAll(".playbtn").forEach(b => { const on = +b.dataset.id === playingId; b.classList.toggle("playing", on); b.textContent = on ? "❚❚" : "▶"; });
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("nowplaying", !!c.song && c.song.id === playingId));
+}
+async function playSong(song) {
+  const m = await getMeta(song); if (!m) return;
+  if (playingId === song.id && !audio.paused) return;
+  audio.src = m.preview; playingId = song.id;
+  audio.play().catch(() => { playingId = null; syncPlayButtons(); });
+  syncPlayButtons();
+}
+function stopAudio() { audio.pause(); playingId = null; syncPlayButtons(); }
+function togglePlay(song) { if (playingId === song.id && !audio.paused) stopAudio(); else { unlocked = true; playSong(song); } }
+audio.addEventListener("ended", () => { playingId = null; syncPlayButtons(); });
+
+/* ---------- card ---------- */
+function cardEl(song, extra = "") {
+  const el = document.createElement("div");
+  el.className = "card"; el.song = song;
+  const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent(song.artist + " " + song.title);
+  el.innerHTML = `<div class="stamp like">LIKE</div><div class="stamp nope">NOPE</div>
+    <div class="art"><div class="ph">⚡</div><button class="playbtn" data-id="${song.id}" aria-label="Play preview">▶</button>${extra}</div>
+    <div class="info"><div class="meta">${song.year} · ${esc(GENRES[song.genre][0])}</div><h2>${esc(song.title)}</h2><p>${esc(song.artist)}</p>
+    <a class="yt" href="${yt}" target="_blank" rel="noopener">Full song on YouTube ↗</a></div>`;
+  const btn = el.querySelector(".playbtn");
+  btn.addEventListener("click", e => { e.stopPropagation(); togglePlay(song); });
+  getMeta(song).then(m => {
+    if (!m) { btn.style.opacity = .55; return; } // tapping play retries the lookup
+    if (m.art) { const art = el.querySelector(".art"); art.style.backgroundImage = `url("${m.art}")`; art.classList.add("has"); }
+  });
+  if (playingId === song.id) { btn.classList.add("playing"); btn.textContent = "❚❚"; el.classList.add("nowplaying"); }
+  return el;
+}
+
+/* ---------- MUSIC DATING ---------- */
+const D = { queue: [], history: [] };
+const LIKE_MSG = ["It slaps 🔥", "W song 🏆", "Ate. No crumbs 💅", "Certified banger 🚨", "Added to the vibe 💖", "Main character song ✨"];
+const NOPE_MSG = ["Mid 😐", "L song 📉", "Not the vibe 🙅", "Skipped ⏭️", "It's giving… nothing 💀"];
+function startDating() {
+  show("dating");
+  const rated = new Set([...P.likes, ...P.dislikes]);
+  // Same order for everyone, so two people rate the same songs and the match is meaningful
+  D.queue = seededShuffle(pool(), 2016).filter(s => !rated.has(s.id)); D.history = [];
+  renderStack();
+}
+function renderStack() {
+  const stack = $("#stack"); stack.innerHTML = "";
+  for (let i = Math.min(2, D.queue.length - 1); i >= 0; i--) stack.appendChild(cardEl(D.queue[i]));
+  activateTop();
+}
+function activateTop() {
+  const stack = $("#stack"), el = stack.lastElementChild;
+  $("#datingCount").textContent = `${P.likes.length + P.dislikes.length} rated · ${P.likes.length} ♥`;
+  if (!el || !el.song) {
+    stack.innerHTML = `<div class="empty"><div><div style="font-size:60px">🏁</div><p>You've rated every song in this decade.</p><button class="bigbtn" onclick="openFingerprint()">See my fingerprint 🫆</button></div></div>`;
+    stopAudio(); return;
+  }
+  el.classList.add("top"); attachSwipe(el);
+  D.queue.slice(3, 6).forEach(getMeta);
+  if ($("#autoplay").checked && unlocked) playSong(el.song); else if (playingId !== el.song.id) stopAudio();
+}
+function attachSwipe(el) {
+  let sx = 0, sy = 0, dx = 0, dy = 0, drag = false;
+  const like = el.querySelector(".like"), nope = el.querySelector(".nope");
+  el.addEventListener("pointerdown", e => { if (e.target.closest("button,a")) return; drag = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; el.setPointerCapture(e.pointerId); el.style.transition = "none"; });
+  el.addEventListener("pointermove", e => {
+    if (!drag) return; dx = e.clientX - sx; dy = e.clientY - sy;
+    el.style.transform = `translate(${dx}px,${dy * .3}px) rotate(${dx / 16}deg)`;
+    like.style.opacity = Math.max(0, Math.min(1, dx / 90)); nope.style.opacity = Math.max(0, Math.min(1, -dx / 90));
+  });
+  const end = () => {
+    if (!drag) return; drag = false; el.style.transition = "";
+    if (Math.abs(dx) > 100) fling(el, dx > 0); else { el.style.transform = ""; like.style.opacity = nope.style.opacity = 0; }
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+function fling(el, right) {
+  if (!el || el.dataset.gone) return; el.dataset.gone = 1;
+  el.querySelector(right ? ".like" : ".nope").style.opacity = 1;
+  el.style.transition = "transform .38s ease-out, opacity .38s";
+  el.style.transform = `translate(${(right ? 1 : -1) * window.innerWidth * 1.1}px, 40px) rotate(${right ? 28 : -28}deg)`;
+  el.style.opacity = 0;
+  setTimeout(() => { el.remove(); decide(el.song, right); }, 260);
+}
+function decide(song, right) {
+  P.likes = P.likes.filter(i => i !== song.id); P.dislikes = P.dislikes.filter(i => i !== song.id);
+  (right ? P.likes : P.dislikes).push(song.id); saveP();
+  D.history.push(song); D.queue.shift();
+  if (Math.random() < .45) toast(pick(right ? LIKE_MSG : NOPE_MSG));
+  const n = D.queue[2], stack = $("#stack");
+  if (n) stack.insertBefore(cardEl(n), stack.firstChild);
+  activateTop(); updateHome();
+}
+function undo() {
+  const s = D.history.pop(); if (!s) { toast("Nothing to undo"); return; }
+  P.likes = P.likes.filter(i => i !== s.id); P.dislikes = P.dislikes.filter(i => i !== s.id); saveP();
+  D.queue.unshift(s); renderStack(); toast("Second chance ↺");
+}
+const topCard = () => { const el = $("#stack").lastElementChild; return el && el.song ? el : null; };
+$("#likeBtn").onclick = () => fling(topCard(), true);
+$("#nopeBtn").onclick = () => fling(topCard(), false);
+$("#undoBtn").onclick = undo;
+$("#datingFp").onclick = () => openFingerprint();
+$("#datingTired").onclick = () => openFingerprint();
+$("#autoplay").checked = localStorage.getItem("soundmatesalpha.autoplay") !== "0";
+$("#autoplay").onchange = e => { localStorage.setItem("soundmatesalpha.autoplay", e.target.checked ? "1" : "0"); if (!e.target.checked) stopAudio(); else { const t = topCard(); if (t) { unlocked = true; playSong(t.song); } } };
+
+/* ---------- DROP BEAT ---------- */
+const B = { left: null, right: null, pool: [], rounds: 0, streak: 0, champ: null, recent: [] };
+const DROP_MSG = ["Dropped 🎤", "Off the playlist ✂️", "Bye 👋", "Ratio'd 📉", "Not today 🙅"];
+// A fresh song: unrated first, never one the user swiped left on
+function freshSong(exclude) {
+  const sc = songScores(P);
+  for (let tries = 0; tries < 2; tries++) {
+    while (B.pool.length) { const s = B.pool.pop(); if (!exclude.includes(s.id) && !((sc[s.id] || 0) < 0)) return s; }
+    B.pool = shuffle(pool());
+  }
+  return pick(pool().filter(s => !exclude.includes(s.id)));
+}
+// Songs come back on purpose: liked songs face other liked songs, so close calls get settled
+function nextChallenger(exclude, against) {
+  const sc = songScores(P), avoid = [...exclude, ...B.recent];
+  const liked = pool().filter(s => (sc[s.id] || 0) > 0 && !avoid.includes(s.id));
+  const ref = against ? (sc[against.id] || 0) : 0;
+  if (liked.length && Math.random() < (ref > 0 ? .6 : .3)) {
+    // Prefer a liked song with a similar score (a real contest), with a little randomness
+    const ranked = liked.map(s => [s, Math.abs((sc[s.id] || 0) - ref) + Math.random() * 1.5]).sort((a, b) => a[1] - b[1]);
+    return ranked[0][0];
+  }
+  return freshSong(avoid);
+}
+function startDrop() {
+  show("drop"); stopAudio(); B.pool = shuffle(pool()); B.rounds = 0; B.streak = 0; B.champ = null; B.recent = [];
+  const sc = songScores(P), liked = shuffle(pool().filter(s => (sc[s.id] || 0) > 0));
+  // Open with two songs the user already likes, when there are enough
+  if (liked.length >= 2 && Math.random() < .6) { B.left = liked[0]; B.right = liked[1]; }
+  else { B.left = nextChallenger([]); B.right = nextChallenger([B.left.id], B.left); }
+  renderDuel(true, true);
+}
+function renderDuel(newL, newR) {
+  const duel = $("#duel"); duel.innerHTML = "";
+  ["left", "right"].forEach((side, i) => {
+    const s = B[side];
+    const crown = B.champ === s.id && B.streak > 0 ? `<div class="crown">👑 ${B.streak} win${B.streak > 1 ? "s" : ""}</div>` : "";
+    const el = cardEl(s, crown);
+    if ((i === 0 && newL) || (i === 1 && newR)) el.classList.add("enter");
+    el.querySelector(".yt").remove();
+    const btn = document.createElement("button"); btn.className = "dropbtn"; btn.textContent = "Drop it 🎤";
+    btn.onclick = () => dropSide(side, el); el.appendChild(btn); duel.appendChild(el);
+  });
+  const vs = document.createElement("div"); vs.className = "vs"; vs.textContent = "VS"; duel.appendChild(vs);
+  $("#dropCount").textContent = `Round ${B.rounds + 1}`;
+  getMeta(B.pool[B.pool.length - 1] || SONGS[0]);
+}
+function dropSide(side, el) {
+  if (el.classList.contains("dropped")) return;
+  const keep = side === "left" ? "right" : "left", loser = B[side], winner = B[keep];
+  P.wins[winner.id] = (P.wins[winner.id] || 0) + 1; P.losses[loser.id] = (P.losses[loser.id] || 0) + 1; saveP();
+  B.rounds++;
+  if (B.champ === winner.id) B.streak++; else { B.champ = winner.id; B.streak = 1; }
+  B.recent = [loser.id, ...B.recent].slice(0, 8);
+  stopAudio();
+  el.classList.add("dropped");
+  setTimeout(() => {
+    if (B.streak >= 5) {
+      toast(`🏆 ${winner.title} is unbeatable! Retiring a champion.`);
+      B.champ = null; B.streak = 0; B.recent = [winner.id, ...B.recent].slice(0, 8);
+      B.left = nextChallenger([winner.id]); B.right = nextChallenger([winner.id, B.left.id], B.left);
+      renderDuel(true, true);
+    } else {
+      if (Math.random() < .35) toast(pick(DROP_MSG));
+      B[side] = nextChallenger([winner.id, loser.id], winner);
+      renderDuel(side === "left", side === "right");
+      // You already know the winner: play the new challenger straight away
+      if ($("#autoplay").checked) { unlocked = true; playSong(B[side]); }
+    }
+    updateHome();
+  }, 380);
+}
+$("#tiredBtn").onclick = () => openFingerprint();
+
+/* ---------- FINGERPRINT maths ---------- */
+function songScores(p) {
+  const L = new Set(p.likes), Dd = new Set(p.dislikes), out = {};
+  const ids = new Set([...p.likes, ...p.dislikes, ...Object.keys(p.wins).map(Number), ...Object.keys(p.losses).map(Number)]);
+  ids.forEach(id => {
+    let s = (L.has(id) ? 2 : 0) - (Dd.has(id) ? 2 : 0) + (p.wins[id] || 0) - (p.losses[id] || 0);
+    s = Math.max(-3, Math.min(3, s)); if (s && SONGS[id]) out[id] = s;
+  });
+  return out;
+}
+function tasteVector(p) {
+  const sc = songScores(p), sum = {}, cnt = {};
+  Object.entries(sc).forEach(([id, s]) => {
+    const song = SONGS[id];
+    [song.genre, "d" + song.dec].forEach(k => { sum[k] = (sum[k] || 0) + s; cnt[k] = (cnt[k] || 0) + 1; });
+  });
+  const v = {}; Object.keys(sum).forEach(k => v[k] = sum[k] / Math.sqrt(cnt[k]));
+  return v;
+}
+function cosine(a, b) {
+  let dot = 0, na = 0, nb = 0; const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+  keys.forEach(k => { const x = a[k] || 0, y = b[k] || 0; dot += x * y; na += x * x; nb += y * y; });
+  return na && nb ? dot / Math.sqrt(na * nb) : 0;
+}
+// Big genres (pop, dance…) get rated far more often, so judge each genre by its hit rate,
+// not its raw count: love per song rated in that genre, nudged towards the average when few were rated
+function genreLove(p) {
+  const sc = songScores(p), pos = {}, seen = {};
+  Object.entries(sc).forEach(([id, s]) => { const g = SONGS[id].genre; seen[g] = (seen[g] || 0) + 1; if (s > 0) pos[g] = (pos[g] || 0) + s; });
+  const totPos = Object.values(pos).reduce((a, b) => a + b, 0), totSeen = Object.values(seen).reduce((a, b) => a + b, 0);
+  if (!totPos) return [];
+  const avg = totPos / totSeen, K = 3;
+  const rate = Object.keys(pos).map(g => [g, (pos[g] + K * avg) / (seen[g] + K)]);
+  const total = rate.reduce((a, [, v]) => a + v, 0);
+  return rate.map(([g, v]) => [g, v / total]).sort((a, b) => b[1] - a[1]);
+}
+function decadeLean(p) {
+  const sc = songScores(p); let a = 0, b = 0;
+  Object.entries(sc).forEach(([id, s]) => { if (s > 0) SONGS[id].dec === 10 ? a += s : b += s; });
+  const t = a + b; return t ? a / t : .5;
+}
+function favourites(p, dec, n = 10) {
+  const sc = songScores(p);
+  return Object.entries(sc).filter(([id, s]) => s > 0 && SONGS[id].dec === dec).sort((a, b) => b[1] - a[1] || Math.random() - .5).slice(0, n).map(([id]) => SONGS[id]);
+}
+function persona(p) {
+  const g = genreLove(p); if (!g.length) return "Mystery Listener";
+  const lean = decadeLean(p);
+  const tail = lean > .65 ? " · 10s Throwback" : lean < .35 ? " · 20s Native" : " · Era-Hopper";
+  return GENRES[g[0][0]][2] + tail;
+}
+function match(a, b) {
+  const sa = songScores(a), sb = songScores(b);
+  const common = Object.keys(sa).filter(k => k in sb);
+  const gsim = cosine(tasteVector(a), tasteVector(b));
+  let sim = gsim;
+  if (common.length >= 3) {
+    const va = {}, vb = {}; common.forEach(k => { va[k] = sa[k]; vb[k] = sb[k]; });
+    const ssim = cosine(va, vb), w = Math.min(common.length / 20, .65);
+    sim = w * ssim + (1 - w) * gsim;
+  }
+  const pct = Math.round(Math.max(0, Math.min(100, (sim + 1) / 2 * 100)));
+  const both = common.filter(k => sa[k] > 0 && sb[k] > 0).map(k => SONGS[k]);
+  const hate = common.filter(k => sa[k] < 0 && sb[k] < 0).map(k => SONGS[k]);
+  const clash = common.filter(k => sa[k] * sb[k] < 0).map(k => ({ s: SONGS[k], mine: sa[k] > 0 }));
+  return { pct, both, hate, clash, common: common.length };
+}
+const verdictFor = pct => VERDICTS.slice().reverse().find(v => pct >= v[0]);
+
+/* ---------- encode / decode (stateless sharing) ---------- */
+function b64url(s) { let bin = ""; new TextEncoder().encode(s).forEach(b => bin += String.fromCharCode(b)); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+function unb64url(c) { c = c.replace(/-/g, "+").replace(/_/g, "/"); while (c.length % 4) c += "="; return new TextDecoder().decode(Uint8Array.from(atob(c), ch => ch.charCodeAt(0))); }
+function encodeFP(p) {
+  const l = a => [...new Set(a)].map(n => n.toString(36)).join(".");
+  const m = o => Object.entries(o).filter(([, v]) => v > 0).map(([k, v]) => (+k).toString(36) + ":" + v.toString(36)).join(".");
+  return b64url(["1", (p.name || "").replace(/\|/g, "").slice(0, 40), l(p.likes), l(p.dislikes), m(p.wins), m(p.losses)].join("|"));
+}
+function decodeFP(code) {
+  const parts = unb64url(code.trim()).split("|");
+  if (parts[0] !== "1" || parts.length < 6) throw new Error("bad code");
+  const l = s => s ? s.split(".").map(x => parseInt(x, 36)).filter(n => SONGS[n]) : [];
+  const m = s => { const o = {}; if (s) s.split(".").forEach(kv => { const [k, v] = kv.split(":"); const id = parseInt(k, 36); if (SONGS[id]) o[id] = parseInt(v, 36) || 0; }); return o; };
+  return { name: parts[1] || "Mystery Listener", likes: l(parts[2]), dislikes: l(parts[3]), wins: m(parts[4]), losses: m(parts[5]) };
+}
+function extractCode(text) {
+  text = (text || "").trim(); if (!text) return null;
+  try { const j = JSON.parse(text); if (j && j.code) return j.code; } catch (e) { }
+  const i = text.indexOf("fp="); if (i >= 0) return text.slice(i + 3).split(/[&\s]/)[0];
+  return text.split(/\s/)[0];
+}
+const shareLink = () => location.origin + location.pathname + "#fp=" + encodeFP(P);
+
+/* ---------- FINGERPRINT screen ---------- */
+function fpSVG(p, size = 220) {
+  const g = genreLove(p).slice(0, 7), c = size / 2;
+  let seed = 0; (p.name + p.likes.join()).split("").forEach(ch => seed = (seed * 31 + ch.charCodeAt(0)) % 9973);
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let rings = "";
+  g.forEach(([genre, frac], i) => {
+    const r = 30 + i * 11, C = 2 * Math.PI * r, len = Math.max(.12, Math.min(1, frac * 2.2)) * C;
+    const a = len * (.35 + rnd() * .3), gap = 5 + rnd() * 8;
+    rings += `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${GENRES[genre][1]}" stroke-width="7" stroke-linecap="round"
+      stroke-dasharray="${a.toFixed(1)} ${gap.toFixed(1)} ${(len - a - gap).toFixed(1)} ${C.toFixed(1)}" transform="rotate(${(rnd() * 360) | 0} ${c} ${c})"/>`;
+  });
+  if (!g.length) rings = `<circle cx="${c}" cy="${c}" r="60" fill="none" stroke="#ffffff22" stroke-width="7" stroke-dasharray="6 10"/>`;
+  const init = esc(((p.name || "?").trim()[0] || "?").toUpperCase());
+  return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><circle cx="${c}" cy="${c}" r="20" fill="#2c1c48"/>
+    <text x="${c}" y="${c + 7}" text-anchor="middle" font-family="Righteous,sans-serif" font-size="20" fill="#fff">${init}</text>${rings}</svg>`;
+}
+function barsHTML(p) {
+  const g = genreLove(p).slice(0, 6);
+  if (!g.length) return `<p class="small">Like a few songs to see your genres.</p>`;
+  return `<div class="bars">${g.map(([k, v]) => `<div class="b"><div class="l"><span>${esc(GENRES[k][0])}</span><span>${Math.round(v * 100)}%</span></div>
+    <div class="t"><div class="f" style="width:${Math.max(4, v * 100)}%;background:${GENRES[k][1]}"></div></div></div>`).join("")}</div>`;
+}
+function splitHTML(p) {
+  const a = Math.round(decadeLean(p) * 100);
+  return `<div class="split"><div style="width:${a}%;background:#b967ff">${a > 12 ? "10s " + a + "%" : ""}</div><div style="width:${100 - a}%;background:#22e4ff;color:#08131f">${100 - a > 12 ? "20s " + (100 - a) + "%" : ""}</div></div>`;
+}
+const songLi = s => `<li>${esc(s.title)} <span>· ${esc(s.artist)}</span></li>`;
+function favHTML(p, label80 = "10s", label90 = "20s") {
+  const f80 = favourites(p, 10), f90 = favourites(p, 20);
+  const col = (lab, list) => `<div><div class="side">${lab}</div>${list.length ? `<ol class="songs">${list.map(songLi).join("")}</ol>` : `<p class="small">Nothing yet.</p>`}</div>`;
+  return `<div class="cols">${col(label80, f80)}${col(label90, f90)}</div>`;
+}
+function openFingerprint() {
+  show("fingerprint"); const n = ratedCount(P), body = $("#fpBody");
+  if (n < 5) {
+    body.innerHTML = `<div class="panel center"><div style="font-size:60px">🫆</div><h3>Not enough data yet</h3>
+      <p class="small">Rate at least 5 songs first (you've done ${n}).</p>
+      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 🎤</button></div>${compareBoxHTML()}`;
+    wireCompareBox(); return;
+  }
+  body.innerHTML = `
+    <div class="panel"><h3>Your name</h3><input type="text" id="nameIn" maxlength="40" placeholder="So your matches know it's you" value="${esc(P.name)}"></div>
+    <div class="panel fp">${fpSVG(P)}<div class="persona">${esc(persona(P))}</div>
+      <p class="small">${P.likes.length} songs loved · ${P.dislikes.length} swiped left · ${Object.values(P.wins).reduce((a, b) => a + b, 0)} Drop Beat wins</p></div>
+    <div class="panel"><h3>Your sound</h3>${barsHTML(P)}<h3 style="margin-top:18px">Decade lean</h3>${splitHTML(P)}</div>
+    <div class="panel"><h3>Your top songs 🎶</h3>${favHTML(P)}
+      <div class="row"><button class="bigbtn cy" id="listShareBtn">Share my list 📋</button><button class="bigbtn ghost" id="listDlBtn">Save as text ⬇️</button></div></div>
+    <div class="panel"><h3>Share it</h3>
+      <p class="small" style="margin-top:-6px">Send this to someone. When they open it, they can play and see how well you match.</p>
+      <div class="row"><button class="bigbtn" id="shareBtn">Share 💌</button><button class="bigbtn cy" id="copyBtn">Copy link 🔗</button></div>
+      <button class="bigbtn ghost" id="dlBtn">Download my fingerprint file ⬇️</button></div>
+    ${friendsHTML()}${compareBoxHTML()}
+    <button class="bigbtn ghost" id="resetBtn" style="margin-top:6px;font-size:14px">Start over (clear my picks)</button>`;
+  $("#nameIn").oninput = e => { P.name = e.target.value.trim(); saveP(); };
+  $("#shareBtn").onclick = shareFP; $("#copyBtn").onclick = copyLink; $("#dlBtn").onclick = downloadFP;
+  $("#listShareBtn").onclick = () => { needName(); shareList(P); };
+  $("#listDlBtn").onclick = () => { needName(); downloadList(P); };
+  $("#resetBtn").onclick = resetAll;
+  wireCompareBox(); wireFriends();
+}
+function needName() { if (!P.name) { const n = prompt("What's your name? (so your matches know it's you)"); if (n) { P.name = n.trim().slice(0, 40); saveP(); const i = $("#nameIn"); if (i) i.value = P.name; } } }
+function fpFile() {
+  needName();
+  const data = { app: "Soundmates Alpha Gen", version: 1, name: P.name, persona: persona(P), link: shareLink(), code: encodeFP(P),
+    favourites2010s: favourites(P, 10, 20).map(s => `${s.artist} - ${s.title} (${s.year})`),
+    favourites2020s: favourites(P, 20, 20).map(s => `${s.artist} - ${s.title} (${s.year})`),
+    genres: genreLove(P).map(([g, v]) => `${GENRES[g][0]} ${Math.round(v * 100)}%`), created: new Date().toISOString() };
+  const fname = (P.name || "my").replace(/[^\w-]+/g, "-") + "-music-fingerprint.json";
+  return new File([JSON.stringify(data, null, 2)], fname, { type: "application/json" });
+}
+async function shareFP() {
+  needName(); const url = shareLink(), text = `${P.name || "Someone"} sent you their Music Fingerprint 🫆 Are we Soundmates?`;
+  try {
+    const f = fpFile();
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ title: "My Music Fingerprint", text: text + "\n" + url, files: [f] }); return; }
+    if (navigator.share) { await navigator.share({ title: "My Music Fingerprint", text, url }); return; }
+  } catch (e) { if (e.name === "AbortError") return; }
+  copyLink();
+}
+async function copyLink() {
+  needName(); const url = shareLink();
+  try { await navigator.clipboard.writeText(url); toast("Link copied 🔗"); }
+  catch (e) { prompt("Copy this link:", url); }
+}
+function downloadFP() {
+  const f = fpFile(), a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Saved ⬇️");
+}
+/* favourite-songs list as plain text (share / copy / download) */
+function listText(p, n = 20) {
+  const who = p.name || "My";
+  const sec = (dec) => {
+    const f = favourites(p, dec, n);
+    return `${dec}s\n` + (f.length ? f.map((s, i) => `${i + 1}. ${s.title} - ${s.artist} (${s.year})`).join("\n") : "(none yet)");
+  };
+  return `🎶 ${who}${p.name ? "'s" : ""} Soundmates Alpha Gen favourites\n\n${sec(10)}\n\n${sec(20)}\n\nFind your Soundmate: ${location.origin}${location.pathname}`;
+}
+async function shareList(p) {
+  const text = listText(p);
+  try { if (navigator.share) { await navigator.share({ title: "Soundmates Alpha Gen favourites", text }); return; } }
+  catch (e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(text); toast("List copied 📋"); }
+  catch (e) { prompt("Copy this list:", text); }
+}
+function downloadList(p) {
+  const f = new File([listText(p, 50)], (p.name || "my").replace(/[^\w-]+/g, "-") + "-10s-20s-favourites.txt", { type: "text/plain" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Saved ⬇️");
+}
+function compareBoxHTML() {
+  return `<div class="panel"><h3>Compare with someone 💞</h3>
+    <textarea id="cmpIn" placeholder="Paste their link or code"></textarea>
+    <div class="row"><button class="bigbtn" id="cmpGo">Compare</button><button class="bigbtn ghost" id="cmpFileBtn">Open a file 📂</button></div>
+    <input type="file" id="cmpFile" accept=".json,application/json,text/plain" class="hidden"></div>`;
+}
+function wireCompareBox() {
+  $("#cmpGo").onclick = () => tryCompare($("#cmpIn").value);
+  $("#cmpFileBtn").onclick = () => $("#cmpFile").click();
+  $("#cmpFile").onchange = async e => { const f = e.target.files[0]; if (f) tryCompare(await f.text()); e.target.value = ""; };
+}
+function tryCompare(text) {
+  let other; try { other = decodeFP(extractCode(text)); } catch (e) { toast("That doesn't look like a fingerprint 🤔"); return; }
+  rememberFriend(other); openCompare(other, "fingerprint");
+}
+function rememberFriend(f) {
+  const code = encodeFP(f); FRIENDS = FRIENDS.filter(x => x.name !== f.name); FRIENDS.unshift({ name: f.name, code }); FRIENDS = FRIENDS.slice(0, 12); saveF();
+}
+function friendsHTML() {
+  if (!FRIENDS.length) return "";
+  return `<div class="panel friends"><h3>Your matches</h3>${FRIENDS.map((f, i) => {
+    let pct = "?"; try { pct = match(P, decodeFP(f.code)).pct + "%"; } catch (e) { }
+    return `<button data-fi="${i}"><span>${esc(f.name)}</span><b>${pct}</b></button>`; }).join("")}</div>`;
+}
+function wireFriends() { document.querySelectorAll("[data-fi]").forEach(b => b.onclick = () => openCompare(decodeFP(FRIENDS[+b.dataset.fi].code), "fingerprint")); }
+
+/* ---------- COMPARE screen ---------- */
+let cmpBack = "home";
+function openCompare(other, back = "home") {
+  cmpBack = back; show("compare");
+  const me = P.name || "You", them = other.name || "Them";
+  $("#cmpTitle").textContent = `${me} × ${them}`;
+  const body = $("#cmpBody");
+  if (ratedCount(P) < 5) {
+    body.innerHTML = `<div class="panel fp">${fpSVG(other)}<div class="persona">${esc(persona(other))}</div><p class="small">This is ${esc(them)}'s Music Fingerprint.</p></div>
+      <div class="banner">Rate at least <b>5 songs</b> to see how well you match ${esc(them)}.</div>
+      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 🎤</button>`;
+    return;
+  }
+  const m = match(P, other), v = verdictFor(m.pct);
+  const list = (arr, empty) => arr.length ? `<ol class="songs">${arr.slice(0, 10).map(songLi).join("")}</ol>` : `<p class="small">${empty}</p>`;
+  body.innerHTML = `
+    <div class="panel">
+      <div style="display:flex;justify-content:center;gap:4px;align-items:center"><div style="width:110px">${fpSVG(P)}</div><div style="font-size:28px">×</div><div style="width:110px">${fpSVG(other)}</div></div>
+      <div class="score" id="pctNum">0%</div>
+      <div class="verdict">${v[2]} ${esc(v[1])}</div><p class="verdict-sub">${esc(v[3])}</p>
+      <div class="meter"><i id="meterDot"></i></div><div class="meter-l"><span>🌌 Opposites</span><span>Soundmates 💞</span></div>
+      <p class="small center" style="margin-top:12px">${m.common} songs rated by both of you</p>
+    </div>
+    <div class="panel"><h3>You both love 💕</h3>${list(m.both, "No shared loves yet. Play more rounds!")}</div>
+    ${m.hate.length ? `<div class="panel"><h3>United in hatred 🤝</h3>${list(m.hate, "")}</div>` : ""}
+    ${m.clash.length ? `<div class="panel"><h3>Where you clash ⚔️</h3><ol class="songs">${m.clash.slice(0, 8).map(c => `<li>${esc(c.s.title)} <span>· ${c.mine ? esc(me) + " ♥ / " + esc(them) + " ✕" : esc(them) + " ♥ / " + esc(me) + " ✕"}</span></li>`).join("")}</ol></div>` : ""}
+    <div class="panel"><h3>${esc(them)}: ${esc(persona(other))}</h3>${barsHTML(other)}<h3 style="margin-top:18px">Decade lean</h3>${splitHTML(other)}</div>
+    <div class="panel"><h3>${esc(them)}'s favourites 🎶</h3>${favHTML(other, "10s", "20s")}
+      <div class="row"><button class="bigbtn cy" id="theirListCopy">Copy ${esc(them)}'s list 📋</button><button class="bigbtn ghost" id="theirListDl">Save as text ⬇️</button></div></div>
+    <button class="bigbtn" onclick="openFingerprint()">Share mine back 💌</button>`;
+  $("#theirListCopy").onclick = async () => { const t = listText(other); try { await navigator.clipboard.writeText(t); toast("List copied 📋"); } catch (e) { prompt("Copy this list:", t); } };
+  $("#theirListDl").onclick = () => downloadList(other);
+  requestAnimationFrame(() => {
+    const t0 = performance.now(), el = $("#pctNum");
+    const step = t => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(m.pct * e) + "%"; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); $("#meterDot").style.left = m.pct + "%";
+  });
+}
+$("#cmpBack").onclick = () => cmpBack === "fingerprint" ? openFingerprint() : show("home");
+
+/* ---------- HOME ---------- */
+let incoming = null;
+function updateHome() {
+  const n = ratedCount(P);
+  $("#fpHint").textContent = n >= 5 ? `${n} songs rated. Tap to see yours, share it, compare.` : "Get your music aura. Share it. See who you match.";
+  const ban = $("#incomingBanner");
+  if (incoming) {
+    ban.classList.remove("hidden");
+    ban.innerHTML = n >= 5
+      ? `<b>${esc(incoming.name)}</b> sent you their Music Fingerprint 🫆<br><button class="bigbtn" id="seeMatch">See our match 💞</button>`
+      : `<b>${esc(incoming.name)}</b> sent you their Music Fingerprint 🫆<br>Play a few rounds (at least 5 songs) to see how you match. Pick 10s, 20s or Both, then a game.`;
+    const b = $("#seeMatch"); if (b) b.onclick = () => openCompare(incoming, "home");
+  } else ban.classList.add("hidden");
+}
+document.querySelectorAll("#decadeSeg button").forEach(b => {
+  b.classList.toggle("on", b.dataset.d === decade);
+  b.onclick = () => { decade = b.dataset.d; localStorage.setItem("soundmatesalpha.decade", decade); document.querySelectorAll("#decadeSeg button").forEach(x => x.classList.toggle("on", x === b)); };
+});
+function resetAll() {
+  if (!confirm("Clear everything on this device? Your likes, Drop Beat results, name and saved matches will be deleted. This can't be undone.")) return;
+  P = blankProfile(); saveP(); FRIENDS = []; saveF(); incoming = null;
+  D.queue = []; D.history = []; stopAudio();
+  updateHome(); show("home"); toast("Fresh start ✨");
+}
+$("#clearBtn").onclick = resetAll;
+$("#songTotal").textContent = SONGS.length;
+$("#goDating").onclick = startDating; $("#goDrop").onclick = startDrop; $("#goFp").onclick = () => openFingerprint();
+document.querySelectorAll("[data-home]").forEach(b => b.onclick = () => { show("home"); updateHome(); });
+document.addEventListener("keydown", e => {
+  if ($("#dating").classList.contains("on")) {
+    if (e.key === "ArrowRight") fling(topCard(), true);
+    else if (e.key === "ArrowLeft") fling(topCard(), false);
+    else if (e.key === " ") { e.preventDefault(); const t = topCard(); if (t) togglePlay(t.song); }
+  } else if ($("#drop").classList.contains("on")) {
+    const cards = document.querySelectorAll("#duel .card");
+    if (e.key === "ArrowLeft" && cards[0]) dropSide("left", cards[0]);
+    if (e.key === "ArrowRight" && cards[1]) dropSide("right", cards[1]);
+  }
+});
+
+/* incoming link: #fp=CODE */
+(function () {
+  const h = location.hash;
+  if (h.startsWith("#fp=")) {
+    try { incoming = decodeFP(h.slice(4)); rememberFriend(incoming); } catch (e) { toast("That link looks broken 🤔"); }
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  updateHome();
+  if (incoming && ratedCount(P) >= 5) openCompare(incoming, "home");
+})();
+
+/* ---------- Alpha extras: aura points, haptics, emoji bursts ---------- */
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { } };
+let AURA = +localStorage.getItem("soundmatesalpha.aura") || 0;
+function showAura(pop) {
+  ["#auraPill", "#auraPill2"].forEach(s => { const el = $(s); if (!el) return; el.textContent = "✨ " + AURA; if (pop) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); } });
+  $("#auraHome").textContent = AURA ? "✨ " + AURA + " aura" : "";
+}
+function addAura(n) { AURA += n; localStorage.setItem("soundmatesalpha.aura", AURA); showAura(true); }
+function burst(emoji, n = 9) {
+  const x = innerWidth / 2, y = innerHeight * .45;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span"); s.className = "fx"; s.textContent = emoji;
+    s.style.left = x + "px"; s.style.top = y + "px";
+    s.style.setProperty("--dx", (Math.random() * 260 - 130) + "px"); s.style.setProperty("--dy", (-120 - Math.random() * 220) + "px"); s.style.setProperty("--r", (Math.random() * 120 - 60) + "deg");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1100);
+  }
+}
+const _decide = decide;
+decide = (song, right) => { buzz(right ? [12, 40, 12] : 18); if (right) burst(pick(["💖", "🔥", "✨", "💅"])); addAura(right ? 10 : 5); _decide(song, right); };
+const _dropSide = dropSide;
+dropSide = (side, el) => {
+  if (el.classList.contains("dropped")) return;
+  buzz(25); addAura(15); _dropSide(side, el);
+  if (B.streak === 3) { burst("🔥", 12); toast("🔥 3-win streak. It's giving champion."); }
+};
+const _updateHome = updateHome;
+updateHome = () => { if (!ratedCount(P) && AURA) { AURA = 0; localStorage.setItem("soundmatesalpha.aura", 0); } showAura(false); _updateHome(); };
+showAura(false);
+</script>
+</body>
+</html>

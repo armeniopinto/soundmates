@@ -1,0 +1,652 @@
+Mark Ronson ft. Bruno Mars|Uptown Funk|2014|pop
+Pharrell Williams|Happy|2013|pop
+Adele|Rolling in the Deep|2010|pop
+Adele|Someone like You|2011|pop
+Adele|Set Fire to the Rain|2011|pop
+Adele|Hello|2015|pop
+Adele|Skyfall|2012|pop
+Ed Sheeran|Shape of You|2017|pop
+Ed Sheeran|Thinking Out Loud|2014|pop
+Ed Sheeran|Perfect|2017|pop
+Ed Sheeran|Castle on the Hill|2017|pop
+Ed Sheeran|The A Team|2011|pop
+Ed Sheeran|Photograph|2014|pop
+Ed Sheeran|Bad Habits|2021|pop
+Ed Sheeran|Galway Girl|2017|pop
+Taylor Swift|Shake It Off|2014|pop
+Taylor Swift|Blank Space|2014|pop
+Taylor Swift|Style|2014|pop
+Taylor Swift|Bad Blood|2015|pop
+Taylor Swift|We Are Never Ever Getting Back Together|2012|pop
+Taylor Swift|I Knew You Were Trouble|2012|pop
+Taylor Swift|Look What You Made Me Do|2017|pop
+Taylor Swift|Delicate|2018|pop
+Taylor Swift|ME!|2019|pop
+Taylor Swift|Lover|2019|pop
+Taylor Swift|Cruel Summer|2019|pop
+Taylor Swift|You Belong with Me|2009|country
+Katy Perry|Firework|2010|pop
+Katy Perry|Teenage Dream|2010|pop
+Katy Perry|California Gurls|2010|pop
+Katy Perry|Roar|2013|pop
+Katy Perry|Dark Horse|2013|pop
+Katy Perry|Last Friday Night (T.G.I.F.)|2011|pop
+Katy Perry|E.T.|2011|pop
+Katy Perry|Wide Awake|2012|pop
+Lady Gaga|Bad Romance|2009|pop
+Lady Gaga|Born This Way|2011|pop
+Lady Gaga|Alejandro|2010|pop
+Lady Gaga|The Edge of Glory|2011|pop
+Lady Gaga & Bradley Cooper|Shallow|2018|pop
+Bruno Mars|Just the Way You Are|2010|pop
+Bruno Mars|Grenade|2010|pop
+Bruno Mars|Locked Out of Heaven|2012|pop
+Bruno Mars|When I Was Your Man|2013|pop
+Bruno Mars|Treasure|2013|pop
+Bruno Mars|24K Magic|2016|pop
+Bruno Mars|That's What I Like|2017|rnb
+Bruno Mars|The Lazy Song|2011|pop
+Rihanna|Only Girl (In the World)|2010|dance
+Rihanna ft. Calvin Harris|We Found Love|2011|dance
+Rihanna|Diamonds|2012|pop
+Rihanna|Rude Boy|2010|pop
+Rihanna|What's My Name?|2010|pop
+Rihanna|S&M|2011|pop
+Rihanna|Where Have You Been|2012|dance
+Rihanna ft. Drake|Work|2016|rnb
+Rihanna|Needed Me|2016|rnb
+Rihanna|Stay|2013|pop
+Beyoncé|Single Ladies (Put a Ring on It)|2008|rnb
+Beyoncé|Run the World (Girls)|2011|pop
+Beyoncé|Love on Top|2011|rnb
+Beyoncé ft. Jay-Z|Drunk in Love|2013|rnb
+Beyoncé|Formation|2016|rnb
+Beyoncé|Halo|2008|pop
+Sia|Chandelier|2014|pop
+Sia|Cheap Thrills|2016|pop
+Sia|Titanium|2011|edm
+Justin Bieber|Baby|2010|pop
+Justin Bieber|Sorry|2015|pop
+Justin Bieber|Love Yourself|2015|pop
+Justin Bieber|What Do You Mean?|2015|pop
+Justin Bieber|Boyfriend|2012|pop
+Luis Fonsi & Daddy Yankee ft. Justin Bieber|Despacito (Remix)|2017|latin
+Luis Fonsi & Daddy Yankee|Despacito|2017|latin
+Ariana Grande|Problem|2014|pop
+Ariana Grande|Break Free|2014|pop
+Ariana Grande|Bang Bang|2014|pop
+Ariana Grande|Into You|2016|pop
+Ariana Grande|Side to Side|2016|pop
+Ariana Grande|No Tears Left to Cry|2018|pop
+Ariana Grande|God Is a Woman|2018|pop
+Ariana Grande|Thank U, Next|2018|pop
+Ariana Grande|7 Rings|2019|pop
+Ariana Grande|Dangerous Woman|2016|pop
+Dua Lipa|New Rules|2017|pop
+Dua Lipa|IDGAF|2018|pop
+Dua Lipa|Be the One|2015|pop
+Dua Lipa|Don't Start Now|2019|pop
+Calvin Harris & Dua Lipa|One Kiss|2018|dance
+Calvin Harris|Feel So Close|2011|edm
+Calvin Harris|Summer|2014|edm
+Calvin Harris ft. Ellie Goulding|Outside|2014|edm
+Calvin Harris ft. Rihanna|This Is What You Came For|2016|edm
+Calvin Harris ft. Frank Ocean & Migos|Slide|2017|pop
+Calvin Harris & Disciples|How Deep Is Your Love|2015|dance
+Ellie Goulding|Lights|2011|pop
+Ellie Goulding|Burn|2013|pop
+Ellie Goulding|Love Me like You Do|2015|pop
+Ellie Goulding|Anything Could Happen|2012|pop
+Avicii|Levels|2011|edm
+Avicii|Wake Me Up|2013|edm
+Avicii|Hey Brother|2013|edm
+Avicii|The Nights|2014|edm
+Avicii|Waiting for Love|2015|edm
+Avicii ft. Aloe Blacc|SOS|2019|edm
+David Guetta ft. Sia|Titanium|2011|edm
+David Guetta ft. Nicki Minaj|Turn Me On|2011|edm
+David Guetta ft. Usher|Without You|2011|edm
+Swedish House Mafia|Don't You Worry Child|2012|edm
+Swedish House Mafia|Save the World|2011|edm
+Zedd ft. Foxes|Clarity|2012|edm
+Zedd, Maren Morris & Grey|The Middle|2018|pop
+The Chainsmokers ft. Halsey|Closer|2016|edm
+The Chainsmokers ft. Daya|Don't Let Me Down|2016|edm
+The Chainsmokers & Coldplay|Something Just like This|2017|edm
+The Chainsmokers|Roses|2015|edm
+Marshmello & Bastille|Happier|2018|edm
+Marshmello ft. Khalid|Silence|2017|edm
+Major Lazer & DJ Snake ft. MØ|Lean On|2015|edm
+Major Lazer ft. Justin Bieber & MØ|Cold Water|2016|edm
+DJ Snake ft. Justin Bieber|Let Me Love You|2016|edm
+DJ Snake & Lil Jon|Turn Down for What|2013|edm
+Kygo & Selena Gomez|It Ain't Me|2017|edm
+Kygo ft. Conrad Sewell|Firestone|2014|edm
+Martin Garrix|Animals|2013|edm
+Martin Garrix & Dua Lipa|Scared to Be Lonely|2017|edm
+Alan Walker|Faded|2015|edm
+Clean Bandit ft. Jess Glynne|Rather Be|2014|dance
+Clean Bandit ft. Sean Paul & Anne-Marie|Rockabye|2016|dance
+Clean Bandit ft. Zara Larsson|Symphony|2017|dance
+Disclosure ft. Sam Smith|Latch|2012|dance
+Disclosure ft. AlunaGeorge|White Noise|2013|dance
+Duke Dumont ft. A*M*E|Need U (100%)|2013|dance
+Route 94 ft. Jess Glynne|My Love|2014|dance
+Rudimental ft. John Newman|Feel the Love|2012|dance
+Rudimental ft. Ella Eyre|Waiting All Night|2013|dance
+Sigala|Easy Love|2015|dance
+Jax Jones ft. Raye|You Don't Know Me|2016|dance
+Jonas Blue ft. Dakota|Fast Car|2015|dance
+Robin Schulz|Prayer in C|2014|dance
+Lost Frequencies|Are You with Me|2014|dance
+Mr Probz|Waves (Robin Schulz Remix)|2014|dance
+Kungs vs Cookin' on 3 Burners|This Girl|2016|dance
+Daft Punk ft. Pharrell Williams|Get Lucky|2013|dance
+Daft Punk ft. Julian Casablancas|Instant Crush|2013|dance
+Gotye ft. Kimbra|Somebody That I Used to Know|2011|indie
+Foster the People|Pumped Up Kicks|2011|indie
+fun. ft. Janelle Monáe|We Are Young|2012|indie
+fun.|Some Nights|2012|indie
+Lorde|Royals|2013|alt
+Lorde|Team|2013|alt
+Lorde|Green Light|2017|alt
+Lorde|Tennis Court|2013|alt
+Lana Del Rey|Video Games|2011|alt
+Lana Del Rey|Summertime Sadness|2012|alt
+Lana Del Rey|Born to Die|2011|alt
+Lana Del Rey|Young and Beautiful|2013|alt
+Lana Del Rey|West Coast|2014|alt
+Florence + the Machine|Dog Days Are Over|2010|indie
+Florence + the Machine|Shake It Out|2011|indie
+Florence + the Machine|You've Got the Love|2009|indie
+Imagine Dragons|Radioactive|2012|rock
+Imagine Dragons|Demons|2013|rock
+Imagine Dragons|Thunder|2017|rock
+Imagine Dragons|Believer|2017|rock
+Imagine Dragons|It's Time|2012|rock
+Twenty One Pilots|Stressed Out|2015|alt
+Twenty One Pilots|Heathens|2016|alt
+Twenty One Pilots|Ride|2015|alt
+Arctic Monkeys|Do I Wanna Know?|2013|indie
+Arctic Monkeys|R U Mine?|2012|indie
+Arctic Monkeys|Why'd You Only Call Me When You're High?|2013|indie
+Arctic Monkeys|505|2007|indie
+The 1975|Chocolate|2013|indie
+The 1975|Somebody Else|2016|indie
+The 1975|The Sound|2016|indie
+The 1975|Robbers|2013|indie
+The 1975|Love It If We Made It|2018|indie
+Tame Impala|The Less I Know the Better|2015|indie
+Tame Impala|Feels like We Only Go Backwards|2012|indie
+Tame Impala|Let It Happen|2015|indie
+Glass Animals|Gooey|2014|indie
+Vance Joy|Riptide|2013|indie
+Of Monsters and Men|Little Talks|2011|indie
+Mumford & Sons|Little Lion Man|2009|indie
+Mumford & Sons|I Will Wait|2012|indie
+The Lumineers|Ho Hey|2012|indie
+The Lumineers|Ophelia|2016|indie
+Hozier|Take Me to Church|2013|indie
+George Ezra|Budapest|2014|indie
+George Ezra|Shotgun|2018|pop
+George Ezra|Paradise|2018|pop
+Bastille|Pompeii|2013|indie
+Bastille|Things We Lost in the Fire|2013|indie
+Two Door Cinema Club|What You Know|2011|indie
+Two Door Cinema Club|Undercover Martyn|2010|indie
+Alt-J|Breezeblocks|2012|indie
+Alt-J|Left Hand Free|2014|indie
+MGMT|Electric Feel|2008|indie
+Passion Pit|Take a Walk|2012|indie
+Phoenix|Lisztomania|2009|indie
+Cage the Elephant|Cigarette Daydreams|2013|indie
+Walk the Moon|Shut Up and Dance|2014|rock
+Portugal. The Man|Feel It Still|2017|indie
+Wolf Alice|Don't Delete the Kisses|2017|indie
+Catfish and the Bottlemen|Kathleen|2014|indie
+Catfish and the Bottlemen|7|2016|indie
+Blossoms|Charlemagne|2016|indie
+Sam Fender|Hypersonic Missiles|2019|indie
+Rex Orange County|Loving Is Easy|2017|indie
+Rex Orange County|Best Friend|2017|indie
+Cigarettes After Sex|Apocalypse|2017|indie
+Mac DeMarco|Chamber of Reflection|2014|indie
+Arcade Fire|Sprawl II (Mountains Beyond Mountains)|2010|indie
+The Neighbourhood|Sweater Weather|2012|alt
+Lewis Capaldi|Someone You Loved|2018|pop
+Lewis Capaldi|Before You Go|2019|pop
+Lewis Capaldi|Hold Me While You Wait|2019|pop
+Sam Smith|Stay with Me|2014|pop
+Sam Smith|I'm Not the Only One|2014|pop
+Sam Smith|Too Good at Goodbyes|2017|pop
+Sam Smith|Writing's on the Wall|2015|pop
+James Arthur|Say You Won't Let Go|2016|pop
+James Arthur|Impossible|2012|pop
+James Bay|Hold Back the River|2014|pop
+Tom Odell|Another Love|2012|pop
+Calum Scott|Dancing on My Own|2016|pop
+Passenger|Let Her Go|2012|indie
+John Legend|All of Me|2013|rnb
+Jess Glynne|Hold My Hand|2015|pop
+Jess Glynne|Don't Be So Hard on Yourself|2015|pop
+Jess Glynne|I'll Be There|2018|pop
+Anne-Marie|2002|2018|pop
+Anne-Marie|Ciao Adios|2017|pop
+Marshmello & Anne-Marie|Friends|2018|edm
+Rita Ora|Anywhere|2017|pop
+Rita Ora|Hot Right Now|2012|dance
+Rita Ora|I Will Never Let You Down|2014|pop
+Little Mix|Wings|2012|pop
+Little Mix|Black Magic|2015|pop
+Little Mix ft. Jason Derulo|Secret Love Song|2016|pop
+Little Mix|Shout Out to My Ex|2016|pop
+Little Mix|Touch|2016|pop
+Little Mix|Woman like Me|2018|pop
+One Direction|What Makes You Beautiful|2011|pop
+One Direction|Best Song Ever|2013|pop
+One Direction|Story of My Life|2013|pop
+One Direction|Drag Me Down|2015|pop
+One Direction|Steal My Girl|2014|pop
+One Direction|Live While We're Young|2012|pop
+Harry Styles|Sign of the Times|2017|pop
+Harry Styles|Watermelon Sugar|2019|pop
+Harry Styles|Adore You|2019|pop
+Harry Styles|Lights Up|2019|pop
+Niall Horan|Slow Hands|2017|pop
+Zayn|Pillowtalk|2016|rnb
+Louis Tomlinson ft. Steve Aoki|Just Hold On|2016|pop
+Shawn Mendes|Stitches|2015|pop
+Shawn Mendes|Treat You Better|2016|pop
+Shawn Mendes|There's Nothing Holdin' Me Back|2017|pop
+Shawn Mendes & Camila Cabello|Señorita|2019|pop
+Shawn Mendes|In My Blood|2018|pop
+Camila Cabello ft. Young Thug|Havana|2017|pop
+Fifth Harmony ft. Ty Dolla $ign|Work from Home|2016|pop
+Fifth Harmony ft. Kid Ink|Worth It|2015|pop
+Selena Gomez|Lose You to Love Me|2019|pop
+Selena Gomez|Same Old Love|2015|pop
+Selena Gomez|Good for You|2015|pop
+Selena Gomez & the Scene|Love You like a Love Song|2011|pop
+Demi Lovato|Sorry Not Sorry|2017|pop
+Demi Lovato|Heart Attack|2013|pop
+Demi Lovato|Cool for the Summer|2015|pop
+Miley Cyrus|Wrecking Ball|2013|pop
+Miley Cyrus|We Can't Stop|2013|pop
+Miley Cyrus|Party in the U.S.A.|2009|pop
+Miley Cyrus|Malibu|2017|pop
+Charli XCX|Boom Clap|2014|pop
+Icona Pop ft. Charli XCX|I Love It|2012|dance
+Charli XCX|1999|2018|pop
+Iggy Azalea ft. Charli XCX|Fancy|2014|hiphop
+Meghan Trainor|All About That Bass|2014|pop
+Meghan Trainor|Lips Are Movin|2014|pop
+Jason Derulo|Want to Want Me|2015|pop
+Jason Derulo|Talk Dirty|2013|pop
+Jason Derulo|Trumpets|2013|pop
+Jason Derulo|Wiggle|2014|pop
+Pitbull ft. Ke$ha|Timber|2013|dance
+Pitbull ft. Ne-Yo, Afrojack & Nayer|Give Me Everything|2011|dance
+Kesha|Tik Tok|2009|pop
+Kesha|We R Who We R|2010|pop
+Kesha|Die Young|2012|pop
+LMFAO|Party Rock Anthem|2011|dance
+LMFAO|Sexy and I Know It|2011|dance
+Flo Rida|Good Feeling|2011|dance
+Flo Rida|Wild Ones|2011|dance
+Flo Rida|Whistle|2012|pop
+Carly Rae Jepsen|Call Me Maybe|2011|pop
+Carly Rae Jepsen|I Really Like You|2015|pop
+Owl City & Carly Rae Jepsen|Good Time|2012|pop
+Owl City|Fireflies|2009|pop
+OneRepublic|Counting Stars|2013|pop
+OneRepublic|Apologize|2007|pop
+Maroon 5 ft. Christina Aguilera|Moves like Jagger|2011|pop
+Maroon 5|Payphone|2012|pop
+Maroon 5|One More Night|2012|pop
+Maroon 5|Sugar|2015|pop
+Maroon 5 ft. Cardi B|Girls like You|2018|pop
+Maroon 5|Memories|2019|pop
+Coldplay|Paradise|2011|rock
+Coldplay|A Sky Full of Stars|2014|rock
+Coldplay|Viva la Vida|2008|rock
+Coldplay|Hymn for the Weekend|2016|rock
+Coldplay|Adventure of a Lifetime|2015|rock
+Coldplay ft. Rihanna|Princess of China|2011|rock
+Sia|Unstoppable|2016|pop
+Rag'n'Bone Man|Human|2016|pop
+Years & Years|King|2015|pop
+X Ambassadors|Renegades|2015|rock
+American Authors|Best Day of My Life|2013|indie
+The Script|Hall of Fame|2012|pop
+The Script|Breakeven|2008|pop
+Kings of Leon|Sex on Fire|2008|rock
+Kings of Leon|Use Somebody|2008|rock
+Muse|Uprising|2009|rock
+Muse|Madness|2012|rock
+Royal Blood|Figure It Out|2014|rock
+Royal Blood|Out of the Black|2014|rock
+The Black Keys|Lonely Boy|2011|rock
+The Black Keys|Gold on the Ceiling|2011|rock
+Foo Fighters|Walk|2011|rock
+Queens of the Stone Age|My God Is the Sun|2013|rock
+Greta Van Fleet|Highway Tune|2017|rock
+Panic! at the Disco|High Hopes|2018|rock
+Panic! at the Disco|Victorious|2015|rock
+Panic! at the Disco|This Is Gospel|2013|rock
+Fall Out Boy|Centuries|2014|rock
+Fall Out Boy|My Songs Know What You Did in the Dark (Light Em Up)|2013|rock
+Fall Out Boy|Uma Thurman|2015|rock
+Paramore|Ain't It Fun|2013|alt
+Paramore|Still into You|2013|alt
+Paramore|Hard Times|2017|alt
+My Chemical Romance|Welcome to the Black Parade|2006|alt
+Bring Me the Horizon|Throne|2015|rock
+Bring Me the Horizon|Drown|2014|rock
+Bring Me the Horizon|Can You Feel My Heart|2013|rock
+Linkin Park|Burn It Down|2012|rock
+Linkin Park|Heavy|2017|rock
+Green Day|Bang Bang|2016|rock
+Måneskin|Beggin'|2017|rock
+Billie Eilish|Bad Guy|2019|alt
+Billie Eilish|Ocean Eyes|2016|alt
+Billie Eilish|When the Party's Over|2018|alt
+Billie Eilish|Bury a Friend|2019|alt
+Billie Eilish|Lovely|2018|alt
+Billie Eilish|Everything I Wanted|2019|alt
+Halsey|Without Me|2018|pop
+Halsey|New Americana|2015|alt
+Halsey|Bad at Love|2017|pop
+Melanie Martinez|Dollhouse|2014|alt
+Clairo|Pretty Girl|2017|alt
+Conan Gray|Crush Culture|2018|alt
+Girl in Red|We Fell in Love in October|2018|alt
+Beabadoobee|Coffee|2017|alt
+Joji|Slow Dancing in the Dark|2018|alt
+Lauv|I Like Me Better|2017|pop
+Lauv|Paris in the Rain|2017|pop
+Khalid|Location|2016|rnb
+Khalid|Young Dumb & Broke|2017|rnb
+Khalid & Normani|Love Lies|2018|rnb
+Logic ft. Alessia Cara & Khalid|1-800-273-8255|2017|hiphop
+Alessia Cara|Scars to Your Beautiful|2015|pop
+Alessia Cara|Here|2015|rnb
+Troye Sivan|Youth|2015|pop
+Troye Sivan|My My My!|2018|pop
+Hailee Steinfeld|Starving|2016|pop
+Bebe Rexha|I'm a Mess|2018|pop
+Bebe Rexha & Florida Georgia Line|Meant to Be|2017|country
+Ava Max|Sweet but Psycho|2018|pop
+Lizzo|Truth Hurts|2017|pop
+Lizzo|Good as Hell|2016|pop
+Lizzo|Juice|2019|pop
+Post Malone|Rockstar|2017|hiphop
+Post Malone|Congratulations|2016|hiphop
+Post Malone|Better Now|2018|hiphop
+Post Malone|Psycho|2018|hiphop
+Post Malone|Circles|2019|pop
+Post Malone & Swae Lee|Sunflower|2018|hiphop
+Post Malone|White Iverson|2015|hiphop
+Post Malone|Wow.|2018|hiphop
+Drake|Hotline Bling|2015|hiphop
+Drake|God's Plan|2018|hiphop
+Drake|In My Feelings|2018|hiphop
+Drake ft. Wizkid & Kyla|One Dance|2016|hiphop
+Drake|Started from the Bottom|2013|hiphop
+Drake ft. Majid Jordan|Hold On, We're Going Home|2013|rnb
+Drake|Passionfruit|2017|rnb
+Drake ft. Rihanna|Take Care|2011|rnb
+Drake|Nice for What|2018|hiphop
+Kendrick Lamar|HUMBLE.|2017|hiphop
+Kendrick Lamar|Alright|2015|hiphop
+Kendrick Lamar|Swimming Pools (Drank)|2012|hiphop
+Kendrick Lamar|DNA.|2017|hiphop
+Kendrick Lamar|Bitch, Don't Kill My Vibe|2012|hiphop
+Kendrick Lamar & SZA|All the Stars|2018|hiphop
+Kanye West|Stronger|2007|hiphop
+Kanye West|Power|2010|hiphop
+Kanye West ft. Pusha T|Runaway|2010|hiphop
+Kanye West & Jay-Z|Niggas in Paris|2011|hiphop
+Kanye West|Gold Digger|2005|hiphop
+Kanye West ft. Lil Pump|I Love It|2018|hiphop
+Eminem ft. Rihanna|Love the Way You Lie|2010|hiphop
+Eminem|Not Afraid|2010|hiphop
+Eminem ft. Rihanna|The Monster|2013|hiphop
+Eminem|Rap God|2013|hiphop
+Eminem|Lose Yourself|2002|hiphop
+Travis Scott|Sicko Mode|2018|hiphop
+Travis Scott|Goosebumps|2016|hiphop
+Travis Scott|Antidote|2015|hiphop
+Travis Scott|Highest in the Room|2019|hiphop
+J. Cole|No Role Modelz|2014|hiphop
+J. Cole|Middle Child|2019|hiphop
+Childish Gambino|This Is America|2018|hiphop
+Childish Gambino|Redbone|2016|rnb
+Mac Miller|Self Care|2018|hiphop
+Macklemore & Ryan Lewis|Thrift Shop|2012|hiphop
+Macklemore & Ryan Lewis|Can't Hold Us|2011|hiphop
+Macklemore & Ryan Lewis ft. Mary Lambert|Same Love|2012|hiphop
+Wiz Khalifa ft. Charlie Puth|See You Again|2015|hiphop
+Wiz Khalifa|Black and Yellow|2010|hiphop
+Charlie Puth|Attention|2017|pop
+Charlie Puth ft. Selena Gomez|We Don't Talk Anymore|2016|pop
+Nicki Minaj|Super Bass|2011|hiphop
+Nicki Minaj|Starships|2012|pop
+Nicki Minaj|Anaconda|2014|hiphop
+Cardi B|Bodak Yellow|2017|hiphop
+Cardi B, Bad Bunny & J Balvin|I Like It|2018|latin
+Cardi B|Money|2018|hiphop
+Megan Thee Stallion|Hot Girl Summer|2019|hiphop
+Migos ft. Lil Uzi Vert|Bad and Boujee|2016|hiphop
+Migos|Walk It Talk It|2018|hiphop
+Lil Uzi Vert|XO Tour Llif3|2017|hiphop
+Lil Nas X ft. Billy Ray Cyrus|Old Town Road (Remix)|2019|country
+Lil Nas X|Panini|2019|hiphop
+DaBaby|Suge|2019|hiphop
+Juice WRLD|Lucid Dreams|2018|hiphop
+Juice WRLD|All Girls Are the Same|2018|hiphop
+XXXTentacion|Sad!|2018|hiphop
+XXXTentacion|Changes|2018|hiphop
+XXXTentacion|Moonlight|2018|hiphop
+Lil Peep|Star Shopping|2015|hiphop
+Lil Peep & XXXTentacion|Falling Down|2018|hiphop
+Roddy Ricch|The Box|2019|hiphop
+Lil Baby & Gunna|Drip Too Hard|2018|hiphop
+Gunna ft. Lil Baby|Sold Out Dates|2018|hiphop
+21 Savage ft. J. Cole|A Lot|2018|hiphop
+Future|Mask Off|2017|hiphop
+Future ft. Drake|Life Is Good|2020|hiphop
+A$AP Rocky|F**kin' Problems|2012|hiphop
+A$AP Rocky|L$D|2015|hiphop
+Tyler, the Creator|See You Again|2017|hiphop
+Tyler, the Creator|Earfquake|2019|hiphop
+Tyler, the Creator|Who Dat Boy|2017|hiphop
+Rae Sremmurd ft. Gucci Mane|Black Beatles|2016|hiphop
+Rae Sremmurd|No Type|2014|hiphop
+Fetty Wap|Trap Queen|2014|hiphop
+Silentó|Watch Me (Whip/Nae Nae)|2015|hiphop
+Desiigner|Panda|2015|hiphop
+Kodak Black|Tunnel Vision|2017|hiphop
+Lil Pump|Gucci Gang|2017|hiphop
+Bobby Shmurda|Hot Nigga|2014|hiphop
+Big Sean ft. E-40|I Don't Fuck with You|2014|hiphop
+Chance the Rapper ft. 2 Chainz & Lil Wayne|No Problem|2016|hiphop
+Stormzy|Shut Up|2015|hiphop
+Stormzy|Big for Your Boots|2017|hiphop
+Stormzy|Vossi Bop|2019|hiphop
+Stormzy|Crown|2019|hiphop
+Skepta|Shutdown|2015|hiphop
+Skepta|That's Not Me|2014|hiphop
+Dave ft. Fredo|Funky Friday|2018|hiphop
+Dave|Black|2019|hiphop
+AJ Tracey|Ladbroke Grove|2019|hiphop
+Headie One|Both|2019|hiphop
+Loyle Carner|Ain't Nothing Changed|2016|hiphop
+Little Simz|Selfish|2019|hiphop
+J Hus|Did You See|2017|afro
+J Hus|Bouff Daddy|2017|afro
+Not3s|My Lover|2017|afro
+Yxng Bane|Rihanna|2017|afro
+Tion Wayne|Keisha & Becky|2019|hiphop
+Mabel|Don't Call Me Up|2019|pop
+Mabel|Finders Keepers|2017|rnb
+Jorja Smith|Blue Lights|2016|rnb
+Jorja Smith|Be Honest|2019|rnb
+Ella Mai|Boo'd Up|2018|rnb
+H.E.R.|Focus|2016|rnb
+Daniel Caesar ft. H.E.R.|Best Part|2017|rnb
+SZA|The Weekend|2017|rnb
+SZA|Love Galore|2017|rnb
+SZA|Broken Clocks|2017|rnb
+Frank Ocean|Thinkin Bout You|2012|rnb
+Frank Ocean|Pink + White|2016|rnb
+Frank Ocean|Nights|2016|rnb
+Frank Ocean|Ivy|2016|rnb
+Frank Ocean|Lost|2012|rnb
+Frank Ocean|Pyramids|2012|rnb
+Frank Ocean|Chanel|2017|rnb
+The Weeknd|The Hills|2015|rnb
+The Weeknd|Can't Feel My Face|2015|rnb
+The Weeknd ft. Daft Punk|Starboy|2016|rnb
+The Weeknd ft. Daft Punk|I Feel It Coming|2016|rnb
+The Weeknd|Earned It|2014|rnb
+The Weeknd|Wicked Games|2011|rnb
+The Weeknd|Call Out My Name|2018|rnb
+The Weeknd|Blinding Lights|2019|pop
+The Weeknd|Heartless|2019|rnb
+Miguel|Adorn|2012|rnb
+Miguel|Sure Thing|2010|rnb
+Usher ft. Pitbull|DJ Got Us Fallin' in Love|2010|dance
+Usher|OMG|2010|dance
+Chris Brown|Look at Me Now|2011|hiphop
+Chris Brown ft. Tyga|Loyal|2014|rnb
+Chris Brown|Forever|2008|dance
+Jeremih ft. YG|Don't Tell 'Em|2014|rnb
+Tinashe ft. ScHoolboy Q|2 On|2014|rnb
+Bryson Tiller|Don't|2015|rnb
+Kehlani|Gangsta|2016|rnb
+6lack|PRBLMS|2016|rnb
+Summer Walker|Girls Need Love|2018|rnb
+Brent Faiyaz|Crew|2017|rnb
+Steve Lacy|Dark Red|2017|rnb
+Anderson .Paak|Come Down|2016|rnb
+Silk City & Dua Lipa|Electricity|2018|dance
+Dua Lipa & BLACKPINK|Kiss and Make Up|2018|kpop
+PSY|Gangnam Style|2012|kpop
+PSY|Gentleman|2013|kpop
+BTS|DNA|2017|kpop
+BTS|Fake Love|2018|kpop
+BTS|Idol|2018|kpop
+BTS ft. Halsey|Boy with Luv|2019|kpop
+BTS|Blood Sweat & Tears|2016|kpop
+BTS|Spring Day|2017|kpop
+BTS|Fire|2016|kpop
+BTS|Mic Drop|2017|kpop
+BLACKPINK|Ddu-Du Ddu-Du|2018|kpop
+BLACKPINK|Kill This Love|2019|kpop
+BLACKPINK|Boombayah|2016|kpop
+BLACKPINK|As If It's Your Last|2017|kpop
+BLACKPINK|Whistle|2016|kpop
+TWICE|Cheer Up|2016|kpop
+TWICE|TT|2016|kpop
+TWICE|Fancy|2019|kpop
+TWICE|What Is Love?|2018|kpop
+Red Velvet|Red Flavor|2017|kpop
+Red Velvet|Psycho|2019|kpop
+EXO|Growl|2013|kpop
+EXO|Love Shot|2018|kpop
+BIGBANG|Bang Bang Bang|2015|kpop
+BIGBANG|Fantastic Baby|2012|kpop
+Girls' Generation|Gee|2009|kpop
+Girls' Generation|I Got a Boy|2013|kpop
+2NE1|I Am the Best|2011|kpop
+SHINee|Ring Ding Dong|2009|kpop
+SHINee|View|2015|kpop
+IU|Good Day|2010|kpop
+IU|Palette|2017|kpop
+Stray Kids|God's Menu|2020|kpop
+Stray Kids|Miroh|2019|kpop
+ITZY|Dalla Dalla|2019|kpop
+ITZY|Wannabe|2020|kpop
+(G)I-dle|Latata|2018|kpop
+Mamamoo|Starry Night|2018|kpop
+Seventeen|Very Nice|2016|kpop
+GOT7|Hard Carry|2016|kpop
+Monsta X|Shoot Out|2018|kpop
+Chungha|Gotta Go|2019|kpop
+Daddy Yankee|Dura|2018|latin
+Daddy Yankee ft. Snow|Con Calma|2019|latin
+J Balvin & Willy William|Mi Gente|2017|latin
+J Balvin|Ginza|2015|latin
+J Balvin|Ay Vamos|2014|latin
+Bad Bunny ft. Drake|Mia|2018|latin
+Bad Bunny|Soy Peor|2016|latin
+Bad Bunny & J Balvin|Callaita|2019|latin
+Ozuna|Taki Taki|2018|latin
+DJ Snake ft. Selena Gomez, Ozuna & Cardi B|Taki Taki|2018|latin
+Nicky Jam & J Balvin|X|2018|latin
+Nicky Jam|El Perdón|2015|latin
+Shakira ft. Freshlyground|Waka Waka (This Time for Africa)|2010|latin
+Shakira ft. Maluma|Chantaje|2016|latin
+Shakira ft. Carlos Vives|La Bicicleta|2016|latin
+Enrique Iglesias ft. Descemer Bueno & Gente de Zona|Bailando|2014|latin
+Enrique Iglesias ft. Pitbull|I Like It|2010|latin
+Maluma|Felices los 4|2017|latin
+Maluma|Hawái|2020|latin
+Rosalía|Malamente|2018|latin
+Rosalía & J Balvin|Con Altura|2019|latin
+Anuel AA, Daddy Yankee, Ozuna, Karol G & J Balvin|China|2019|latin
+Karol G & Anuel AA|Secreto|2019|latin
+Becky G|Mayores|2017|latin
+CNCO|Reggaetón Lento|2016|latin
+Natti Natasha & Ozuna|Criminal|2017|latin
+Sech|Otro Trago|2019|latin
+Lunay, Daddy Yankee & Bad Bunny|Soltera (Remix)|2019|latin
+Michel Teló|Ai Se Eu Te Pego|2011|latin
+Anitta|Vai Malandra|2017|latin
+Don Omar ft. Lucenzo|Danza Kuduro|2010|latin
+Pitbull|Rain Over Me|2011|latin
+Wizkid|Come Closer|2017|afro
+Wizkid|Ojuelegba|2014|afro
+Davido|Fall|2017|afro
+Davido|If|2017|afro
+Burna Boy|Ye|2018|afro
+Burna Boy|On the Low|2018|afro
+Burna Boy|Anybody|2019|afro
+Mr Eazi|Leg Over|2016|afro
+Tekno|Pana|2016|afro
+Runtown|Mad Over You|2016|afro
+Yemi Alade|Johnny|2014|afro
+Tiwa Savage|Koroba|2017|afro
+Kizz Daniel|Woju|2014|afro
+Fuse ODG|Antenna|2013|afro
+Sarkodie ft. Runtown|Pain Killer|2017|afro
+Master KG ft. Nomcebo|Jerusalema|2019|afro
+Rema|Dumebi|2019|afro
+Fireboy DML|Jealous|2019|afro
+Wizkid ft. Tems & Justin Bieber|Essence|2020|afro
+Kane Brown|Heaven|2017|country
+Luke Combs|Beautiful Crazy|2018|country
+Luke Combs|Hurricane|2016|country
+Sam Hunt|Body like a Back Road|2017|country
+Florida Georgia Line|Cruise|2012|country
+Dan + Shay|Tequila|2018|country
+Dan + Shay & Justin Bieber|10,000 Hours|2019|country
+Kacey Musgraves|Slow Burn|2018|country
+Kacey Musgraves|Rainbow|2018|country
+Lady A|Need You Now|2009|country
+Carrie Underwood|Before He Cheats|2005|country
+Chris Stapleton|Tennessee Whiskey|2015|country
+Maren Morris|My Church|2016|country
+Thomas Rhett|Die a Happy Man|2015|country
+Zac Brown Band|Chicken Fried|2008|country
+Keith Urban|Blue Ain't Your Color|2016|country
+Blake Shelton|God Gave Me You|2011|country
+Kenny Chesney|American Kids|2014|country
+Old Dominion|Break Up with Him|2015|country
+Morgan Wallen|Whiskey Glasses|2018|country
+Hunter Hayes|Wanted|2011|country
+Shania Twain|Swingin' with My Eyes Closed|2017|country
+Jason Aldean|Dirt Road Anthem|2010|country
+Luke Bryan|Country Girl (Shake It for Me)|2011|country
+Mumford & Sons|The Cave|2009|indie
+Lady Antebellum|American Honey|2010|country

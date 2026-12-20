@@ -14,6 +14,15 @@ Swipe the 80s & 90s. Find your Soundmate. Live at <https://soundmates.armeniopin
 - Song IDs are their position in the song lists. **Only add songs at the end** (in a new `RAW…` block) so old fingerprint links keep working.
 - `meta.json` holds Apple Music preview and artwork URLs. The **Bake song previews** GitHub Action rebuilds it whenever `index.html` changes, or when you run it by hand from the Actions tab. If a song is missing from it, the page looks the song up live.
 
+## Soundmates Alpha Gen (test)
+
+A 2010s & 2020s version themed for under-20s, at <https://soundmates.armeniopinto.com/alpha/>.
+
+- `alpha/index.html` is **generated**: edit `index.html` or `alpha/songs-*.txt`, then run `node scripts/make-alpha.js`.
+- Only add songs at the end of `alpha/songs-*.txt`. The script skips explicit titles, duplicates, and years outside 2010–2026.
+- Picks are saved under `soundmatesalpha.*`, so the two apps never share history on the same phone.
+- To remove the test, delete the `alpha/` folder and `scripts/make-alpha.js`.
+
 ## Ideas for later
 
 - **More decades (00s, 10s, 20s), chosen from the user's age range.** As an option next to the decade presets, ask the user their age range (for example 18–24, 25–34, 35–44, 45–54, 55+). Turn it into the decades when they were roughly 10 to 30, which is when most people's favourite music comes from, and pre-select those decades. The user can still change the decade choice. Asking for a range, not an exact age, is friendlier and still enough. Notes:
