@@ -7,6 +7,12 @@
 <meta name="description" content="Swipe through 80s and 90s songs, drop the beats you don't love, and make your Music Fingerprint.">
 <meta property="og:title" content="Soundmates">
 <meta property="og:description" content="Swipe 80s &amp; 90s songs, make your Music Fingerprint, and see if we're Soundmates.">
+<meta property="og:image" content="https://soundmates.armeniopinto.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://soundmates.armeniopinto.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#140c24">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📼</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,6 +37,7 @@ a{color:var(--cyan)}
 .pill{background:var(--panel);padding:8px 14px;border-radius:99px;font-size:14px;color:var(--muted)}
 .logo{font-size:clamp(36px,11vw,54px);line-height:1;margin:18px 0 4px;text-align:center;
   background:linear-gradient(90deg,var(--pink),var(--yellow),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,61,139,.35))}
+.beta{font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;-webkit-text-fill-color:#140c24;background:var(--yellow);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:top;position:relative;top:6px}
 .tag{text-align:center;color:var(--muted);margin:0 0 22px}
 .seg{display:flex;background:var(--panel);border-radius:99px;padding:5px;gap:4px;margin:0 auto 22px;max-width:360px}
 .seg button{flex:1;padding:12px 0;border-radius:99px;font-weight:800;color:var(--muted);transition:.2s}
@@ -136,16 +143,17 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;opaci
 
 <!-- HOME -->
 <section class="screen on" id="home">
-  <h1 class="logo">SOUNDMATES</h1>
+  <h1 class="logo">SOUNDMATES<sup class="beta">BETA</sup></h1>
   <p class="tag">Swipe the 80s &amp; 90s. Find your Soundmate. 🎶</p>
   <div id="incomingBanner" class="banner hidden"></div>
   <div class="seg" id="decadeSeg">
     <button data-d="80">80s</button><button data-d="90">90s</button><button data-d="all" class="on">Both</button>
   </div>
   <button class="mode a" id="goDating"><h2>Music Dating</h2><p>One song at a time.<br>Swipe right if it's a yes.</p><span class="emo">💘</span></button>
-  <button class="mode b" id="goDrop"><h2>Drop Beat</h2><p>Two songs. Drop one.<br>Keep going till you're tired.</p><span class="emo">💧</span></button>
+  <button class="mode b" id="goDrop"><h2>Drop Beat</h2><p>Two songs. Drop one.<br>Keep going till you're tired.</p><span class="emo">🎤</span></button>
   <button class="mode c" id="goFp"><h2>Music Fingerprint</h2><p id="fpHint">Make yours, share it, and see who you match.</p><span class="emo">🫆</span></button>
-  <footer>Song previews and artwork from Apple Music. Nothing is stored on a server: your picks stay on this device until you share them.</footer>
+  <button class="bigbtn ghost" id="clearBtn" style="font-size:14px;padding:12px">Clear my history and start from scratch 🗑️</button>
+  <footer>Beta · <span id="songTotal"></span> songs · Previews and artwork from Apple Music.<br>Nothing is stored on a server: your picks stay on this device until you share them.</footer>
 </section>
 
 <!-- DATING -->
@@ -172,7 +180,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;opaci
     <span class="pill" id="dropCount">Round 1</span>
     <span class="pill" style="visibility:hidden">.</span>
   </div>
-  <h2 class="center" style="margin:4px 0 14px">Drop one 💧</h2>
+  <h2 class="center" style="margin:4px 0 14px">Drop one 🎤</h2>
   <div class="duel" id="duel"></div>
   <button class="bigbtn ghost" id="tiredBtn">I'm tired · make my fingerprint 🫆</button>
 </section>
@@ -471,8 +479,807 @@ Lou Bega|Mambo No. 5 (A Little Bit of...)|1999|pop
 Los del Río|Macarena|1995|dance
 Toni Braxton|Un-Break My Heart|1996|ballad`;
 
+/* Expansion pack 1 (appended after the originals so existing fingerprint links keep their song ids) */
+const RAW80B = `Michael Jackson|Smooth Criminal|1988|pop
+Michael Jackson|Man in the Mirror|1988|pop
+Michael Jackson|Bad|1987|pop
+Michael Jackson|The Way You Make Me Feel|1987|pop
+Madonna|Material Girl|1984|pop
+Madonna|Papa Don't Preach|1986|pop
+Madonna|La Isla Bonita|1987|pop
+Madonna|Holiday|1983|dance
+Whitney Houston|How Will I Know|1985|pop
+Whitney Houston|Saving All My Love for You|1985|ballad
+Whitney Houston|Didn't We Almost Have It All|1987|ballad
+Cyndi Lauper|Time After Time|1984|ballad
+Cyndi Lauper|True Colors|1986|ballad
+George Michael|Careless Whisper|1984|ballad
+George Michael|Father Figure|1987|pop
+Wham!|Club Tropicana|1983|pop
+Wham!|Freedom|1984|pop
+Culture Club|Do You Really Want to Hurt Me|1982|pop
+Rick Astley|Together Forever|1988|pop
+Kylie Minogue|The Loco-Motion|1988|pop
+Kylie Minogue|Hand on Your Heart|1989|pop
+Kylie Minogue & Jason Donovan|Especially for You|1988|pop
+Jason Donovan|Too Many Broken Hearts|1989|pop
+Belinda Carlisle|Circle in the Sand|1988|pop
+Bananarama|Cruel Summer|1983|pop
+Bananarama|Love in the First Degree|1987|pop
+Debbie Gibson|Only in My Dreams|1987|pop
+Paula Abdul|Forever Your Girl|1989|pop
+Paula Abdul|Opposites Attract|1989|pop
+Janet Jackson|When I Think of You|1986|pop
+Janet Jackson|Nasty|1986|rnb
+Janet Jackson|Miss You Much|1989|rnb
+Prince|Kiss|1986|funk
+Prince|1999|1982|funk
+Prince|Little Red Corvette|1983|funk
+Sheena Easton|Morning Train (Nine to Five)|1981|pop
+Olivia Newton-John|Physical|1981|pop
+Kim Carnes|Bette Davis Eyes|1981|pop
+Toni Basil|Mickey|1982|pop
+The Go-Go's|We Got the Beat|1981|pop
+The Go-Go's|Our Lips Are Sealed|1981|pop
+The Bangles|Manic Monday|1986|pop
+The Bangles|Eternal Flame|1989|ballad
+Hall & Oates|I Can't Go for That (No Can Do)|1981|pop
+Hall & Oates|Maneater|1982|pop
+Hall & Oates|You Make My Dreams|1980|pop
+Wang Chung|Everybody Have Fun Tonight|1986|synth
+Billy Joel|Uptown Girl|1983|pop
+Billy Joel|We Didn't Start the Fire|1989|rock
+Elton John|I'm Still Standing|1983|pop
+Elton John|Sacrifice|1989|ballad
+Phil Collins|Another Day in Paradise|1989|pop
+Phil Collins|You Can't Hurry Love|1982|pop
+Phil Collins|Against All Odds (Take a Look at Me Now)|1984|ballad
+Genesis|Invisible Touch|1986|rock
+Genesis|Land of Confusion|1986|rock
+Paul McCartney & Stevie Wonder|Ebony and Ivory|1982|pop
+Stevie Wonder|Part-Time Lover|1985|funk
+Lionel Richie|Dancing on the Ceiling|1986|pop
+Lionel Richie|Say You, Say Me|1985|ballad
+Diana Ross & Lionel Richie|Endless Love|1981|ballad
+Kenny Rogers & Dolly Parton|Islands in the Stream|1983|pop
+Dolly Parton|9 to 5|1980|pop
+Huey Lewis & the News|Hip to Be Square|1986|rock
+Mike + The Mechanics|The Living Years|1988|ballad
+Bryan Adams|Run to You|1984|rock
+Bryan Adams|Heaven|1984|ballad
+Bryan Adams|Christmas Time|1985|rock
+Richard Marx|Right Here Waiting|1989|ballad
+Gloria Estefan & Miami Sound Machine|Conga|1985|dance
+Gloria Estefan & Miami Sound Machine|Rhythm Is Gonna Get You|1987|dance
+Madness|It Must Be Love|1981|pop
+The Specials|Ghost Town|1981|reggae
+UB40|Kingston Town|1989|reggae
+Aswad|Don't Turn Around|1988|reggae
+Musical Youth|Pass the Dutchie|1982|reggae
+Bob Marley & The Wailers|Buffalo Soldier|1983|reggae
+Shakin' Stevens|Merry Christmas Everyone|1985|pop
+Shakin' Stevens|This Ole House|1981|pop
+Cliff Richard|Mistletoe and Wine|1988|pop
+Chris Rea|Driving Home for Christmas|1986|rock
+Spandau Ballet|Gold|1983|pop
+Duran Duran|Rio|1982|synth
+Duran Duran|Girls on Film|1981|synth
+Duran Duran|The Reflex|1984|synth
+Tears for Fears|Shout|1984|synth
+Tears for Fears|Mad World|1982|synth
+Tears for Fears|Sowing the Seeds of Love|1989|pop
+a-ha|The Sun Always Shines on T.V.|1985|synth
+a-ha|Hunting High and Low|1985|synth
+Depeche Mode|People Are People|1984|synth
+Depeche Mode|Never Let Me Down Again|1987|synth
+New Order|True Faith|1987|synth
+New Order|Bizarre Love Triangle|1986|synth
+Pet Shop Boys|It's a Sin|1987|synth
+Pet Shop Boys|Always on My Mind|1987|synth
+Pet Shop Boys|Domino Dancing|1988|synth
+Erasure|Sometimes|1986|synth
+Erasure|Oh L'amour|1986|synth
+Yazoo|Don't Go|1982|synth
+Philip Oakey & Giorgio Moroder|Together in Electric Dreams|1984|synth
+Heaven 17|Temptation|1983|synth
+ABC|The Look of Love|1982|synth
+Visage|Fade to Grey|1980|synth
+Orchestral Manoeuvres in the Dark|Souvenir|1981|synth
+Orchestral Manoeuvres in the Dark|If You Leave|1986|synth
+Thompson Twins|Hold Me Now|1983|synth
+Howard Jones|Things Can Only Get Better|1985|synth
+Nik Kershaw|Wouldn't It Be Good|1984|synth
+Bronski Beat|Smalltown Boy|1984|synth
+The Communards|Don't Leave Me This Way|1986|dance
+Frankie Goes to Hollywood|Two Tribes|1984|synth
+Frankie Goes to Hollywood|The Power of Love|1984|ballad
+Eurythmics|Here Comes the Rain Again|1984|synth
+Eurythmics|There Must Be an Angel (Playing with My Heart)|1985|pop
+Talk Talk|It's My Life|1984|synth
+Talk Talk|Such a Shame|1984|synth
+Simple Minds|Alive and Kicking|1985|rock
+Simple Minds|Promised You a Miracle|1982|synth
+The Psychedelic Furs|Pretty in Pink|1981|alt
+Modern English|I Melt with You|1982|alt
+Echo & the Bunnymen|The Killing Moon|1984|alt
+Joy Division|Love Will Tear Us Apart|1980|alt
+Siouxsie and the Banshees|Spellbound|1981|alt
+The Cure|Close to Me|1985|alt
+The Cure|A Forest|1980|alt
+The Cure|Lullaby|1989|alt
+The Smiths|How Soon Is Now?|1985|alt
+The Smiths|Bigmouth Strikes Again|1986|alt
+Morrissey|Suedehead|1988|alt
+R.E.M.|It's the End of the World as We Know It (And I Feel Fine)|1987|alt
+R.E.M.|Stand|1988|alt
+The B-52's|Love Shack|1989|alt
+The B-52's|Roam|1989|alt
+Talking Heads|Once in a Lifetime|1980|alt
+Talking Heads|Road to Nowhere|1985|alt
+The Pretenders|Back on the Chain Gang|1982|rock
+Blondie|Call Me|1980|rock
+Blondie|Atomic|1980|synth
+Blondie|The Tide Is High|1980|reggae
+The Clash|Rock the Casbah|1982|alt
+The Jam|Town Called Malice|1982|alt
+Dexys Midnight Runners|Geno|1980|pop
+The Proclaimers|I'm Gonna Be (500 Miles)|1988|alt
+Deacon Blue|Real Gone Kid|1988|pop
+Big Country|In a Big Country|1983|rock
+The Waterboys|The Whole of the Moon|1985|alt
+Billy Bragg|A New England|1983|alt
+Kirsty MacColl|There's a Guy Works Down the Chip Shop Swears He's Elvis|1981|pop
+The Housemartins|Happy Hour|1986|alt
+The Beautiful South|Song for Whoever|1989|pop
+The Stone Roses|She Bangs the Drums|1989|alt
+Happy Mondays|Hallelujah|1989|alt
+The Primitives|Crash|1988|alt
+Transvision Vamp|I Want Your Love|1988|rock
+Pixies|Here Comes Your Man|1989|alt
+Violent Femmes|Blister in the Sun|1983|alt
+Midnight Oil|Beds Are Burning|1987|rock
+INXS|Never Tear Us Apart|1988|ballad
+INXS|New Sensation|1987|rock
+Crowded House|Something So Strong|1986|pop
+Men at Work|Who Can It Be Now?|1981|pop
+Icehouse|Electric Blue|1987|synth
+Queen|Radio Ga Ga|1984|rock
+Queen|A Kind of Magic|1986|rock
+Queen|Who Wants to Live Forever|1986|ballad
+Queen|I Want It All|1989|rock
+David Bowie|Modern Love|1983|rock
+David Bowie|China Girl|1983|rock
+David Bowie & Mick Jagger|Dancing in the Street|1985|rock
+Bon Jovi|Wanted Dead or Alive|1986|rock
+Bon Jovi|Bad Medicine|1988|rock
+Bon Jovi|Never Say Goodbye|1986|ballad
+Def Leppard|Love Bites|1988|ballad
+Def Leppard|Photograph|1983|rock
+Def Leppard|Hysteria|1987|rock
+Whitesnake|Here I Go Again|1987|rock
+Whitesnake|Is This Love|1987|ballad
+Poison|Every Rose Has Its Thorn|1988|ballad
+Poison|Talk Dirty to Me|1987|rock
+Mötley Crüe|Kickstart My Heart|1989|metal
+Mötley Crüe|Dr. Feelgood|1989|metal
+Twisted Sister|We're Not Gonna Take It|1984|metal
+Quiet Riot|Cum On Feel the Noize|1983|metal
+Ozzy Osbourne|Crazy Train|1980|metal
+Iron Maiden|The Trooper|1983|metal
+Iron Maiden|The Number of the Beast|1982|metal
+Metallica|One|1988|metal
+Metallica|Fade to Black|1984|metal
+Judas Priest|Breaking the Law|1980|metal
+Motörhead|Ace of Spades|1980|metal
+Slayer|Raining Blood|1986|metal
+Megadeth|Peace Sells|1986|metal
+Dio|Holy Diver|1983|metal
+Scorpions|Rock You Like a Hurricane|1984|metal
+Scorpions|Still Loving You|1984|ballad
+AC/DC|You Shook Me All Night Long|1980|rock
+AC/DC|Hells Bells|1980|rock
+Guns N' Roses|Paradise City|1987|rock
+Guns N' Roses|Patience|1988|ballad
+Aerosmith|Love in an Elevator|1989|rock
+Aerosmith|Dude (Looks Like a Lady)|1987|rock
+Van Halen|Panama|1984|rock
+Van Halen|Why Can't This Be Love|1986|rock
+Journey|Separate Ways (Worlds Apart)|1983|rock
+Journey|Open Arms|1981|ballad
+Foreigner|Urgent|1981|rock
+Foreigner|Waiting for a Girl Like You|1981|ballad
+Toto|Rosanna|1982|rock
+Asia|Heat of the Moment|1982|rock
+Survivor|Burning Heart|1985|rock
+Heart|These Dreams|1985|ballad
+Heart|What About Love|1985|rock
+Starship|We Built This City|1985|rock
+REO Speedwagon|Can't Fight This Feeling|1984|ballad
+Night Ranger|Sister Christian|1984|ballad
+Loverboy|Working for the Weekend|1981|rock
+Rick Springfield|Jessie's Girl|1981|rock
+Bruce Springsteen|Glory Days|1984|rock
+Bruce Springsteen|I'm on Fire|1984|rock
+John Cougar|Jack & Diane|1982|rock
+Tom Petty|Free Fallin'|1989|rock
+Tom Petty and the Heartbreakers|Don't Come Around Here No More|1985|rock
+Billy Idol|Rebel Yell|1983|rock
+Billy Idol|Mony Mony|1987|rock
+Pat Benatar|Hit Me with Your Best Shot|1980|rock
+Pat Benatar|We Belong|1984|rock
+The Cars|Drive|1984|rock
+The Cars|You Might Think|1984|rock
+ZZ Top|Sharp Dressed Man|1983|rock
+ZZ Top|Legs|1983|rock
+Dire Straits|Romeo and Juliet|1980|rock
+Dire Straits|Brothers in Arms|1985|rock
+U2|I Still Haven't Found What I'm Looking For|1987|rock
+U2|Pride (In the Name of Love)|1984|rock
+U2|Where the Streets Have No Name|1987|rock
+The Police|Don't Stand So Close to Me|1980|rock
+The Police|Every Little Thing She Does Is Magic|1981|rock
+Sting|Englishman in New York|1987|pop
+Sting|Russians|1985|pop
+Peter Gabriel & Kate Bush|Don't Give Up|1986|ballad
+Peter Gabriel|In Your Eyes|1986|rock
+Kate Bush|Babooshka|1980|alt
+Kate Bush|Cloudbusting|1985|alt
+Fleetwood Mac|Little Lies|1987|pop
+Stevie Nicks|Edge of Seventeen|1981|rock
+Robert Palmer|Addicted to Love|1985|rock
+Robert Palmer|Simply Irresistible|1988|rock
+Steve Winwood|Higher Love|1986|pop
+Roxette|Listen to Your Heart|1988|ballad
+Roxette|Dressed for Success|1989|pop
+Europe|Carrie|1987|ballad
+Bonnie Tyler|Holding Out for a Hero|1984|rock
+Jennifer Rush|The Power of Love|1985|ballad
+Kenny Loggins|Danger Zone|1986|rock
+Ray Parker Jr.|Ghostbusters|1984|pop
+Glenn Frey|The Heat Is On|1984|rock
+Harold Faltermeyer|Axel F|1984|synth
+Jan Hammer|Crockett's Theme|1987|synth
+Vangelis|Chariots of Fire|1981|synth
+Bill Medley & Jennifer Warnes|(I've Had) The Time of My Life|1987|ballad
+Patrick Swayze|She's Like the Wind|1987|ballad
+Eric Carmen|Hungry Eyes|1987|ballad
+Joe Cocker & Jennifer Warnes|Up Where We Belong|1982|ballad
+Deniece Williams|Let's Hear It for the Boy|1984|pop
+Cher|I Found Someone|1987|rock
+Tina Turner|Private Dancer|1984|pop
+Tina Turner|We Don't Need Another Hero (Thunderdome)|1985|rock
+Kool & the Gang|Get Down on It|1981|funk
+Kool & the Gang|Cherish|1985|ballad
+Earth, Wind & Fire|Let's Groove|1981|funk
+The Gap Band|Oops Upside Your Head|1980|funk
+Shalamar|A Night to Remember|1982|funk
+Odyssey|Going Back to My Roots|1981|funk
+Imagination|Just an Illusion|1982|funk
+Level 42|Lessons in Love|1986|funk
+Level 42|Something About You|1985|funk
+Simply Red|Money's Too Tight (to Mention)|1985|funk
+Simply Red|If You Don't Know Me by Now|1989|ballad
+Sade|Your Love Is King|1984|funk
+Sade|The Sweetest Taboo|1985|funk
+Luther Vandross|Never Too Much|1981|rnb
+Marvin Gaye|Sexual Healing|1982|rnb
+Alexander O'Neal|Criticize|1987|rnb
+Cameo|Word Up!|1986|funk
+Bobby Brown|My Prerogative|1988|rnb
+Bobby Brown|Every Little Step|1989|rnb
+New Edition|Candy Girl|1983|rnb
+Keith Sweat|I Want Her|1987|rnb
+Terence Trent D'Arby|Wishing Well|1987|rnb
+Neneh Cherry|Buffalo Stance|1988|hiphop
+Yazz|The Only Way Is Up|1988|dance
+S'Express|Theme from S-Express|1988|dance
+Bomb the Bass|Beat Dis|1988|dance
+Black Box|Ride on Time|1989|dance
+Inner City|Good Life|1988|dance
+Technotronic|Pump Up the Jam|1989|dance
+Baltimora|Tarzan Boy|1985|dance
+Dead or Alive|You Spin Me Round (Like a Record)|1984|dance
+Sister Sledge|Frankie|1985|pop
+Mel & Kim|Respectable|1987|dance
+Sabrina|Boys (Summertime Love)|1987|dance
+Laura Branigan|Gloria|1982|dance
+Irene Cara|Fame|1980|dance
+Donna Summer|This Time I Know It's for Real|1989|dance
+The Pointer Sisters|I'm So Excited|1982|pop
+The Pointer Sisters|Jump (For My Love)|1983|pop
+Patti LaBelle & Michael McDonald|On My Own|1986|ballad
+Anita Baker|Sweet Love|1986|rnb
+Womack & Womack|Teardrops|1988|funk
+Lisa Stansfield|All Around the World|1989|rnb
+Soul II Soul|Keep On Movin'|1989|rnb
+Tracy Chapman|Baby Can I Hold You|1988|ballad
+Suzanne Vega|Tom's Diner|1987|alt
+Run-DMC|It's Tricky|1986|hiphop
+Run-DMC|Christmas in Hollis|1987|hiphop
+Beastie Boys|No Sleep till Brooklyn|1986|hiphop
+LL Cool J|I Need Love|1987|hiphop
+LL Cool J|Rock the Bells|1985|hiphop
+Eric B. & Rakim|Paid in Full|1987|hiphop
+Public Enemy|Don't Believe the Hype|1988|hiphop
+N.W.A|Straight Outta Compton|1988|hiphop
+Rob Base and DJ E-Z Rock|It Takes Two|1988|hiphop
+Tone Lōc|Funky Cold Medina|1989|hiphop
+Young MC|Bust a Move|1989|hiphop
+De La Soul|Me Myself and I|1989|hiphop
+DJ Jazzy Jeff & The Fresh Prince|Parents Just Don't Understand|1988|hiphop
+Kurtis Blow|The Breaks|1980|hiphop
+The Sugarhill Gang|Apache (Jump on It)|1981|hiphop
+Afrika Bambaataa & Soulsonic Force|Planet Rock|1982|hiphop
+Herbie Hancock|Rockit|1983|electronic
+Malcolm McLaren|Buffalo Gals|1982|hiphop
+Cinderella|Don't Know What You Got (Till It's Gone)|1988|ballad
+Skid Row|I Remember You|1989|ballad
+Living Colour|Cult of Personality|1988|rock
+Faith No More|Epic|1989|metal
+Red Hot Chili Peppers|Higher Ground|1989|alt
+Jane's Addiction|Jane Says|1988|alt
+The Cult|She Sells Sanctuary|1985|rock`;
+
+const RAW90B = `Nirvana|Lithium|1992|grunge
+Nirvana|Heart-Shaped Box|1993|grunge
+Nirvana|In Bloom|1992|grunge
+Nirvana|All Apologies|1993|grunge
+Pearl Jam|Jeremy|1992|grunge
+Pearl Jam|Even Flow|1992|grunge
+Pearl Jam|Black|1991|grunge
+Soundgarden|Spoonman|1994|grunge
+Soundgarden|Fell on Black Days|1994|grunge
+Alice in Chains|Would?|1992|grunge
+Alice in Chains|Rooster|1993|grunge
+Stone Temple Pilots|Interstate Love Song|1994|grunge
+Temple of the Dog|Hunger Strike|1991|grunge
+Bush|Glycerine|1995|grunge
+Silverchair|Tomorrow|1994|grunge
+Candlebox|Far Behind|1993|grunge
+Live|Lightning Crashes|1994|rock
+Collective Soul|Shine|1993|rock
+Hole|Celebrity Skin|1998|alt
+Radiohead|No Surprises|1997|alt
+Radiohead|High and Dry|1995|alt
+Radiohead|Paranoid Android|1997|alt
+Radiohead|Fake Plastic Trees|1995|alt
+R.E.M.|Everybody Hurts|1992|alt
+R.E.M.|Man on the Moon|1992|alt
+R.E.M.|Shiny Happy People|1991|alt
+The Cranberries|Dreams|1992|alt
+The Cranberries|Ode to My Family|1994|alt
+Red Hot Chili Peppers|Give It Away|1991|alt
+Red Hot Chili Peppers|Otherside|1999|alt
+Red Hot Chili Peppers|Californication|1999|alt
+Foo Fighters|My Hero|1997|alt
+Foo Fighters|Learn to Fly|1999|alt
+Foo Fighters|Big Me|1995|alt
+Green Day|When I Come Around|1994|alt
+Green Day|Longview|1994|alt
+The Offspring|Pretty Fly (For a White Guy)|1998|alt
+The Offspring|The Kids Aren't Alright|1998|alt
+The Offspring|Come Out and Play|1994|alt
+blink-182|All the Small Things|1999|alt
+blink-182|What's My Age Again?|1999|alt
+Weezer|Say It Ain't So|1994|alt
+Weezer|Undone - The Sweater Song|1994|alt
+The Smashing Pumpkins|Tonight, Tonight|1996|alt
+The Smashing Pumpkins|Bullet with Butterfly Wings|1995|alt
+The Smashing Pumpkins|Today|1993|alt
+Beck|Where It's At|1996|alt
+No Doubt|Just a Girl|1995|alt
+No Doubt|Spiderwebs|1995|alt
+Alanis Morissette|Hand in My Pocket|1995|alt
+Alanis Morissette|Thank U|1998|alt
+Garbage|Only Happy When It Rains|1995|alt
+Garbage|Push It|1998|alt
+Garbage|The World Is Not Enough|1999|alt
+The Breeders|Cannonball|1993|alt
+4 Non Blondes|What's Up?|1993|alt
+Counting Crows|Mr. Jones|1993|alt
+Gin Blossoms|Hey Jealousy|1992|alt
+Spin Doctors|Two Princes|1991|rock
+Soul Asylum|Runaway Train|1992|alt
+Lit|My Own Worst Enemy|1999|alt
+Eve 6|Inside Out|1998|alt
+Fastball|The Way|1998|alt
+Marcy Playground|Sex and Candy|1997|alt
+Everclear|Santa Monica|1995|alt
+Sugar Ray|Every Morning|1999|rock
+Smash Mouth|All Star|1999|rock
+Smash Mouth|Walkin' on the Sun|1997|rock
+The Wallflowers|One Headlight|1996|rock
+Hootie & the Blowfish|Hold My Hand|1994|rock
+Dave Matthews Band|Crash into Me|1996|rock
+Sheryl Crow|If It Makes You Happy|1996|rock
+Sheryl Crow|Everyday Is a Winding Road|1996|rock
+Sheryl Crow|Tomorrow Never Dies|1997|rock
+Jewel|You Were Meant for Me|1995|ballad
+Fiona Apple|Criminal|1996|alt
+Tori Amos|Cornflake Girl|1994|alt
+Björk|Army of Me|1995|electronic
+Björk|It's Oh So Quiet|1995|pop
+The Cardigans|Lovefool|1996|pop
+The Cardigans|My Favourite Game|1998|alt
+Duncan Sheik|Barely Breathing|1996|pop
+Meredith Brooks|Bitch|1997|rock
+Lisa Loeb|Stay (I Missed You)|1994|pop
+Len|Steal My Sunshine|1999|pop
+Harvey Danger|Flagpole Sitta|1997|alt
+Barenaked Ladies|One Week|1998|alt
+Cake|The Distance|1996|alt
+The Presidents of the United States of America|Peaches|1995|alt
+Crash Test Dummies|Mmm Mmm Mmm Mmm|1993|alt
+Deep Blue Something|Breakfast at Tiffany's|1995|pop
+Joan Osborne|One of Us|1995|rock
+Edwyn Collins|A Girl Like You|1994|alt
+Babylon Zoo|Spaceman|1996|alt
+Jesus Jones|Right Here, Right Now|1991|alt
+EMF|Unbelievable|1990|alt
+Oasis|Live Forever|1994|britpop
+Oasis|Champagne Supernova|1995|britpop
+Oasis|Supersonic|1994|britpop
+Oasis|Some Might Say|1995|britpop
+Oasis|Whatever|1994|britpop
+Oasis|Stand by Me|1997|britpop
+Blur|Girls & Boys|1994|britpop
+Blur|The Universal|1995|britpop
+Blur|Country House|1995|britpop
+Blur|Tender|1999|britpop
+Blur|Coffee & TV|1999|britpop
+Pulp|Disco 2000|1995|britpop
+Pulp|Babies|1994|britpop
+The Verve|The Drugs Don't Work|1997|britpop
+The Verve|Lucky Man|1997|britpop
+Suede|Trash|1996|britpop
+Suede|Beautiful Ones|1996|britpop
+Elastica|Connection|1994|britpop
+Sleeper|Inbetweener|1995|britpop
+Ocean Colour Scene|The Day We Caught the Train|1996|britpop
+Kula Shaker|Hush|1997|britpop
+Cast|Walkaway|1996|britpop
+Shed Seven|Going for Gold|1996|britpop
+Dodgy|Good Enough|1996|britpop
+The Charlatans|The Only One I Know|1990|britpop
+The Charlatans|North Country Boy|1997|britpop
+Stereophonics|Just Looking|1999|britpop
+Stereophonics|The Bartender and the Thief|1998|britpop
+Manic Street Preachers|If You Tolerate This Your Children Will Be Next|1998|britpop
+Manic Street Preachers|Motorcycle Emptiness|1992|britpop
+Catatonia|Mulder and Scully|1998|britpop
+Catatonia|Road Rage|1998|britpop
+Travis|Why Does It Always Rain on Me?|1999|britpop
+Travis|Driftwood|1999|britpop
+James|Sit Down|1991|britpop
+James|Laid|1993|britpop
+The Stone Roses|Love Spreads|1994|britpop
+Happy Mondays|Step On|1990|britpop
+The La's|There She Goes|1990|britpop
+Primal Scream|Movin' On Up|1991|britpop
+Primal Scream|Loaded|1990|electronic
+Baddiel, Skinner & The Lightning Seeds|Three Lions|1996|britpop
+The Lightning Seeds|Lucky You|1994|britpop
+Supergrass|Caught by the Fuzz|1994|britpop
+Placebo|Nancy Boy|1997|alt
+The Divine Comedy|National Express|1999|britpop
+The Beautiful South|A Little Time|1990|pop
+The Beautiful South|Rotterdam (Or Anywhere)|1996|pop
+Texas|Black Eyed Boy|1997|pop
+Del Amitri|Roll to Me|1995|rock
+Republica|Ready to Go|1996|electronic
+Depeche Mode|Enjoy the Silence|1990|synth
+Duran Duran|Ordinary World|1993|rock
+The Cure|Friday I'm in Love|1992|alt
+Metallica|The Unforgiven|1991|metal
+Metallica|Wherever I May Roam|1992|metal
+Metallica|Fuel|1998|metal
+Guns N' Roses|Don't Cry|1991|ballad
+Guns N' Roses|Knockin' on Heaven's Door|1992|rock
+Guns N' Roses|You Could Be Mine|1991|rock
+Rage Against the Machine|Bulls on Parade|1996|metal
+Rage Against the Machine|Guerrilla Radio|1999|metal
+Korn|Freak on a Leash|1998|metal
+Limp Bizkit|Nookie|1999|metal
+Limp Bizkit|Break Stuff|1999|metal
+System of a Down|Sugar|1998|metal
+Marilyn Manson|The Beautiful People|1996|metal
+Nine Inch Nails|Closer|1994|metal
+Nine Inch Nails|Hurt|1995|alt
+Tool|Sober|1993|metal
+Pantera|Walk|1992|metal
+Megadeth|Symphony of Destruction|1992|metal
+White Zombie|More Human than Human|1995|metal
+Deftones|My Own Summer (Shove It)|1997|metal
+Faith No More|Easy|1992|rock
+Extreme|More Than Words|1990|ballad
+Mr. Big|To Be with You|1991|ballad
+Warrant|Cherry Pie|1990|rock
+Aerosmith|Crazy|1993|ballad
+Aerosmith|Cryin'|1993|ballad
+Aerosmith|Livin' on the Edge|1993|rock
+Bon Jovi|Bed of Roses|1993|ballad
+Bon Jovi|Keep the Faith|1992|rock
+Queen|These Are the Days of Our Lives|1991|ballad
+Queen|Innuendo|1991|rock
+U2|Mysterious Ways|1991|rock
+U2|Staring at the Sun|1997|rock
+Lenny Kravitz|Fly Away|1998|rock
+Lenny Kravitz|It Ain't Over 'til It's Over|1991|rock
+Santana|Maria Maria|1999|rock
+Bryan Adams|Please Forgive Me|1993|ballad
+Bryan Adams|Have You Ever Really Loved a Woman?|1995|ballad
+Bryan Adams, Rod Stewart & Sting|All for Love|1993|ballad
+Tom Petty|Mary Jane's Last Dance|1993|rock
+Tom Petty|Learning to Fly|1991|rock
+Bruce Springsteen|Streets of Philadelphia|1993|rock
+Bonnie Raitt|I Can't Make You Love Me|1991|ballad
+Eric Clapton|Tears in Heaven|1992|ballad
+Elton John|Can You Feel the Love Tonight|1994|ballad
+Elton John|Something About the Way You Look Tonight|1997|ballad
+Rod Stewart|Have I Told You Lately|1993|ballad
+Phil Collins|You'll Be in My Heart|1999|ballad
+Sting|Fields of Gold|1993|ballad
+Sting|Desert Rose|1999|pop
+Annie Lennox|Why|1992|ballad
+Annie Lennox|No More "I Love You's"|1995|pop
+Simply Red|Fairground|1995|dance
+Simply Red|Stars|1991|pop
+Roxette|Joyride|1991|pop
+Roxette|Fading Like a Flower (Every Time You Leave)|1991|ballad
+Tina Turner|GoldenEye|1995|ballad
+Spice Girls|Say You'll Be There|1996|pop
+Spice Girls|Spice Up Your Life|1997|pop
+Spice Girls|Stop|1998|pop
+Spice Girls|Viva Forever|1998|pop
+Spice Girls|Too Much|1997|pop
+Spice Girls|Goodbye|1998|ballad
+Backstreet Boys|As Long as You Love Me|1997|pop
+Backstreet Boys|Quit Playing Games (With My Heart)|1996|pop
+Backstreet Boys|Larger than Life|1999|pop
+Backstreet Boys|Show Me the Meaning of Being Lonely|1999|ballad
+*NSYNC|I Want You Back|1997|pop
+Britney Spears|(You Drive Me) Crazy|1999|pop
+Britney Spears|Sometimes|1999|pop
+Christina Aguilera|What a Girl Wants|1999|pop
+Jennifer Lopez|If You Had My Love|1999|pop
+Jennifer Lopez|Waiting for Tonight|1999|dance
+Mariah Carey|Hero|1993|ballad
+Mariah Carey|Without You|1994|ballad
+Mariah Carey|Dreamlover|1993|pop
+Mariah Carey|Vision of Love|1990|ballad
+Mariah Carey|Always Be My Baby|1996|pop
+Mariah Carey & Boyz II Men|One Sweet Day|1995|ballad
+Whitney Houston|I'm Every Woman|1992|dance
+Whitney Houston|It's Not Right but It's Okay|1999|dance
+Whitney Houston & Mariah Carey|When You Believe|1998|ballad
+Celine Dion|Because You Loved Me|1996|ballad
+Celine Dion|It's All Coming Back to Me Now|1996|ballad
+Celine Dion|Think Twice|1994|ballad
+Celine Dion|The Power of Love|1993|ballad
+Madonna|Ray of Light|1998|electronic
+Madonna|Take a Bow|1994|ballad
+Madonna|Justify My Love|1990|pop
+Madonna|Beautiful Stranger|1999|pop
+Michael Jackson|Remember the Time|1992|pop
+Michael Jackson|Earth Song|1995|ballad
+Michael Jackson|You Are Not Alone|1995|ballad
+Janet Jackson|That's the Way Love Goes|1993|rnb
+Janet Jackson|Together Again|1997|dance
+Janet Jackson|Again|1993|ballad
+George Michael|Freedom! '90|1990|pop
+George Michael|Fastlove|1996|pop
+George Michael|Jesus to a Child|1996|ballad
+George Michael & Elton John|Don't Let the Sun Go Down on Me|1991|ballad
+Take That|Pray|1993|pop
+Take That|Relight My Fire|1993|dance
+Take That|Never Forget|1995|pop
+Take That|Babe|1993|ballad
+Take That|Everything Changes|1994|pop
+Robbie Williams|Let Me Entertain You|1998|pop
+Robbie Williams|Millennium|1998|pop
+Robbie Williams|She's the One|1999|ballad
+East 17|Stay Another Day|1994|ballad
+East 17|House of Love|1992|dance
+Boyzone|Words|1996|ballad
+Boyzone|No Matter What|1998|ballad
+Westlife|Flying Without Wings|1999|ballad
+Westlife|Swear It Again|1999|ballad
+Steps|5,6,7,8|1997|pop
+Steps|Tragedy|1998|pop
+S Club 7|Bring It All Back|1999|pop
+B*Witched|C'est la Vie|1998|pop
+Billie Piper|Because We Want To|1998|pop
+Five|Everybody Get Up|1998|pop
+Five|Keep On Movin'|1999|pop
+Peter Andre|Mysterious Girl|1995|pop
+Gina G|Ooh Aah... Just a Little Bit|1996|dance
+Eternal|I Wanna Be the Only One|1997|rnb
+Eternal|Stay|1993|rnb
+All Saints|I Know Where It's At|1997|pop
+Shania Twain|That Don't Impress Me Much|1998|pop
+Shania Twain|From This Moment On|1998|ballad
+LeAnn Rimes|How Do I Live|1997|ballad
+Faith Hill|This Kiss|1998|pop
+Aqua|Doctor Jones|1997|dance
+Aqua|Turn Back Time|1998|pop
+Ace of Base|Don't Turn Around|1994|pop
+Ace of Base|Beautiful Life|1995|dance
+Ricky Martin|The Cup of Life|1998|pop
+Enrique Iglesias|Bailamos|1999|pop
+Gloria Estefan|Coming Out of the Dark|1991|ballad
+Paula Abdul|Rush Rush|1991|ballad
+Wilson Phillips|Hold On|1990|pop
+Amy Grant|Baby Baby|1991|pop
+Vanessa Williams|Save the Best for Last|1992|ballad
+M People|Moving On Up|1993|dance
+M People|One Night in Heaven|1993|dance
+M People|Search for the Hero|1995|dance
+Lighthouse Family|Lifted|1995|pop
+Lighthouse Family|High|1997|pop
+Seal|Crazy|1991|pop
+Gabrielle|Dreams|1993|rnb
+Gabrielle|Give Me a Little More Time|1996|rnb
+Lisa Stansfield|Change|1991|rnb
+Kylie Minogue|Better the Devil You Know|1990|pop
+Kylie Minogue|Confide in Me|1994|pop
+Nick Cave & Kylie Minogue|Where the Wild Roses Grow|1995|alt
+Cher|Strong Enough|1999|dance
+Savage Garden|I Want You|1996|pop
+Savage Garden|To the Moon and Back|1997|pop
+The Corrs|Runaway|1995|pop
+The Corrs|What Can I Do|1998|pop
+The Corrs|Dreams|1998|pop
+Chesney Hawkes|The One and Only|1991|pop
+Right Said Fred|I'm Too Sexy|1991|dance
+Cliff Richard|Saviour's Day|1990|pop
+The Mavericks|Dance the Night Away|1998|pop
+Billy Ray Cyrus|Achy Breaky Heart|1992|pop
+Peabo Bryson & Regina Belle|A Whole New World|1992|ballad
+Bette Midler|From a Distance|1990|ballad
+Michael Bolton|Said I Loved You... But I Lied|1993|ballad
+Inner Circle|Sweat (A La La La La Long)|1992|reggae
+Shaggy|Oh Carolina|1993|reggae
+Chaka Demus & Pliers|Tease Me|1993|reggae
+Ini Kamoze|Here Comes the Hotstepper|1994|reggae
+Snow|Informer|1992|reggae
+Diana King|Shy Guy|1995|reggae
+Haddaway|Life|1993|dance
+Culture Beat|Mr. Vain|1993|dance
+Dr. Alban|It's My Life|1992|dance
+2 Unlimited|Get Ready for This|1991|dance
+Snap!|The Power|1990|dance
+Real McCoy|Another Night|1994|dance
+Alice Deejay|Better Off Alone|1999|dance
+ATB|9 PM (Till I Come)|1999|electronic
+Sash!|Ecuador|1997|dance
+Sash!|Encore une fois|1997|dance
+Ultra Naté|Free|1997|dance
+Livin' Joy|Dreamer|1995|dance
+Black Box|Everybody Everybody|1990|dance
+Crystal Waters|Gypsy Woman (She's Homeless)|1991|dance
+CeCe Peniston|Finally|1991|dance
+Rozalla|Everybody's Free (To Feel Good)|1991|dance
+N-Trance|Set You Free|1994|dance
+Urban Cookie Collective|The Key the Secret|1993|dance
+Everything but the Girl|Missing|1995|electronic
+Stardust|Music Sounds Better with You|1998|electronic
+Gala|Freed from Desire|1996|dance
+Whigfield|Saturday Night|1994|dance
+Vengaboys|Boom, Boom, Boom, Boom!!|1998|dance
+Mr. President|Coco Jamboo|1996|dance
+Rednex|Cotton Eye Joe|1994|dance
+Scatman John|Scatman (Ski-Ba-Bop-Ba-Dop-Bop)|1994|dance
+The KLF|3 a.m. Eternal|1991|dance
+The KLF|Justified & Ancient|1991|dance
+The Shamen|Ebeneezer Goode|1992|dance
+The Shamen|Move Any Mountain|1991|dance
+Daft Punk|Da Funk|1995|electronic
+The Prodigy|Breathe|1996|electronic
+The Prodigy|Out of Space|1992|electronic
+The Chemical Brothers|Hey Boy Hey Girl|1999|electronic
+The Chemical Brothers|Setting Sun|1996|electronic
+Fatboy Slim|The Rockafeller Skank|1998|electronic
+Fatboy Slim|Right Here, Right Now|1999|electronic
+Moby|Why Does My Heart Feel So Bad?|1999|electronic
+Moby|Natural Blues|1999|electronic
+Massive Attack|Unfinished Sympathy|1991|electronic
+Massive Attack|Angel|1998|electronic
+Portishead|Sour Times|1994|electronic
+Faithless|God Is a DJ|1998|electronic
+Faithless|Salva Mea|1995|electronic
+Chicane|Offshore|1996|electronic
+William Orbit|Barber's Adagio for Strings|1999|electronic
+Air|Sexy Boy|1998|electronic
+Groove Armada|At the River|1997|electronic
+Moloko|Sing It Back|1998|electronic
+Basement Jaxx|Red Alert|1999|electronic
+Enigma|Sadeness (Part I)|1990|electronic
+Enigma|Return to Innocence|1993|electronic
+Bomfunk MC's|Freestyler|1999|electronic
+TLC|Creep|1994|rnb
+TLC|Unpretty|1999|rnb
+Destiny's Child|No, No, No|1997|rnb
+Destiny's Child|Say My Name|1999|rnb
+Boyz II Men|I'll Make Love to You|1994|ballad
+Boyz II Men|Motownphilly|1991|rnb
+Lauryn Hill|Ex-Factor|1998|rnb
+Fugees|Ready or Not|1996|hiphop
+Aaliyah|Back & Forth|1994|rnb
+Aaliyah|One in a Million|1996|rnb
+Usher|My Way|1997|rnb
+En Vogue|Free Your Mind|1992|rnb
+En Vogue|My Lovin' (You're Never Gonna Get It)|1992|rnb
+Brandy & Monica|The Boy Is Mine|1998|rnb
+Brandy|I Wanna Be Down|1994|rnb
+Monica|Angel of Mine|1998|ballad
+Toni Braxton|Breathe Again|1993|ballad
+Toni Braxton|You're Makin' Me High|1996|rnb
+SWV|Right Here (Human Nature)|1993|rnb
+Mary J. Blige|Real Love|1992|rnb
+Mary J. Blige|Be Happy|1994|rnb
+Jodeci|Come and Talk to Me|1991|rnb
+Ginuwine|Pony|1996|rnb
+K-Ci & JoJo|All My Life|1997|ballad
+Next|Too Close|1997|rnb
+Brian McKnight|Back at One|1999|ballad
+D'Angelo|Brown Sugar|1995|rnb
+Erykah Badu|On & On|1996|rnb
+Maxwell|Ascension (Don't Ever Wonder)|1996|rnb
+Shai|If I Ever Fall in Love|1992|rnb
+Color Me Badd|I Wanna Sex You Up|1991|rnb
+Bell Biv DeVoe|Poison|1990|rnb
+702|Where My Girls At?|1999|rnb
+All-4-One|I Swear|1994|ballad
+Deborah Cox|Nobody's Supposed to Be Here|1998|ballad
+Jamiroquai|Cosmic Girl|1996|funk
+Jamiroquai|Canned Heat|1999|funk
+Prince|Cream|1991|funk
+Prince|The Most Beautiful Girl in the World|1994|ballad
+Will Smith|Gettin' Jiggy wit It|1997|hiphop
+Will Smith|Miami|1998|hiphop
+2Pac|Changes|1998|hiphop
+2Pac|Dear Mama|1995|hiphop
+The Notorious B.I.G.|Hypnotize|1997|hiphop
+The Notorious B.I.G.|Big Poppa|1995|hiphop
+Puff Daddy|I'll Be Missing You|1997|hiphop
+Dr. Dre|Nuthin' but a 'G' Thang|1992|hiphop
+Dr. Dre|Forgot About Dre|1999|hiphop
+Snoop Dogg|What's My Name? (Who Am I?)|1993|hiphop
+Eminem|Guilty Conscience|1999|hiphop
+Jay-Z|Hard Knock Life (Ghetto Anthem)|1998|hiphop
+Nas|N.Y. State of Mind|1994|hiphop
+Nas|If I Ruled the World|1996|hiphop
+A Tribe Called Quest|Can I Kick It?|1990|hiphop
+A Tribe Called Quest|Scenario|1992|hiphop
+Beastie Boys|Sabotage|1994|hiphop
+Beastie Boys|Intergalactic|1998|hiphop
+Cypress Hill|Insane in the Brain|1993|hiphop
+Naughty by Nature|O.P.P.|1991|hiphop
+Arrested Development|Tennessee|1992|hiphop
+Digable Planets|Rebirth of Slick (Cool Like Dat)|1993|hiphop
+Warren G|Regulate|1994|hiphop
+Ice Cube|It Was a Good Day|1992|hiphop
+Busta Rhymes|Woo Hah!! Got You All in Check|1996|hiphop
+Busta Rhymes|Gimme Some More|1998|hiphop
+Missy Elliott|Sock It 2 Me|1997|hiphop
+Mase|Feel So Good|1997|hiphop
+Bone Thugs-n-Harmony|Tha Crossroads|1996|hiphop
+Coolio|Fantastic Voyage|1994|hiphop
+Sir Mix-a-Lot|Baby Got Back|1992|hiphop
+Kris Kross|Jump|1992|hiphop
+Tag Team|Whoomp! (There It Is)|1993|hiphop
+Wreckx-n-Effect|Rump Shaker|1992|hiphop
+P.M. Dawn|Set Adrift on Memory Bliss|1991|hiphop
+Salt-N-Pepa|Whatta Man|1993|hiphop
+Salt-N-Pepa|Let's Talk About Sex|1991|hiphop
+Queen Latifah|U.N.I.T.Y.|1993|hiphop
+Wyclef Jean|Gone till November|1997|hiphop
+Pras Michel|Ghetto Supastar (That Is What You Are)|1998|hiphop
+Gang Starr|Mass Appeal|1994|hiphop
+OutKast|Rosa Parks|1998|hiphop`;
+
 const SONGS = [];
-[[RAW80, 80], [RAW90, 90]].forEach(([raw, dec]) => raw.split("\n").forEach(line => {
+[[RAW80, 80], [RAW90, 90], [RAW80B, 80], [RAW90B, 90]].forEach(([raw, dec]) => raw.split("\n").filter(l => l.split("|").length === 4).forEach(line => {
   const [artist, title, year, genre] = line.split("|");
   SONGS.push({ id: SONGS.length, artist, title, year: +year, genre, dec });
 }));
@@ -557,8 +1364,15 @@ function getMeta(song) {
 /* ---------- audio ---------- */
 const audio = new Audio(); audio.volume = .85;
 let playingId = null, unlocked = false;
-document.addEventListener("pointerdown", () => { unlocked = true; }, { once: true, capture: true });
-document.addEventListener("keydown", () => { unlocked = true; }, { once: true, capture: true });
+// iPhone Safari only lets audio start inside a tap, so "unlock" the player with a silent clip on the first tap
+const SILENT = "data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
+function unlockAudio() {
+  if (unlocked) return; unlocked = true;
+  if (audio.src && !audio.paused) return;
+  audio.src = SILENT; audio.play().then(() => { if (playingId === null) audio.pause(); }).catch(() => { });
+}
+document.addEventListener("pointerdown", unlockAudio, { once: true, capture: true });
+document.addEventListener("keydown", unlockAudio, { once: true, capture: true });
 function syncPlayButtons() { document.querySelectorAll(".playbtn").forEach(b => { const on = +b.dataset.id === playingId; b.classList.toggle("playing", on); b.textContent = on ? "❚❚" : "▶"; }); }
 async function playSong(song) {
   const m = await getMeta(song); if (!m) return;
@@ -583,7 +1397,7 @@ function cardEl(song, extra = "") {
   const btn = el.querySelector(".playbtn");
   btn.addEventListener("click", e => { e.stopPropagation(); togglePlay(song); });
   getMeta(song).then(m => {
-    if (!m) { btn.disabled = true; return; }
+    if (!m) { btn.style.opacity = .55; return; } // tapping play retries the lookup
     if (m.art) { const art = el.querySelector(".art"); art.style.backgroundImage = `url("${m.art}")`; art.classList.add("has"); }
   });
   if (playingId === song.id) { btn.classList.add("playing"); btn.textContent = "❚❚"; }
@@ -664,7 +1478,7 @@ $("#autoplay").onchange = e => { localStorage.setItem("soundmates.autoplay", e.t
 
 /* ---------- DROP BEAT ---------- */
 const B = { left: null, right: null, pool: [], rounds: 0, streak: 0, champ: null };
-const DROP_MSG = ["Dropped like it's hot 🔥", "Splash 💧", "Bye-bye 👋", "Into the bin 🗑️", "Mic drop 🎤"];
+const DROP_MSG = ["Dropped like it's hot 🔥", "Off the playlist ✂️","Bye-bye 👋", "Into the bin 🗑️", "Mic drop 🎤"];
 function nextChallenger(exclude) {
   for (let tries = 0; tries < 3; tries++) {
     while (B.pool.length) { const s = B.pool.pop(); if (!exclude.includes(s.id)) return s; }
@@ -685,7 +1499,7 @@ function renderDuel(newL, newR) {
     const el = cardEl(s, crown);
     if ((i === 0 && newL) || (i === 1 && newR)) el.classList.add("enter");
     el.querySelector(".yt").remove();
-    const btn = document.createElement("button"); btn.className = "dropbtn"; btn.textContent = "Drop it 💧";
+    const btn = document.createElement("button"); btn.className = "dropbtn"; btn.textContent = "Drop it 🎤";
     btn.onclick = () => dropSide(side, el); el.appendChild(btn); duel.appendChild(el);
   });
   const vs = document.createElement("div"); vs.className = "vs"; vs.textContent = "VS"; duel.appendChild(vs);
@@ -840,7 +1654,7 @@ function openFingerprint() {
   if (n < 5) {
     body.innerHTML = `<div class="panel center"><div style="font-size:60px">🫆</div><h3>Not enough data yet</h3>
       <p class="small">Rate at least 5 songs first (you've done ${n}).</p>
-      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 💧</button></div>${compareBoxHTML()}`;
+      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 🎤</button></div>${compareBoxHTML()}`;
     wireCompareBox(); return;
   }
   body.innerHTML = `
@@ -848,7 +1662,8 @@ function openFingerprint() {
     <div class="panel fp">${fpSVG(P)}<div class="persona">${esc(persona(P))}</div>
       <p class="small">${P.likes.length} songs loved · ${P.dislikes.length} swiped left · ${Object.values(P.wins).reduce((a, b) => a + b, 0)} Drop Beat wins</p></div>
     <div class="panel"><h3>Your sound</h3>${barsHTML(P)}<h3 style="margin-top:18px">Decade lean</h3>${splitHTML(P)}</div>
-    <div class="panel"><h3>Your top songs 🎶</h3>${favHTML(P)}</div>
+    <div class="panel"><h3>Your top songs 🎶</h3>${favHTML(P)}
+      <div class="row"><button class="bigbtn cy" id="listShareBtn">Share my list 📋</button><button class="bigbtn ghost" id="listDlBtn">Save as text ⬇️</button></div></div>
     <div class="panel"><h3>Share it</h3>
       <p class="small" style="margin-top:-6px">Send this to someone. When they open it, they can play and see how well you match.</p>
       <div class="row"><button class="bigbtn" id="shareBtn">Share 💌</button><button class="bigbtn cy" id="copyBtn">Copy link 🔗</button></div>
@@ -857,7 +1672,9 @@ function openFingerprint() {
     <button class="bigbtn ghost" id="resetBtn" style="margin-top:6px;font-size:14px">Start over (clear my picks)</button>`;
   $("#nameIn").oninput = e => { P.name = e.target.value.trim(); saveP(); };
   $("#shareBtn").onclick = shareFP; $("#copyBtn").onclick = copyLink; $("#dlBtn").onclick = downloadFP;
-  $("#resetBtn").onclick = () => { if (confirm("Clear all your picks on this device?")) { P = blankProfile(); saveP(); updateHome(); show("home"); } };
+  $("#listShareBtn").onclick = () => { needName(); shareList(P); };
+  $("#listDlBtn").onclick = () => { needName(); downloadList(P); };
+  $("#resetBtn").onclick = resetAll;
   wireCompareBox(); wireFriends();
 }
 function needName() { if (!P.name) { const n = prompt("What's your name? (so your matches know it's you)"); if (n) { P.name = n.trim().slice(0, 40); saveP(); const i = $("#nameIn"); if (i) i.value = P.name; } } }
@@ -886,6 +1703,27 @@ async function copyLink() {
 }
 function downloadFP() {
   const f = fpFile(), a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Saved ⬇️");
+}
+/* favourite-songs list as plain text (share / copy / download) */
+function listText(p, n = 20) {
+  const who = p.name || "My";
+  const sec = (dec) => {
+    const f = favourites(p, dec, n);
+    return `${dec}s\n` + (f.length ? f.map((s, i) => `${i + 1}. ${s.title} - ${s.artist} (${s.year})`).join("\n") : "(none yet)");
+  };
+  return `🎶 ${who}${p.name ? "'s" : ""} Soundmates favourites\n\n${sec(80)}\n\n${sec(90)}\n\nFind your Soundmate: ${location.origin}${location.pathname}`;
+}
+async function shareList(p) {
+  const text = listText(p);
+  try { if (navigator.share) { await navigator.share({ title: "Soundmates favourites", text }); return; } }
+  catch (e) { if (e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(text); toast("List copied 📋"); }
+  catch (e) { prompt("Copy this list:", text); }
+}
+function downloadList(p) {
+  const f = new File([listText(p, 50)], (p.name || "my").replace(/[^\w-]+/g, "-") + "-80s-90s-favourites.txt", { type: "text/plain" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); toast("Saved ⬇️");
 }
 function compareBoxHTML() {
@@ -924,7 +1762,7 @@ function openCompare(other, back = "home") {
   if (ratedCount(P) < 5) {
     body.innerHTML = `<div class="panel fp">${fpSVG(other)}<div class="persona">${esc(persona(other))}</div><p class="small">This is ${esc(them)}'s Music Fingerprint.</p></div>
       <div class="banner">Rate at least <b>5 songs</b> to see how well you match ${esc(them)}.</div>
-      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 💧</button>`;
+      <button class="bigbtn" onclick="startDating()">Play Music Dating 💘</button><button class="bigbtn ghost" onclick="startDrop()">Play Drop Beat 🎤</button>`;
     return;
   }
   const m = match(P, other), v = verdictFor(m.pct);
@@ -941,8 +1779,11 @@ function openCompare(other, back = "home") {
     ${m.hate.length ? `<div class="panel"><h3>United in hatred 🤝</h3>${list(m.hate, "")}</div>` : ""}
     ${m.clash.length ? `<div class="panel"><h3>Where you clash ⚔️</h3><ol class="songs">${m.clash.slice(0, 8).map(c => `<li>${esc(c.s.title)} <span>· ${c.mine ? esc(me) + " ♥ / " + esc(them) + " ✕" : esc(them) + " ♥ / " + esc(me) + " ✕"}</span></li>`).join("")}</ol></div>` : ""}
     <div class="panel"><h3>${esc(them)}: ${esc(persona(other))}</h3>${barsHTML(other)}<h3 style="margin-top:18px">Decade lean</h3>${splitHTML(other)}</div>
-    <div class="panel"><h3>${esc(them)}'s favourites 🎶</h3>${favHTML(other, "80s", "90s")}</div>
+    <div class="panel"><h3>${esc(them)}'s favourites 🎶</h3>${favHTML(other, "80s", "90s")}
+      <div class="row"><button class="bigbtn cy" id="theirListCopy">Copy ${esc(them)}'s list 📋</button><button class="bigbtn ghost" id="theirListDl">Save as text ⬇️</button></div></div>
     <button class="bigbtn" onclick="openFingerprint()">Share mine back 💌</button>`;
+  $("#theirListCopy").onclick = async () => { const t = listText(other); try { await navigator.clipboard.writeText(t); toast("List copied 📋"); } catch (e) { prompt("Copy this list:", t); } };
+  $("#theirListDl").onclick = () => downloadList(other);
   requestAnimationFrame(() => {
     const t0 = performance.now(), el = $("#pctNum");
     const step = t => { const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(m.pct * e) + "%"; if (k < 1) requestAnimationFrame(step); };
@@ -969,6 +1810,14 @@ document.querySelectorAll("#decadeSeg button").forEach(b => {
   b.classList.toggle("on", b.dataset.d === decade);
   b.onclick = () => { decade = b.dataset.d; localStorage.setItem("soundmates.decade", decade); document.querySelectorAll("#decadeSeg button").forEach(x => x.classList.toggle("on", x === b)); };
 });
+function resetAll() {
+  if (!confirm("Clear everything on this device? Your likes, Drop Beat results, name and saved matches will be deleted. This can't be undone.")) return;
+  P = blankProfile(); saveP(); FRIENDS = []; saveF(); incoming = null;
+  D.queue = []; D.history = []; stopAudio();
+  updateHome(); show("home"); toast("Fresh start ✨");
+}
+$("#clearBtn").onclick = resetAll;
+$("#songTotal").textContent = SONGS.length;
 $("#goDating").onclick = startDating; $("#goDrop").onclick = startDrop; $("#goFp").onclick = () => openFingerprint();
 document.querySelectorAll("[data-home]").forEach(b => b.onclick = () => { show("home"); updateHome(); });
 document.addEventListener("keydown", e => {
