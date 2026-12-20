@@ -91,6 +91,8 @@ a{color:var(--cyan)}
 .duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
 .duel .card{position:relative;inset:auto;transform:none;opacity:1;height:auto;touch-action:auto;cursor:default}
 .duel .art{aspect-ratio:1;flex:none}
+.duel .card{outline:2px solid transparent;outline-offset:-2px;transition:outline-color .25s,box-shadow .25s}
+.duel .card.nowplaying{outline-color:var(--pink);box-shadow:0 0 18px rgba(255,61,139,.45),0 18px 40px rgba(0,0,0,.45)}
 .duel .playbtn{width:50px;height:50px;font-size:20px;right:10px;bottom:10px}
 .duel .info{padding:12px}
 .duel .info h2{font-size:18px}
@@ -1379,7 +1381,10 @@ function unlockAudio() {
 }
 document.addEventListener("pointerdown", unlockAudio, { once: true, capture: true });
 document.addEventListener("keydown", unlockAudio, { once: true, capture: true });
-function syncPlayButtons() { document.querySelectorAll(".playbtn").forEach(b => { const on = +b.dataset.id === playingId; b.classList.toggle("playing", on); b.textContent = on ? "❚❚" : "▶"; }); }
+function syncPlayButtons() {
+  document.querySelectorAll(".playbtn").forEach(b => { const on = +b.dataset.id === playingId; b.classList.toggle("playing", on); b.textContent = on ? "❚❚" : "▶"; });
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("nowplaying", !!c.song && c.song.id === playingId));
+}
 async function playSong(song) {
   const m = await getMeta(song); if (!m) return;
   if (playingId === song.id && !audio.paused) return;
@@ -1406,7 +1411,7 @@ function cardEl(song, extra = "") {
     if (!m) { btn.style.opacity = .55; return; } // tapping play retries the lookup
     if (m.art) { const art = el.querySelector(".art"); art.style.backgroundImage = `url("${m.art}")`; art.classList.add("has"); }
   });
-  if (playingId === song.id) { btn.classList.add("playing"); btn.textContent = "❚❚"; }
+  if (playingId === song.id) { btn.classList.add("playing"); btn.textContent = "❚❚"; el.classList.add("nowplaying"); }
   return el;
 }
 
@@ -1484,18 +1489,35 @@ $("#autoplay").checked = localStorage.getItem("soundmates.autoplay") !== "0";
 $("#autoplay").onchange = e => { localStorage.setItem("soundmates.autoplay", e.target.checked ? "1" : "0"); if (!e.target.checked) stopAudio(); else { const t = topCard(); if (t) { unlocked = true; playSong(t.song); } } };
 
 /* ---------- DROP BEAT ---------- */
-const B = { left: null, right: null, pool: [], rounds: 0, streak: 0, champ: null };
+const B = { left: null, right: null, pool: [], rounds: 0, streak: 0, champ: null, recent: [] };
 const DROP_MSG = ["Dropped like it's hot 🔥", "Off the playlist ✂️","Bye-bye 👋", "Into the bin 🗑️", "Mic drop 🎤"];
-function nextChallenger(exclude) {
-  for (let tries = 0; tries < 3; tries++) {
-    while (B.pool.length) { const s = B.pool.pop(); if (!exclude.includes(s.id)) return s; }
+// A fresh song: unrated first, never one the user swiped left on
+function freshSong(exclude) {
+  const sc = songScores(P);
+  for (let tries = 0; tries < 2; tries++) {
+    while (B.pool.length) { const s = B.pool.pop(); if (!exclude.includes(s.id) && !((sc[s.id] || 0) < 0)) return s; }
     B.pool = shuffle(pool());
   }
   return pick(pool().filter(s => !exclude.includes(s.id)));
 }
+// Songs come back on purpose: liked songs face other liked songs, so close calls get settled
+function nextChallenger(exclude, against) {
+  const sc = songScores(P), avoid = [...exclude, ...B.recent];
+  const liked = pool().filter(s => (sc[s.id] || 0) > 0 && !avoid.includes(s.id));
+  const ref = against ? (sc[against.id] || 0) : 0;
+  if (liked.length && Math.random() < (ref > 0 ? .6 : .3)) {
+    // Prefer a liked song with a similar score (a real contest), with a little randomness
+    const ranked = liked.map(s => [s, Math.abs((sc[s.id] || 0) - ref) + Math.random() * 1.5]).sort((a, b) => a[1] - b[1]);
+    return ranked[0][0];
+  }
+  return freshSong(avoid);
+}
 function startDrop() {
-  show("drop"); B.pool = shuffle(pool()); B.rounds = 0; B.streak = 0; B.champ = null;
-  B.left = nextChallenger([]); B.right = nextChallenger([B.left.id]);
+  show("drop"); stopAudio(); B.pool = shuffle(pool()); B.rounds = 0; B.streak = 0; B.champ = null; B.recent = [];
+  const sc = songScores(P), liked = shuffle(pool().filter(s => (sc[s.id] || 0) > 0));
+  // Open with two songs the user already likes, when there are enough
+  if (liked.length >= 2 && Math.random() < .6) { B.left = liked[0]; B.right = liked[1]; }
+  else { B.left = nextChallenger([]); B.right = nextChallenger([B.left.id], B.left); }
   renderDuel(true, true);
 }
 function renderDuel(newL, newR) {
@@ -1519,18 +1541,21 @@ function dropSide(side, el) {
   P.wins[winner.id] = (P.wins[winner.id] || 0) + 1; P.losses[loser.id] = (P.losses[loser.id] || 0) + 1; saveP();
   B.rounds++;
   if (B.champ === winner.id) B.streak++; else { B.champ = winner.id; B.streak = 1; }
-  if (playingId === loser.id) stopAudio();
+  B.recent = [loser.id, ...B.recent].slice(0, 8);
+  stopAudio();
   el.classList.add("dropped");
   setTimeout(() => {
     if (B.streak >= 5) {
       toast(`🏆 ${winner.title} is unbeatable! Retiring a champion.`);
-      B.champ = null; B.streak = 0;
-      B.left = nextChallenger([winner.id]); B.right = nextChallenger([winner.id, B.left.id]);
+      B.champ = null; B.streak = 0; B.recent = [winner.id, ...B.recent].slice(0, 8);
+      B.left = nextChallenger([winner.id]); B.right = nextChallenger([winner.id, B.left.id], B.left);
       renderDuel(true, true);
     } else {
       if (Math.random() < .35) toast(pick(DROP_MSG));
-      B[side] = nextChallenger([winner.id, loser.id]);
+      B[side] = nextChallenger([winner.id, loser.id], winner);
       renderDuel(side === "left", side === "right");
+      // You already know the winner: play the new challenger straight away
+      if ($("#autoplay").checked) { unlocked = true; playSong(B[side]); }
     }
     updateHome();
   }, 380);
@@ -1561,11 +1586,17 @@ function cosine(a, b) {
   keys.forEach(k => { const x = a[k] || 0, y = b[k] || 0; dot += x * y; na += x * x; nb += y * y; });
   return na && nb ? dot / Math.sqrt(na * nb) : 0;
 }
+// Big genres (pop, dance…) get rated far more often, so judge each genre by its hit rate,
+// not its raw count: love per song rated in that genre, nudged towards the average when few were rated
 function genreLove(p) {
-  const sc = songScores(p), pos = {};
-  Object.entries(sc).forEach(([id, s]) => { if (s > 0) pos[SONGS[id].genre] = (pos[SONGS[id].genre] || 0) + s; });
-  const total = Object.values(pos).reduce((a, b) => a + b, 0) || 1;
-  return Object.entries(pos).map(([g, v]) => [g, v / total]).sort((a, b) => b[1] - a[1]);
+  const sc = songScores(p), pos = {}, seen = {};
+  Object.entries(sc).forEach(([id, s]) => { const g = SONGS[id].genre; seen[g] = (seen[g] || 0) + 1; if (s > 0) pos[g] = (pos[g] || 0) + s; });
+  const totPos = Object.values(pos).reduce((a, b) => a + b, 0), totSeen = Object.values(seen).reduce((a, b) => a + b, 0);
+  if (!totPos) return [];
+  const avg = totPos / totSeen, K = 3;
+  const rate = Object.keys(pos).map(g => [g, (pos[g] + K * avg) / (seen[g] + K)]);
+  const total = rate.reduce((a, [, v]) => a + v, 0);
+  return rate.map(([g, v]) => [g, v / total]).sort((a, b) => b[1] - a[1]);
 }
 function decadeLean(p) {
   const sc = songScores(p); let a = 0, b = 0;
