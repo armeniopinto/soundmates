@@ -532,11 +532,18 @@ function jsonp(url) {
   });
 }
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+// Previews are pre-fetched into meta.json at build time; live lookups are only a fallback
+const metaReady = fetch("meta.json").then(r => r.ok ? r.json() : {}).then(m => {
+  Object.entries(m).forEach(([k, v]) => { metaCache[k] = { art: v.art, preview: v.preview }; });
+}).catch(() => { });
+let lookupChain = Promise.resolve();
+const throttledJsonp = url => (lookupChain = lookupChain.then(() => new Promise(r => setTimeout(r, 1500))).then(() => jsonp(url)));
 function getMeta(song) {
   if (song.id in metaCache) return Promise.resolve(metaCache[song.id]);
   if (metaPending[song.id]) return metaPending[song.id];
   const term = encodeURIComponent(song.artist.replace(/[*!]/g, "") + " " + song.title.replace(/\(.*?\)/g, ""));
-  return metaPending[song.id] = jsonp(`https://itunes.apple.com/search?term=${term}&entity=song&limit=10&country=GB`).then(d => {
+  return metaPending[song.id] = metaReady.then(() => song.id in metaCache ? metaCache[song.id] :
+    throttledJsonp(`https://itunes.apple.com/search?term=${term}&entity=song&limit=10&country=GB`).then(d => {
     const a = norm(song.artist).slice(0, 5), t = norm(song.title.replace(/\(.*?\)/g, "")).slice(0, 6);
     const rs = (d.results || []).filter(r => r.previewUrl);
     const r = rs.find(r => norm(r.artistName).includes(a) && norm(r.trackName).includes(t)) || rs.find(r => norm(r.artistName).includes(a)) || rs[0];
@@ -544,7 +551,7 @@ function getMeta(song) {
     metaCache[song.id] = m;
     try { localStorage.setItem(LSM, JSON.stringify(metaCache)); } catch (e) { }
     return m;
-  }).catch(() => null).finally(() => delete metaPending[song.id]);
+  }).catch(() => null)).finally(() => delete metaPending[song.id]);
 }
 
 /* ---------- audio ---------- */
