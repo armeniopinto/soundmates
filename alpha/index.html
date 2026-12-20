@@ -1537,7 +1537,7 @@ $("#autoplay").checked = localStorage.getItem("soundmatesalpha.autoplay") !== "0
 $("#autoplay").onchange = e => { localStorage.setItem("soundmatesalpha.autoplay", e.target.checked ? "1" : "0"); if (!e.target.checked) stopAudio(); else { const t = topCard(); if (t) { unlocked = true; playSong(t.song); } } };
 
 /* ---------- DROP BEAT ---------- */
-const B = { left: null, right: null, pool: [], rounds: 0, streak: 0, champ: null, recent: [] };
+const B = { left: null, right: null, pool: [], rounds: 0, streak: 0, champ: null, recent: [], shown: {} };
 const DROP_MSG = ["Dropped 🎤", "Off the playlist ✂️", "Bye 👋", "Ratio'd 📉", "Not today 🙅"];
 // A fresh song: unrated first, never one the user swiped left on
 function freshSong(exclude) {
@@ -1549,19 +1549,22 @@ function freshSong(exclude) {
   return pick(pool().filter(s => !exclude.includes(s.id)));
 }
 // Songs come back on purpose: liked songs face other liked songs, so close calls get settled
+// ...but only now and then, and each liked song rarely more than once or twice a session
 function nextChallenger(exclude, against) {
   const sc = songScores(P), avoid = [...exclude, ...B.recent];
   const liked = pool().filter(s => (sc[s.id] || 0) > 0 && !avoid.includes(s.id));
   const ref = against ? (sc[against.id] || 0) : 0;
-  if (liked.length && Math.random() < (ref > 0 ? .6 : .3)) {
-    // Prefer a liked song with a similar score (a real contest), with a little randomness
-    const ranked = liked.map(s => [s, Math.abs((sc[s.id] || 0) - ref) + Math.random() * 1.5]).sort((a, b) => a[1] - b[1]);
-    return ranked[0][0];
-  }
-  return freshSong(avoid);
+  let pickIt;
+  if (liked.length >= 4 && Math.random() < (ref > 0 ? .3 : .12)) {
+    // Least-shown liked songs first, then the closest score (a real contest), with some randomness
+    const ranked = liked.map(s => [s, (B.shown[s.id] || 0) * 3 + Math.abs((sc[s.id] || 0) - ref) + Math.random() * 2]).sort((a, b) => a[1] - b[1]);
+    pickIt = ranked[0][0];
+  } else pickIt = freshSong(avoid);
+  B.shown[pickIt.id] = (B.shown[pickIt.id] || 0) + 1;
+  return pickIt;
 }
 function startDrop() {
-  show("drop"); stopAudio(); B.pool = shuffle(pool()); B.rounds = 0; B.streak = 0; B.champ = null; B.recent = [];
+  show("drop"); stopAudio(); B.pool = shuffle(pool()); B.rounds = 0; B.streak = 0; B.champ = null; B.recent = []; B.shown = {};
   const sc = songScores(P), liked = shuffle(pool().filter(s => (sc[s.id] || 0) > 0));
   // Open with two songs the user already likes, when there are enough
   if (liked.length >= 2 && Math.random() < .6) { B.left = liked[0]; B.right = liked[1]; }
@@ -1589,13 +1592,13 @@ function dropSide(side, el) {
   P.wins[winner.id] = (P.wins[winner.id] || 0) + 1; P.losses[loser.id] = (P.losses[loser.id] || 0) + 1; saveP();
   B.rounds++;
   if (B.champ === winner.id) B.streak++; else { B.champ = winner.id; B.streak = 1; }
-  B.recent = [loser.id, ...B.recent].slice(0, 8);
+  B.recent = [loser.id, ...B.recent].slice(0, 20);
   stopAudio();
   el.classList.add("dropped");
   setTimeout(() => {
     if (B.streak >= 5) {
       toast(`🏆 ${winner.title} is unbeatable! Retiring a champion.`);
-      B.champ = null; B.streak = 0; B.recent = [winner.id, ...B.recent].slice(0, 8);
+      B.champ = null; B.streak = 0; B.recent = [winner.id, ...B.recent].slice(0, 20);
       B.left = nextChallenger([winner.id]); B.right = nextChallenger([winner.id, B.left.id], B.left);
       renderDuel(true, true);
     } else {
@@ -1863,7 +1866,7 @@ function openCompare(other, back = "home") {
     </div>
     <div class="panel"><h3>You both love 💕</h3>${list(m.both, "No shared loves yet. Play more rounds!")}</div>
     ${m.hate.length ? `<div class="panel"><h3>United in hatred 🤝</h3>${list(m.hate, "")}</div>` : ""}
-    ${m.clash.length ? `<div class="panel"><h3>Where you clash ⚔️</h3><ol class="songs">${m.clash.slice(0, 8).map(c => `<li>${esc(c.s.title)} <span>· ${c.mine ? esc(me) + " ♥ / " + esc(them) + " ✕" : esc(them) + " ♥ / " + esc(me) + " ✕"}</span></li>`).join("")}</ol></div>` : ""}
+    ${m.clash.length ? `<div class="panel"><h3>Where you clash ⚔️</h3><ol class="songs">${m.clash.slice(0, 20).map(c => `<li>${esc(c.s.title)} <span>· ${c.mine ? esc(me) + " ♥ / " + esc(them) + " ✕" : esc(them) + " ♥ / " + esc(me) + " ✕"}</span></li>`).join("")}</ol></div>` : ""}
     <div class="panel"><h3>${esc(them)}: ${esc(persona(other))}</h3>${barsHTML(other)}<h3 style="margin-top:18px">Decade lean</h3>${splitHTML(other)}</div>
     <div class="panel"><h3>${esc(them)}'s favourites 🎶</h3>${favHTML(other, "10s", "20s")}
       <div class="row"><button class="bigbtn cy" id="theirListCopy">Copy ${esc(them)}'s list 📋</button><button class="bigbtn ghost" id="theirListDl">Save as text ⬇️</button></div></div>
